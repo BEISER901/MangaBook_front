@@ -39,22 +39,10 @@ export default function Home({env}) {
     const profileDropdownRef = useRef<any>({})
 
     useEffect(()=>{
-        console.log(supabase)
         supabase.from('MangaList').select('title, description, url_baner, url_original, lat_name').then(data=>{
             setManga(data.data)
         })
     }, [])
-
-    const copyToClipboard = () => {
-        navigator.clipboard.writeText(responseMessage).then(() => {
-            setCopySuccess(true) // Indicate copy success
-            setTimeout(() => setCopySuccess(false), 3000) // Optionally reset after 3 seconds
-        })
-    }
-
-    const handleOpenDrawer = () => {
-        setIsDrawerOpen(true);
-    };
 
     if (isLoading) {
         return (
@@ -71,7 +59,6 @@ export default function Home({env}) {
                     <a href="https://getfile.dokpub.com/yandex/get/https://disk.yandex.kz/i/Y7LGY073Vkj4uQ" download>Скачать файл</a>
                     {
                         manga.map((info, idx)=>{
-                            console.log(info)
                             return(
                                 <div onClick={()=>{
                                     window.location.href=`/${info.lat_name}`
