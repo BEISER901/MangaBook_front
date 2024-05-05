@@ -39,7 +39,7 @@ export default function Home({env}) {
     const profileDropdownRef = useRef<any>({})
 
     useEffect(()=>{
-        supabase.from('MangaList').select('title, description, url_baner, url_original, lat_name').then(data=>{
+        supabase.from('MangaList').select('title, description, url_baner, lat_name, in').then(data=>{
             setManga(data.data)
         })
     }, [])
@@ -51,24 +51,31 @@ export default function Home({env}) {
 
     const Main = () => {
         return(
-            <div className="flex items-center justify-center ">
-                <div className="flex flex-col md:min-w-[600px] bg-white p-2 w-3/4 min-h-[200px]">
+            <div className="mt-2 flex items-center justify-center ">
+                <div className="flex flex-col md:min-w-[600px] bg-white p-2 w-3/4 min-h-[200px] cursor-pointer">
                     <p className="text-sm border-b border-gray w-full h-[25px] ">
                         Недавно добавленная манга:
                     </p>
-                    <a href="https://getfile.dokpub.com/yandex/get/https://disk.yandex.kz/i/Y7LGY073Vkj4uQ" download>Скачать файл</a>
+ {/*                   <a href="https://getfile.dokpub.com/yandex/get/https://disk.yandex.kz/i/Y7LGY073Vkj4uQ" download>Скачать файл</a>*/}
                     {
                         manga.map((info, idx)=>{
                             return(
-                                <div onClick={()=>{
-                                    window.location.href=`/${info.lat_name}`
-                                }} key={idx} className="flex">
-                                    <div className="flex-col">                                        
-                                        <p>{info.title}</p>
-                                        <p>{kitcut(info.description, 100)}</p>
+                                <>
+                                    <div className={idx==0?"":"border-b border-gray w-full"}/>
+                                    <div onClick={()=>{
+                                        window.location.href=`/manga/${info.lat_name}`
+                                    }} key={idx} className="flex h-[150px] m-5">
+                                        <div className="text-center w-[525px] flex flex-col-reverse h-full bg-contain bg-center" style={{backgroundImage: `url(${info.url_baner})`}}>
+                                            <div className="flex flex-col-reverse h-[50px] w-full text-white bg-gradient-to-t from-black">
+                                                <p className="mb-[10px]">Манга</p>
+                                            </div>
+                                        </div>
+                                        <div className="flex-col ml-[10px] ">                                        
+                                            <div className="flex w-full border-b border-primary"><p className="hover:text-primary">{kitcut(info.title, 83)}</p>{info.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
+                                            <p className="hover:text-gray-500">{kitcut(info.description, 450)}</p>
+                                        </div>
                                     </div>
-                                    <img src="" alt=""/>
-                                </div>
+                                </>
                             )
                         })
                     }
@@ -83,7 +90,7 @@ export default function Home({env}) {
         </div>
 
     return (
-        <div className="flex flex-col justify-between min-h-screen">
+        <div className="flex flex-col min-h-screen">
             <Nav
                 profileDropdownRef={profileDropdownRef}
                 auth={auth}

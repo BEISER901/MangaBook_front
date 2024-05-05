@@ -4,15 +4,6 @@
 
 body {
   font-family: 'ABCDiatype', sans-serif;
-  background: ;
-}
-
-
-@font-face {
-  font-family: 'ABCDiatype';
-  src: url('/ABCDiatype-Regular.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
 }
 
 
@@ -221,40 +212,6 @@ div:has(> .delete_overlay):hover  .delete_overlay{
   position: relative;
   animation: scale 0.5s linear;
 }
-/*.loader::after {
-  content: '';  
-  animation: rotation 1s linear infinite;
-  box-sizing: border-box;
-  position: absolute;
-  left: -3px;
-  top: -3px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 1px solid;
-  border-color: #FF3D00 transparent;
-}*/
-/*.loader::before { 
-  content: "□";
-  font-size: 10px;
-  background: white;
-  box-sizing: border-box;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-}*/
-/*@keyframes rotation {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}*/
 
 .point_loading {
   clip-path: inset(0 1.2ch 0 0);

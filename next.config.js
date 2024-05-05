@@ -3,9 +3,9 @@
 const cspHeader = `
     default-src 'self';
     script-src 'self' 'unsafe-eval' 'unsafe-inline';
-    connect-src 'self'  https://fxubdzuxpmhtkxfkalzg.supabase.co;
+    connect-src 'self'  *;
     style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data:;
+    img-src 'self' *;
     font-src 'self';
     object-src 'none';
     base-uri 'self';
