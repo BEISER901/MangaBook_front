@@ -29,7 +29,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
             <p>{mangaInfo.title}</p>
             <p>{mangaInfo.description}</p>
             <p>{mangaInfo.in}</p>
-            <a href={mangaInfo.download_url} download>Скачать файл</a>
+            <a target="_blank"  href={mangaInfo.download_url} download>Скачать файл</a>
             <a target="_blank" href={mangaInfo.url_original}>Оригинал</a>
         </div >
     )
