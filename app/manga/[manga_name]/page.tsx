@@ -14,7 +14,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     const supabase = createClient();
     const auth = useAuth(supabase)
 
-    const [mangaInfo, setMangaInfo] = useState([])
+    const [mangaInfo, setMangaInfo] = useState<any>({})
 
     const [isLoading, setIsLoading] = useState(false)
 
