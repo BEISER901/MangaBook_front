@@ -67,7 +67,7 @@ export default function Home({env}) {
                                     <div onClick={()=>{
                                         window.location.href=`/manga/${info.lat_name}`
                                     }} key={idx} className="flex h-[150px] m-5">
-                                        <Image width={400} height={500} src={info.url_baner} unoptimized></Image>
+                                        <Image width={400} height={500} src={info.url_baner} unoptimized={true} alt="baner"></Image>
                                         <div className="flex-col ml-[10px] ">                                        
                                             <div className="flex w-full border-b border-primary"><p className="hover:text-primary">{kitcut(info.title, 83)}</p>{info.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
                                             <p className="hover:text-gray-500">{kitcut(info.description, 450)}</p>
