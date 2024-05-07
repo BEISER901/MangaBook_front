@@ -1,34 +1,12 @@
 /** @type {import('next').NextConfig} */
 
-const cspHeader = `
-    default-src 'self';
-    script-src 'self' 'unsafe-eval' 'unsafe-inline';
-    connect-src 'self'  *;
-    style-src 'self' 'unsafe-inline';
-    img-src 'self' *;
-    font-src 'self';
-    object-src 'none';
-    base-uri 'self';
-    form-action 'self';
-    frame-ancestors 'none';
-    upgrade-insecure-requests;
-`
-
 module.exports = {
-  experimental: {
-    webVitalsAttribution: ['LCP', 'FCP']
-  },
-  async headers() {
-    return [
+  images: {
+    remotePatterns: [
       {
-        source: '/(.*)',
-        headers: [
-          {
-            key: 'Content-Security-Policy',
-            value: cspHeader.replace(/\n/g, ''),
-          },
-        ],
-      },
+        protocol: 'https',
+        hostname: 'downloader.disk.yandex.ru'
+      }
     ]
-  },
+  }
 }

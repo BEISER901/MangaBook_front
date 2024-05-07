@@ -11,6 +11,8 @@ import dynamic from 'next/dynamic'
 import { useAuth } from "@/components/hooks/useAuth"
 import { Nav } from './Nav';
 
+import Image from 'next/image'
+
 const ShazamLoading = dynamic(() => import('@/components/shared/loaders/shazam/Shazam'))
 const DrawerAnswer = dynamic(() => import('./DrawerAnswer'))
 const FormInputQuestion = dynamic(() => import('./FormInputQuestion'))
@@ -65,11 +67,7 @@ export default function Home({env}) {
                                     <div onClick={()=>{
                                         window.location.href=`/manga/${info.lat_name}`
                                     }} key={idx} className="flex h-[150px] m-5">
-                                        <div className="text-center w-[525px] flex flex-col-reverse h-full bg-contain bg-center" style={{backgroundImage: `url(${info.url_baner})`}}>
-                                            <div className="flex flex-col-reverse h-[50px] w-full text-white bg-gradient-to-t from-black">
-                                                <p className="mb-[10px]">Манга</p>
-                                            </div>
-                                        </div>
+                                        <img width={500} height={500} src={info.url_baner} alt="afwaf"></img>
                                         <div className="flex-col ml-[10px] ">                                        
                                             <div className="flex w-full border-b border-primary"><p className="hover:text-primary">{kitcut(info.title, 83)}</p>{info.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
                                             <p className="hover:text-gray-500">{kitcut(info.description, 450)}</p>
@@ -84,6 +82,11 @@ export default function Home({env}) {
         )
     }
 
+/*                                        <div className="text-center w-[525px] flex flex-col-reverse h-full bg-contain bg-center" style={{backgroundImage: `url(${info.url_baner})`}}>
+                                            <div className="flex flex-col-reverse h-[50px] w-full text-white bg-gradient-to-t from-black">
+                                                <p className="mb-[10px]">Манга</p>
+                                            </div>
+                                        </div>*/
     const Footer = () =>
         <div className="py-4 text-center text-sm font-thin tracking-tight text-slate-300 mt-[120px]">
             {/* <p>Ответы zanzam не имеют обязательной юридической силы и носят рекомендательный характер.</p> */}
