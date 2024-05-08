@@ -66,11 +66,9 @@ export default function Home({env}) {
                                     <div className={idx==0?"":"border-b border-gray w-full"}/>
                                     <div onClick={()=>{
                                         window.location.href=`/manga/${info.lat_name}`
-                                    }} key={idx} className="flex h-[150px] m-5">
-                                        <div className="text-center w-[400px] flex flex-col-reverse h-full bg-contain bg-center" style={{backgroundImage: `url(${info.url_baner})`}}>
-                                            <div className="flex flex-col-reverse h-[50px] w-full text-white bg-gradient-to-t from-black">
-                                                <p className="mb-[10px]">Манга</p>
-                                            </div>
+                                    }} key={idx} className="flex w-[48rem] h-[10rem] m-5">
+                                        <div className="w-[40rem] h-full relative">
+                                            <Image fill src={info.url_baner} unoptimized={true} alt="baner"></Image>
                                         </div>
                                         <div className="flex-col ml-[10px] ">                                        
                                             <div className="flex w-full border-b border-primary"><p className="hover:text-primary">{kitcut(info.title, 83)}</p>{info.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
@@ -86,6 +84,11 @@ export default function Home({env}) {
         )
     }
 
+/*                                        <div className="text-center w-[525px] flex flex-col-reverse h-full bg-contain bg-center" style={{backgroundImage: `url(${info.url_baner})`}}>
+                                            <div className="flex flex-col-reverse h-[50px] w-full text-white bg-gradient-to-t from-black">
+                                                <p className="mb-[10px]">Манга</p>
+                                            </div>
+                                        </div>*/
     const Footer = () =>
         <div className="py-4 text-center text-sm font-thin tracking-tight text-slate-300 mt-[120px]">
             {/* <p>Ответы zanzam не имеют обязательной юридической силы и носят рекомендательный характер.</p> */}
