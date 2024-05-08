@@ -15,7 +15,9 @@ export const Nav = ({
 }) => {
     return (
         <div className="flex pl-20 pr-20 bg-black">
-            <Image priority={true} src="/mangabook-icon.png" alt="Logo" width={100} height={100} />
+            <div className="h-[60px]">
+                <Image priority={true} src="/text_icon.png" alt="Logo" width={200} height={100} className="m-[-19px]" />
+            </div>
             <Suspense fallback={<p>...</p>}>
                 <ProfileDropdownMenu
                     profileDropdownRef={profileDropdownRef}
