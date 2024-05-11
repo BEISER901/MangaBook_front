@@ -13,6 +13,8 @@ import { Nav } from './Nav';
 
 import Image from 'next/image'
 
+import fetch from 'node-fetch';
+
 const ShazamLoading = dynamic(() => import('@/components/shared/loaders/shazam/Shazam'))
 const DrawerAnswer = dynamic(() => import('./DrawerAnswer'))
 const FormInputQuestion = dynamic(() => import('./FormInputQuestion'))
@@ -51,6 +53,28 @@ export default function Home({env}) {
             <ShazamLoading />)
     }
 
+    const YandexImage = ({ patch }) => {
+        const imageRef = useRef<any>()
+        const [isImageFetched, setIsImageFetched] = useState(false)
+        useEffect(()=>{
+            if(!isImageFetched)
+                fetch(patch, {
+                  headers: {
+                    'Accept': 'application/json',
+                    'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+                  }
+                })
+                .then(data=>data.json())
+                .then(data=>{
+                    if(imageRef.current && imageRef.current?.src)imageRef.current.src = data.sizes[11].url
+                })
+            setIsImageFetched(true)
+        }, [isImageFetched])
+        return (
+            <Image ref={imageRef} src="#"  fill unoptimized={true} alt=""></Image>
+        )
+    }
+
     const Main = () => {
         return(
             <div className="mt-2 flex items-center justify-center ">
@@ -62,20 +86,20 @@ export default function Home({env}) {
                     {
                         manga.map((info, idx)=>{
                             return(
-                                <>
+                                <div key={idx}>
                                     <div className={idx==0?"":"border-b border-gray w-full"}/>
                                     <div onClick={()=>{
                                         window.location.href=`/manga/${info.lat_name}`
-                                    }} key={idx} className="flex w-[48rem] h-[10rem] m-5">
+                                    }} className="flex w-[48rem] h-[10rem] m-5">
                                         <div className="w-[40rem] h-full relative">
-                                            <Image fill src={info.url_baner} unoptimized={true} alt="baner"></Image>
+                                            <YandexImage patch={`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`}/>
                                         </div>
-                                        <div className="flex-col ml-[10px] ">                                        
+                                        <div className="flex-col ml-[10px]">                                      
                                             <div className="flex w-full border-b border-primary"><p className="hover:text-primary">{kitcut(info.title, 83)}</p>{info.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
                                             <p className="hover:text-gray-500">{kitcut(info.description, 450)}</p>
                                         </div>
                                     </div>
-                                </>
+                                </div>
                             )
                         })
                     }
@@ -103,7 +127,11 @@ export default function Home({env}) {
                 userMetadata={auth.userMetadata}
                 login={login}
                 lamaToken={env?.LAMA_TOKEN??""}
+                type="blue"
             />
+            <div className="flex bg-blue-400bg-[url(/night-city.webp)] w-full h-[500px] justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
+                <Image width={900} height={100} src="mangabook-baner.png" unoptimized={true} alt="baner"></Image>
+            </div> 
             <Main/>
             <Footer/>
         </div >

@@ -63,7 +63,7 @@ export const ProfileDropdownMenu = ({ login, userMetadata, supabase, auth, profi
         <>
             <DropdownMenu modal={false}>
                 <DropdownMenuTrigger asChild>
-                        <Button className="ml-auto">{userMetadata && userMetadata.email ? userMetadata.email : 'Войти'}</Button>
+                        <Button>{userMetadata && userMetadata.email ? userMetadata.email : 'Войти'}</Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56">
                     {
