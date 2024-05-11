@@ -43,7 +43,7 @@ export default function Home({env}) {
     const profileDropdownRef = useRef<any>({})
 
     useEffect(()=>{
-        supabase.from('MangaList').select('title, description, url_baner, lat_name, in').then(data=>{
+        supabase.from('MangaList').select('title, description, lat_name, in').then(data=>{
             setManga(data.data)
         })
     }, [])
