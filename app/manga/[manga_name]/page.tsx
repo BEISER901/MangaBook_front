@@ -10,7 +10,40 @@ import dynamic from 'next/dynamic'
 
 import { useAuth } from "@/components/hooks/useAuth"
 
+import { Star, Share } from "lucide-react"
+
+import Image from 'next/image'
+
 import fetch from 'node-fetch';
+
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs"
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+const donwloadByUrl = (url, filename) => {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.responseType = 'blob';
+    xhr.onload = function(e) {
+    var blob = this.response;
+    var link = document.createElement("a");
+    link.href = window.URL.createObjectURL(blob);
+    link.setAttribute("download",filename);
+    }
+    xhr.send();
+}
 
 export default function Home({ params }: { params: { manga_name: string } }) {
     const supabase = createClient();
@@ -22,29 +55,136 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     const [isLoading, setIsLoading] = useState(false)
 
     const fetchDownloadUrl = async () => {
-        const downloadUrl = await fetch(`https://cloud-api.yandex.net/v1/disk/resources/download?path=%2FManga%2F${params.manga_name}%2Fmanga.pdf`, {
+        const urlPdf = await fetch(`https://cloud-api.yandex.net/v1/disk/resources/download?path=%2FManga%2F${params.manga_name}%2Fmanga.pdf`, {
           headers: {
             'Accept': 'application/json',
             'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
           }
         }).then(data=>data.json()).then(jsonData=>jsonData.href)
+        const urlEPub = await fetch(`https://cloud-api.yandex.net/v1/disk/resources/download?path=%2FManga%2F${params.manga_name}%2Fmanga.epub`, {
+          headers: {
+            'Accept': 'application/json',
+            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+          }
+        }).then(data=>data.json()).then(jsonData=>jsonData.href)
+        setMangaInfo(currentInfo=>({...currentInfo, urlPdf, urlEPub}))
         setDownloadUrl(downloadUrl)
     }
 
     useEffect(()=>{
-        supabase.from('MangaList').select('title, description, url_baner, lat_name, in, url_original').eq("lat_name", params.manga_name).then(data=>{
+        supabase.from('MangaList').select('title, description, lat_name, in, url_original').eq("lat_name", params.manga_name).then(data=>{
             setMangaInfo(data.data[0])
         })
         fetchDownloadUrl()
     }, [])
 
+    const YandexImage = ({ patch, ...props}) => {
+        const imageRef = useRef<any>()
+        const [isImageFetched, setIsImageFetched] = useState(false)
+        useEffect(()=>{
+            if(!isImageFetched)
+                fetch(patch, {
+                  headers: {
+                    'Accept': 'application/json',
+                    'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+                  }
+                })
+                .then(data=>data.json())
+                .then(data=>{
+                    if(imageRef.current && imageRef.current?.src)imageRef.current.src = data.sizes?.[11].url
+                })
+            setIsImageFetched(true)
+        }, [isImageFetched])
+        return (
+            <Image ref={imageRef} src="#" unoptimized={true} alt="" {...props}/>
+        )
+    }
+    const TextMore = ({children, ...props}) => {
+        const [isOpen, setIsOpen] = useState(false)
+        function kitcut(text, limit) {
+          if(!text)return
+          text = text.trim();
+          if( text.length <= limit) return text;
+
+          text = text.slice(0, limit);
+
+          return text.trim();
+        }
+        return (
+            <div {...props}>
+                <p>{isOpen?children:kitcut(children, 400)} <span onClick={()=>setIsOpen(isOpen=>!isOpen)} className="hover:text-blue-200 text-blue-500 cursor-pointer">{isOpen?"Скрыть.":"Подробнее..."}</span></p>
+            </div>
+        )
+    }
+
+    const TabsDonwloads = () => {
+        return(
+            <Tabs defaultValue="account" className="w-[400px] mt-5">
+              <TabsList className="grid w-full grid-cols-2">
+                {mangaInfo.urlEPub?<TabsTrigger value="account">Epub (Рекомендуем)</TabsTrigger>:<TabsTrigger disabled value="account">Epub (Не доступен)</TabsTrigger>}
+                {mangaInfo.urlPdf?<TabsTrigger active value="password">Pdf</TabsTrigger>:<TabsTrigger disabled value="password">Pdf (Не доступен)</TabsTrigger>}
+              </TabsList>
+              <TabsContent value="account">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Epub</CardTitle>
+                    <CardDescription className="flex flex-col">
+                      Один из самых распрастраненых форматов для электронных книг является оптимальным решением для использования тк. сохраняет память в 8 раз по сравнению с pdf форматом.
+                      <span className="mt-2">(Если Ваша электронная книга не самая мощная она может зависнуть на несколько минут где-то на 2-3 минуты, не пугайтесь после загрузки она больше не должна зависать до следуещого открытия.)</span>
+                    </CardDescription>
+                  </CardHeader>
+                  <CardFooter>
+                    <a href={mangaInfo.urlEPub} download={params.manga_name}>
+                        <Button disabled={!mangaInfo.urlEPub} className="w-full">Загрузить</Button>
+                    </a>
+                  </CardFooter>
+                </Card>
+              </TabsContent>
+              <TabsContent value="password">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>PDF</CardTitle>
+                    <CardDescription>
+                      Данный формат может использоваться для электронных книг но он занимает больше памяти чем epub так что мы его не рекомендуем если у Вас мало памяти или если электронная книга слабая по мощности (Она просто не запуститься). Вы можете его скачать для себя или своих нужд.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardFooter>
+                    <a href={mangaInfo.urlPdf} download={params.manga_name}>
+                        <Button onClick={()=>donwloadByUrl(mangaInfo.urlPdf, params.manga_name)} disabled={!mangaInfo.urlPdf} className="w-full">Загрузить</Button>
+                    </a>
+                  </CardFooter>
+                </Card>
+              </TabsContent>
+            </Tabs>
+        )
+    }
+
     return (
-        <div className="flex flex-col min-h-screen">
-            <p>{mangaInfo?.title}</p>
-            <p>{mangaInfo?.description}</p>
-            <p>{mangaInfo?.in}</p>
-            <a href={downloadUrl} download>Скачать файл</a>
-            <a href={mangaInfo?.url_original}>Оригинал</a>
-        </div >
+        <div className="flex flex-col items-center min-h-screen">
+            <div className="w-full h-[250px] bg-black">
+                
+            </div>
+            <div className="bg-white w-3/4 min-h-screen">                
+                <div className="flex-col mt-[-20%] flex items-center justify-center">
+                    <div className="flex justify-center w-full min-h-[200px]">
+                        <div className="grow flex items-center justify-center mt-[100px]">
+                            <Button><Share/></Button>
+                        </div>
+                        <YandexImage className="w-[20%] h-fit rounded-lg mt-0" width={100} height={100} patch={`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${mangaInfo.lat_name}%2Fbaner.jpg`}/>              
+                        <div className="grow flex items-center justify-center mt-[100px]">
+                            <Button><Star/></Button>
+                        </div>
+                    </div>
+                    <p className="text-xl mt-5">{mangaInfo?.title}</p>
+                    <div className="w-2/3">
+                        <TextMore className="mt-2 w-full opacity-80">
+                            {mangaInfo?.description}
+                        </TextMore>
+                    </div>
+                    <TabsDonwloads/>
+{/*                    <p>{mangaInfo?.in}</p>*/}
+                </div>
+            </div>
+        </div>
     )
 }
