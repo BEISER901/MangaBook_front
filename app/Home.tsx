@@ -13,6 +13,8 @@ import { Nav } from './Nav';
 
 import Image from 'next/image'
 
+import { useOnceCall } from "@/components/hooks/useOnceCall"
+
 import fetch from 'node-fetch';
 
 const ShazamLoading = dynamic(() => import('@/components/shared/loaders/shazam/Shazam'))
@@ -20,12 +22,14 @@ const DrawerAnswer = dynamic(() => import('./DrawerAnswer'))
 const FormInputQuestion = dynamic(() => import('./FormInputQuestion'))
 
 function kitcut(text, limit) {
-  text = text.trim();
-  if( text.length <= limit) return text;
+  if(text?.trim){    
+      text = text.trim();
+      if( text.length <= limit) return text;
 
-  text = text.slice(0, limit);
+      text = text.slice(0, limit);
 
-  return text.trim() + "...";
+      return text.trim() + "...";
+  }
 }
 
 export default function Home({env}) {
@@ -42,22 +46,40 @@ export default function Home({env}) {
 
     const profileDropdownRef = useRef<any>({})
 
-    useEffect(()=>{
+    useOnceCall(()=>{
         supabase.from('MangaList').select('title, description, lat_name, in').then(data=>{
             setManga(data.data)
         })
-    }, [])
+    })
 
     if (isLoading) {
         return (
             <ShazamLoading />)
     }
 
+    const TextCut = ({text, className}) => {
+        const ref = useRef<any>()
+        useEffect(()=>{
+            let truncatedText;
+            while (ref.current?.clientHeight < ref.current?.scrollHeight) {
+              if(ref.current?.innerText.split(' ').length < 2)break
+              const words = ref?.current.innerText.split(' ');
+              words.pop();
+              truncatedText = words.join(' ') + '...';
+              if(ref.current)ref.current.innerText = truncatedText;
+            }
+        }, [])
+        return(
+            <div ref={ref} className={"hover:text-gray-500 overflow-y-auto "+className}>{text}</div>
+        )
+    }
+
     const YandexImage = ({ patch }) => {
         const imageRef = useRef<any>()
         const [isImageFetched, setIsImageFetched] = useState(false)
-        useEffect(()=>{
-            if(!isImageFetched)
+        useOnceCall(()=>{
+            setIsImageFetched(true)
+            if(!isImageFetched){                
                 fetch(patch, {
                   headers: {
                     'Accept': 'application/json',
@@ -66,19 +88,19 @@ export default function Home({env}) {
                 })
                 .then(data=>data.json())
                 .then(data=>{
-                    if(imageRef.current && imageRef.current?.src)imageRef.current.src = data.sizes[11].url
+                    if(imageRef.current && imageRef.current?.src)imageRef.current.src = data.sizes[0].url
                 })
-            setIsImageFetched(true)
-        }, [isImageFetched])
+            }
+        })
         return (
-            <Image ref={imageRef} src="#"  fill unoptimized={true} alt=""></Image>
+            <Image ref={imageRef} src="#" fill unoptimized={true} alt=""/>
         )
     }
 
     const Main = () => {
         return(
             <div className="mt-2 flex items-center justify-center">
-                <div className="flex flex-col md:min-w-[600px] bg-white p-2 w-3/4 min-h-[200px] cursor-pointer">
+                <div className="flex flex-col bg-white p-2 w-full lg:w-3/4 min-h-[200px] cursor-pointer">
                     <p className="text-sm border-b border-gray w-full h-[25px] ">
                         Недавно добавленная манга:
                     </p>
@@ -90,13 +112,13 @@ export default function Home({env}) {
                                     <div className={idx==0?"":"border-b border-gray w-full"}/>
                                     <div onClick={()=>{
                                         window.location.href=`/manga/${info.lat_name}`
-                                    }} className="flex w-[48rem] h-[10rem] m-5">
-                                        <div className="w-[40rem] h-full relative">
+                                    }} className="flex relative m-5 h-[100px]">
+                                        <div className={`h-full grow-0 w-[100px] relative`}>
                                             <YandexImage patch={`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`}/>
                                         </div>
-                                        <div className="flex-col ml-[10px]">                                      
-                                            <div className="flex w-full border-b border-primary"><p className="hover:text-primary">{kitcut(info.title, 83)}</p>{info.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
-                                            <p className="hover:text-gray-500">{kitcut(info.description, 450)}</p>
+                                        <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
+                                            <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info.title, 83)}</p>{info.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
+                                            <TextCut className="grow w-full text-[10px]" text={info.description}/>
                                         </div>
                                     </div>
                                 </div>
@@ -129,7 +151,7 @@ export default function Home({env}) {
                 lamaToken={env?.LAMA_TOKEN??""}
                 type="blue"
             />
-            <div className="flex bg-blue-400bg-[url(/night-city.webp)] w-full h-[500px] justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
+            <div className="flex bg-blue-400bg-[url(/night-city.webp)] w-full justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
                 <Image width={900} height={100} src="mangabook-baner.png" unoptimized={true} alt="baner"></Image>
             </div> 
             <Main/>

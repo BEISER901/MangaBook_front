@@ -17,9 +17,9 @@ export const Nav = ({
     return (
         type==="blue"?
         <>            
-            <div className="flex absolute flex-wrap backdrop-blur justify-between w-full h-[60px] pl-20 pr-20">
+            <div className="flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20">
                 <Image className="relative" priority={true} src="/mangabook-icon.png" alt="Logo" width={100} height={100} />
-                <div className="text-white text-xl flex flex-col h-full justify-center">
+                <div className="text-white lg:text-xl flex flex-col h-full justify-center">
                     <p>Поиск / Каталог / Популярное / О Нас</p>
                 </div>
                 <Suspense fallback={<p>...</p>}>

@@ -32,6 +32,8 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 
+import { useOnceCall } from "@/components/hooks/useOnceCall"
+
 const donwloadByUrl = (url, filename) => {
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
@@ -81,7 +83,8 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     const YandexImage = ({ patch, ...props}) => {
         const imageRef = useRef<any>()
         const [isImageFetched, setIsImageFetched] = useState(false)
-        useEffect(()=>{
+        useOnceCall(()=>{
+            setIsImageFetched(true)
             if(!isImageFetched)
                 fetch(patch, {
                   headers: {
@@ -91,10 +94,9 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                 })
                 .then(data=>data.json())
                 .then(data=>{
-                    if(imageRef.current && imageRef.current?.src)imageRef.current.src = data.sizes?.[11].url
+                    if(imageRef.current && imageRef.current?.src)imageRef.current.src = data.sizes?.[0].url
                 })
-            setIsImageFetched(true)
-        }, [isImageFetched])
+        })
         return (
             <Image ref={imageRef} src="#" unoptimized={true} alt="" {...props}/>
         )
@@ -119,12 +121,12 @@ export default function Home({ params }: { params: { manga_name: string } }) {
 
     const TabsDonwloads = () => {
         return(
-            <Tabs defaultValue="account" className="w-[400px] mt-5">
+            <Tabs defaultValue={mangaInfo.urlEPub?"epub":mangaInfo.urlPdf?"pdf":"epub"} className="w-[400px] mt-5">
               <TabsList className="grid w-full grid-cols-2">
                 {mangaInfo.urlEPub?<TabsTrigger value="epub">Epub (Рекомендуем)</TabsTrigger>:<TabsTrigger value="epub" disabled>Epub (Не доступен)</TabsTrigger>}
                 {mangaInfo.urlPdf?<TabsTrigger value="pdf">Pdf</TabsTrigger>:<TabsTrigger value="pdf" disabled>Pdf (Не доступен)</TabsTrigger>}
               </TabsList>
-              <TabsContent value="account">
+              <TabsContent value="epub">
                 <Card>
                   <CardHeader>
                     <CardTitle>Epub</CardTitle>
@@ -141,7 +143,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                   </CardFooter>
                 </Card>
               </TabsContent>
-              <TabsContent value="password">
+              <TabsContent value="pdf">
                 <Card>
                   <CardHeader>
                     <CardTitle>PDF</CardTitle>
@@ -162,10 +164,8 @@ export default function Home({ params }: { params: { manga_name: string } }) {
 
     return (
         <div className="flex flex-col items-center min-h-screen">
-            <div className="w-full h-[250px] bg-black">
-                
-            </div>
-            <div className="bg-white w-3/4 min-h-screen">                
+            <div className="w-full lg:h-[300px] h-[300px] bg-black"/>
+            <div className="bg-white w-full lg:w-3/4 min-h-screen">                
                 <div className="flex-col mt-[-20%] flex items-center justify-center">
                     <div className="flex justify-center w-full min-h-[200px]">
                         <div className="grow flex items-center justify-center mt-[22%]">
