@@ -121,8 +121,8 @@ export default function Home({ params }: { params: { manga_name: string } }) {
         return(
             <Tabs defaultValue="account" className="w-[400px] mt-5">
               <TabsList className="grid w-full grid-cols-2">
-                {mangaInfo.urlEPub?<TabsTrigger value="account">Epub (Рекомендуем)</TabsTrigger>:<TabsTrigger disabled value="account">Epub (Не доступен)</TabsTrigger>}
-                {mangaInfo.urlPdf?<TabsTrigger active value="password">Pdf</TabsTrigger>:<TabsTrigger disabled value="password">Pdf (Не доступен)</TabsTrigger>}
+                {mangaInfo.urlEPub?<TabsTrigger value="epub">Epub (Рекомендуем)</TabsTrigger>:<TabsTrigger value="epub" disabled>Epub (Не доступен)</TabsTrigger>}
+                {mangaInfo.urlPdf?<TabsTrigger value="pdf">Pdf</TabsTrigger>:<TabsTrigger value="pdf" disabled>Pdf (Не доступен)</TabsTrigger>}
               </TabsList>
               <TabsContent value="account">
                 <Card>
@@ -133,6 +133,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                       <span className="mt-2">(Если Ваша электронная книга не самая мощная она может зависнуть на несколько минут где-то на 2-3 минуты, не пугайтесь после загрузки она больше не должна зависать до следуещого открытия.)</span>
                     </CardDescription>
                   </CardHeader>
+                  <div/>
                   <CardFooter>
                     <a href={mangaInfo.urlEPub} download={params.manga_name}>
                         <Button disabled={!mangaInfo.urlEPub} className="w-full">Загрузить</Button>

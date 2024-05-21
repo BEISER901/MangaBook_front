@@ -77,7 +77,7 @@ export default function Home({env}) {
 
     const Main = () => {
         return(
-            <div className="mt-2 flex items-center justify-center ">
+            <div className="mt-2 flex items-center justify-center">
                 <div className="flex flex-col md:min-w-[600px] bg-white p-2 w-3/4 min-h-[200px] cursor-pointer">
                     <p className="text-sm border-b border-gray w-full h-[25px] ">
                         Недавно добавленная манга:
