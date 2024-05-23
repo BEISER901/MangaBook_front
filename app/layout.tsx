@@ -19,7 +19,10 @@ export default function RootLayout({
 }) {
     return (
         <html lang="en">
-            <meta name="referrer" content="no-referrer"/>
+            <head>
+                <meta name="referrer" content="no-referrer"/>
+                <meta name="yandex-verification" content="b33ee46ac5ccc571" />
+            </head>
             <body className={diatype.className}>
                     {children}
             </body>
