@@ -21,7 +21,7 @@ export default function RootLayout({
         <html lang="en">
             <head>
                 <meta name="referrer" content="no-referrer"/>
-                <meta name="yandex-verification" content="b33ee46ac5ccc571" />
+                <meta name="yandex-verification" content="3864daabfaaf778b" />
             </head>
             <body className={diatype.className}>
                     {children}
