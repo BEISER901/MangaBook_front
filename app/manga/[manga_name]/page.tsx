@@ -34,6 +34,9 @@ import {
 
 import { useOnceCall } from "@/components/hooks/useOnceCall"
 
+import { useToast } from "@/components/ui/use-toast"
+
+
 const donwloadByUrl = (url, filename) => {
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
@@ -48,6 +51,7 @@ const donwloadByUrl = (url, filename) => {
 }
 
 export default function Home({ params }: { params: { manga_name: string } }) {
+    const { toast } = useToast()
     const supabase = createClient();
     const auth = useAuth(supabase)
 
@@ -164,7 +168,12 @@ export default function Home({ params }: { params: { manga_name: string } }) {
 
     return (
         <div className="flex flex-col items-center min-h-screen">
-            <div className="w-full lg:h-[300px] h-[300px] bg-black"/>
+            <div onClick = {()=>{
+                window.location.href="/"
+            }} className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 ml-5 cursor-pointer hover:text-grow-200">
+                {"< Домой"}
+            </div>
+            <div className="w-full lg:h-[300px] h-[300px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover"/>
             <div className="bg-white w-full lg:w-3/4 min-h-screen">                
                 <div className="flex-col mt-[-20%] flex items-center justify-center">
                     <div className="flex justify-center w-full min-h-[200px]">
