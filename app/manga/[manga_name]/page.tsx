@@ -78,7 +78,6 @@ export default function Home({ params }: { params: { manga_name: string } }) {
 
     useEffect(()=>{
         supabase.from('MangaList').select('title, description, lat_name, in, url_original').eq("lat_name", params.manga_name).then(data=>{
-            window.meta_description = data.data[0].description
             setMangaInfo(data.data[0])
         })
         fetchDownloadUrl()
