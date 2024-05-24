@@ -9,7 +9,7 @@ const diatype = localFont({
 
 export const metadata: Metadata = {
     title: 'MangaBook',
-    description: 'Законы, быстро.',
+    description: 'Полноценая манга в pdf и epub форматах для электронных книг.',
 }
 
 export default function RootLayout({

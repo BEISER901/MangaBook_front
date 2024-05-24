@@ -36,7 +36,6 @@ import { useOnceCall } from "@/components/hooks/useOnceCall"
 
 import { useToast } from "@/components/ui/use-toast"
 
-
 const donwloadByUrl = (url, filename) => {
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
@@ -79,6 +78,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
 
     useEffect(()=>{
         supabase.from('MangaList').select('title, description, lat_name, in, url_original').eq("lat_name", params.manga_name).then(data=>{
+            window.meta_description = data.data[0].description
             setMangaInfo(data.data[0])
         })
         fetchDownloadUrl()
@@ -170,7 +170,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
         <div className="flex flex-col items-center min-h-screen">
             <div onClick = {()=>{
                 window.location.href="/"
-            }} className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 ml-5 cursor-pointer hover:text-grow-200">
+            }} className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 cursor-pointer hover:text-grow-200">
                 {"< Домой"}
             </div>
             <div className="w-full lg:h-[300px] h-[300px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover"/>
