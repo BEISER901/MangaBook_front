@@ -9,7 +9,7 @@ const diatype = localFont({
 
 export const metadata: Metadata = {
     title: 'MangaBook',
-    description: 'Полноценая манга в pdf и epub форматах для электронных книг.',
+    description: 'Только у нас полноценая манга в pdf и epub форматах для электронных книг! Заходите скачивайте и читайте! Манга с переводом на русский язык. С разных сайтов таких как mangalib,mangahub и другие.',
 }
 
 export default function RootLayout({
