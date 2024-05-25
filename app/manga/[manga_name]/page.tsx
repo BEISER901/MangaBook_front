@@ -36,6 +36,13 @@ import { useOnceCall } from "@/components/hooks/useOnceCall"
 
 import { useToast } from "@/components/ui/use-toast"
 
+declare global {
+  interface Window {
+    yaContextCb?: any;
+    Ya?:any;
+  }
+}
+
 const donwloadByUrl = (url, filename) => {
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
@@ -81,6 +88,12 @@ export default function Home({ params }: { params: { manga_name: string } }) {
             setMangaInfo(data.data?.[0])
         })
         fetchDownloadUrl()
+        window.yaContextCb.push(()=>{
+            window.Ya.Context.AdvManager.render({
+                "blockId": "R-A-8874372-1",
+                "renderTo": "yandex_rtb_R-A-8874372-1"
+            })
+        })
     }, [])
 
     const YandexImage = ({ patch, ...props}) => {
@@ -190,6 +203,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                             {mangaInfo?.description}
                         </TextMore>
                     </div>
+                    <div id="yandex_rtb_R-A-8874372-1"></div>
                     <TabsDonwloads/>
 {/*                    <p>{mangaInfo?.in}</p>*/}
                 </div>

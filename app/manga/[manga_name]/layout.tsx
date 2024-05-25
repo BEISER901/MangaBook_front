@@ -18,10 +18,6 @@ export default function MangaInfoLayout({
     children: React.ReactNode
 }) {
     return (
-        <html>
-            <body>
-                {children}
-            </body>
-        </html>
+        <section>{children}</section>
     )
 }

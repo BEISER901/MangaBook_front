@@ -6,7 +6,7 @@ function generateSiteMap(mangaList) {
    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
      <!--We manually set the two URLs we know already-->
      <url>
-       <loc>https://mangabook.me</loc>
+       <loc>https://mangabook.me/</loc>
      </url>
      ${mangaList
        .map(({ lat_name }) => {

@@ -22,9 +22,12 @@ export default function RootLayout({
             <head>
                 <meta name="referrer" content="no-referrer"/>
                 <meta name="yandex-verification" content="3864daabfaaf778b" />
+                <script>window.yaContextCb=window.yaContextCb||[]</script>
+                <script src="https://yandex.ru/ads/system/context.js" async></script>
             </head>
             <body className={diatype.className}>
                 {children}
+                <script>window.Ya = Ya</script>
             </body>
         </html>
     )
