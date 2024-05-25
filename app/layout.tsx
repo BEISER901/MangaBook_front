@@ -24,7 +24,7 @@ export default function RootLayout({
                 <meta name="yandex-verification" content="3864daabfaaf778b" />
             </head>
             <body className={diatype.className}>
-                    {children}
+                {children}
             </body>
         </html>
     )
