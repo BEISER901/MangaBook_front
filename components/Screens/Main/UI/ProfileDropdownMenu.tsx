@@ -28,7 +28,6 @@ import {
 } from "lucide-react"
 
 import { AuthModal } from "@/components/Screens/Main/Modals/AuthModal"
-import { DownloadPage } from "@/components/Screens/Main/Modals/DownloadPage"
 import { UserProfile } from "@/components/Screens/Main/Modals/UserProfile"
 
 import { Button } from "@/components/ui/button"
@@ -52,8 +51,8 @@ export const ProfileDropdownMenu = ({ login, userMetadata, supabase, auth, profi
         if(userMetadata){
             setDocumentsOpen(downloadableDocuments)
         }
-        setRegorloginOpen(searchParams.get("type") == "recovery")
-        setResetPassword(searchParams.get("type") == "recovery")
+        setRegorloginOpen(searchParams?.get("type") == "recovery")
+        setResetPassword(searchParams?.get("type") == "recovery")
         if((new URLSearchParams(window.location.hash.slice())).get("type")){
             router.push("?type="+(new URLSearchParams(window.location.hash.slice())).get("type"))
             location.reload()
@@ -113,22 +112,10 @@ export const ProfileDropdownMenu = ({ login, userMetadata, supabase, auth, profi
                         userMetadata?
                         <UserProfile userMetadata={userMetadata} />
                         :
-                        <AuthModal resetPassword={searchParams.get("resetPassword")=="true"} auth={auth} />
+                        <AuthModal resetPassword={searchParams?.get("resetPassword")=="true"} auth={auth} />
                     }
                 </DialogContent>
             </Dialog>
-            {
-                userMetadata?                
-                    <Dialog open={documentsOpen} onOpenChange={isOpen=>{
-                        setDocumentsOpen(isOpen)
-                        setDownloadableDocuments(null)
-                    }}>
-                        <DialogContent className="sm:max-w-[425px]">
-                            <DownloadPage lamaToken={lamaToken} supabase={supabase} userMetadata={userMetadata} downloadableDocuments={downloadableDocuments} setDownloadableDocuments={setDownloadableDocuments} setDocumentsOpen={setDocumentsOpen}/>
-                        </DialogContent>
-                    </Dialog>
-                :<></>
-            }
         </>
     )
 }

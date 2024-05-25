@@ -19,7 +19,6 @@ import fetch from 'node-fetch';
 
 const ShazamLoading = dynamic(() => import('@/components/shared/loaders/shazam/Shazam'))
 const DrawerAnswer = dynamic(() => import('./DrawerAnswer'))
-const FormInputQuestion = dynamic(() => import('./FormInputQuestion'))
 
 function kitcut(text, limit) {
   if(text?.trim){    
@@ -110,13 +109,13 @@ export default function Home({env}) {
     }
 
     const Main = () => {
-        const [manga, setManga] = useState([])
+        const [manga, setManga] = useState<any[]>([])
         useOnceCall(()=>{
             const intervalId = setInterval(()=>{
                 if(elementInViewport(document.getElementById("end"))){
-                    setManga(currents=>[...currents, {}, {}, {}, {}])
+                    setManga((currents)=>[...currents, {}, {}, {}, {}])
                     supabase.from('MangaList').select('title, description, lat_name, in').range(paginationCount, paginationCount+3).then(data=>{
-                        setManga(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...data.data])
+                        setManga(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
                     })
                     paginationCount+=4
                 }else{
@@ -127,10 +126,10 @@ export default function Home({env}) {
                 if(elementInViewport(document.getElementById("end")) && !mangaContinue){
                     const intervalId = setInterval(()=>{
                         if(elementInViewport(document.getElementById("end"))  && !mangaContinue ){
-                            setManga(currents=>[...currents, {}, {}, {}, {}])
+                            setManga((currents)=>[...currents, {}, {}, {}, {}])
                             supabase.from('MangaList').select('title, description, lat_name, in').range(paginationCount, paginationCount+3).then(data=>{
-                                setManga(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...data.data])
-                                if(data.data.length < 4){
+                                setManga(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
+                                if((data.data??[]).length < 4){
                                     mangaContinue = true
                                 }
                             })
