@@ -28,7 +28,7 @@ async function generateSiteMap(mangaList) {
        <url>
            <loc>${`${EXTERNAL_DATA_URL}/${lat_name}`}</loc>
             <image:image>
-              <image:loc>${baner_url.url}</image:loc>
+              <image:loc>${baner_url.url.replace(/&/g,"&amp;")}</image:loc>
             </image:image>
        </url>
      `;
