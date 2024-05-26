@@ -22,7 +22,8 @@ export default function RootLayout({
             <head>
                 <meta name="referrer" content="no-referrer"/>
                 <meta name="yandex-verification" content="3864daabfaaf778b" />
-                <link rel="icon" href="favicon.ico" type="image/x-icon"/>
+                <link rel="icon" href="https://mangabook.me/favicon.ico" type="image/x-icon"/>
+                <link rel="icon" href="http://localhost:3000//favicon.ico" type="image/x-icon"/>
                 <script>window.yaContextCb=window.yaContextCb||[]</script>
                 <script src="https://yandex.ru/ads/system/context.js" async></script>
             </head>
