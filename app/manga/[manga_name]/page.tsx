@@ -90,8 +90,8 @@ export default function Home({ params }: { params: { manga_name: string } }) {
         fetchDownloadUrl()
         window.yaContextCb.push(()=>{
             window.Ya.Context.AdvManager.render({
-                "blockId": "R-A-8874372-1",
-                "renderTo": "yandex_rtb_R-A-8874372-1"
+                "blockId": "R-A-8913340-1",
+                "renderTo": "yandex_rtb_R-A-8913340-1"
             })
         })
     }, [])
@@ -197,7 +197,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                             {mangaInfo?.description}
                         </TextMore>
                     </div>
-                    <div className="w-2/3" id="yandex_rtb_R-A-8874372-1"></div>
+                    <div className="w-2/3" id="yandex_rtb_R-A-8913340-1"></div>
                     <TabsDonwloads/>
 {/*                    <p>{mangaInfo?.in}</p>*/}
                 </div>
