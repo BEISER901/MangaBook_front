@@ -21,6 +21,7 @@ export default function RootLayout({
         <html lang="en">
             <head>
                 <meta name="referrer" content="no-referrer"/>
+                <meta name="google-site-verification" content="BSokl7S1MAa_wRxWV7EQNYcNqG7U5FYPjpMLVpPq0zM" />
                 <meta name="yandex-verification" content="3864daabfaaf778b" />
                 <link rel="icon" href="https://mangabook.me/favicon.ico" type="image/x-icon"/>
                 <link rel="icon" href="http://localhost:3000//favicon.ico" type="image/x-icon"/>
