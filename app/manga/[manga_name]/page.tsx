@@ -191,8 +191,21 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                     <div className="flex justify-center w-full min-h-[200px]">
                         <div className="grow flex items-center justify-center mt-[22%]">
                             <Button><Share/></Button>
-                        </div>
-                        <YandexImage className="w-[20%] h-fit rounded-lg mt-0 min-w-[100px]" width={100} height={100} patch={`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${mangaInfo.lat_name}%2Fbaner.jpg`}/>              
+                        </div>              
+                        <Image className="w-[20%] h-fit rounded-lg mt-0 min-w-[100px]" width={100} height={100} ref={ref=>{
+                            if(mangaInfo.lat_name && ref)
+                                fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${mangaInfo.lat_name}%2Fbaner.jpg`, {
+                                  headers: {
+                                    'Accept': 'application/json',
+                                    'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+                                  }
+                                })
+                                .then(data=>data.json())
+                                .then(data=>{
+                                    ref.src = data.sizes?.[0].url
+                                })
+                        }} src="#" alt=""/>
+
                         <div className="grow flex items-center justify-center mt-[22%]">
                             <Button><Star/></Button>
                         </div>

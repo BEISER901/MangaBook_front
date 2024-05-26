@@ -28,7 +28,6 @@ export default function RootLayout({
             </head>
             <body className={diatype.className}>
                 {children}
-                <script>window.Ya = Ya</script>
             </body>
         </html>
     )

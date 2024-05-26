@@ -83,31 +83,6 @@ export default function Home({env}) {
         )
     }
 
-    const YandexImage = ({ patch }) => {
-        const imageRef = useRef<any>()
-        const [isImageFetched, setIsImageFetched] = useState(false)
-        useEffect(()=>{
-            if(patch){                
-                setIsImageFetched(true)
-                if(!isImageFetched){                
-                    fetch(patch, {
-                      headers: {
-                        'Accept': 'application/json',
-                        'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
-                      }
-                    })
-                    .then(data=>data.json())
-                    .then(data=>{
-                        if(imageRef.current && imageRef.current?.src)imageRef.current.src = data.sizes?.[0].url;
-                    })
-                }
-            }
-        }, [patch])
-        return (
-            <Image ref={imageRef} src="#" fill alt=""/>
-        )
-    }
-
     const Main = () => {
         const [manga, setManga] = useState<any[]>([])
         useOnceCall(()=>{
@@ -157,7 +132,19 @@ export default function Home({env}) {
                                         if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
                                     }} className="flex relative m-5 h-[100px]">
                                         <div className={`h-full grow-0 w-[100px] relative`}>
-                                            <YandexImage patch={info?.lat_name?`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`:undefined}/>
+                                            <Image ref={ref=>{
+                                                if(info.lat_name && ref && (window.location.href+"#")===ref.src)
+                                                    fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
+                                                      headers: {
+                                                        'Accept': 'application/json',
+                                                        'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+                                                      }
+                                                    })
+                                                    .then(data=>data.json())
+                                                    .then(data=>{
+                                                        ref.src = data.sizes?.[0].url
+                                                    })
+                                            }} src="#" fill alt=""/>
                                         </div>
                                         <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
                                             <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
@@ -174,6 +161,9 @@ export default function Home({env}) {
         )
     }
 
+/*                                if(imageRef.current && imageRef.current?.src)imageRef.current.src = data.sizes?.[0].url;*/
+/*                                            <YandexImage patch={info?.lat_name?`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`:undefined}/>
+*/
 /*                                        <div className="text-center w-[525px] flex flex-col-reverse h-full bg-contain bg-center" style={{backgroundImage: `url(${info.url_baner})`}}>
                                             <div className="flex flex-col-reverse h-[50px] w-full text-white bg-gradient-to-t from-black">
                                                 <p className="mb-[10px]">Манга</p>
@@ -196,7 +186,7 @@ export default function Home({env}) {
                 lamaToken={env?.LAMA_TOKEN??""}
             />
             <div className="flex bg-blue-400bg-[url(/night-city.webp)] w-full justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
-                <Image width={900} height={100} src="mangabook-baner.png" unoptimized={true} alt="baner"></Image>
+                <Image className="h-auto" width={900} height={900} src="mangabook-baner.png" priority={true} alt="baner"></Image>
             </div>
             <div id="nav_trigger"/> 
             <Main/>
