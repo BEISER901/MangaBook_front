@@ -96,27 +96,6 @@ export default function Home({ params }: { params: { manga_name: string } }) {
         })
     }, [])
 
-    const YandexImage = ({ patch, ...props}) => {
-        const imageRef = useRef<any>()
-        const [isImageFetched, setIsImageFetched] = useState(false)
-        useOnceCall(()=>{
-            setIsImageFetched(true)
-            if(!isImageFetched)
-                fetch(patch, {
-                  headers: {
-                    'Accept': 'application/json',
-                    'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
-                  }
-                })
-                .then(data=>data.json())
-                .then(data=>{
-                    if(imageRef.current && imageRef.current?.src)imageRef.current.src = data.sizes?.[0].url
-                })
-        })
-        return (
-            <Image ref={imageRef} src="#" unoptimized={true} alt="" {...props}/>
-        )
-    }
     const TextMore = ({children, ...props}) => {
         const [isOpen, setIsOpen] = useState(false)
         function kitcut(text, limit) {
@@ -185,38 +164,40 @@ export default function Home({ params }: { params: { manga_name: string } }) {
             }} className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 cursor-pointer hover:text-grow-200">
                 {"< Домой"}
             </div>
-            <div className="w-full lg:h-[300px] h-[300px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover"/>
-            <div className="bg-white w-full lg:w-3/4 min-h-screen">                
-                <div className="flex-col mt-[-20%] flex items-center justify-center">
-                    <div className="flex justify-center w-full min-h-[200px]">
-                        <div className="grow flex items-center justify-center mt-[22%]">
-                            <Button><Share/></Button>
-                        </div>              
-                        <Image className="w-[20%] h-fit rounded-lg mt-0 min-w-[100px]" width={100} height={100} ref={ref=>{
-                            if(mangaInfo.lat_name && ref)
-                                fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${mangaInfo.lat_name}%2Fbaner.jpg`, {
-                                  headers: {
-                                    'Accept': 'application/json',
-                                    'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
-                                  }
-                                })
-                                .then(data=>data.json())
-                                .then(data=>{
-                                    ref.src = data.sizes?.[0].url
-                                })
-                        }} src="#" alt=""/>
+            <div className="w-full lg:h-[50vh] h-[400px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover">
+                <div className="w-full h-full bg-[rgb(0,0,0,0.2)]"/>
+            </div>
+            <div className="flex w-full mt-[-33vh] lg:mt-[-33vh] lg:mb-[5vh]">
+                <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[-30px]">
+                    <Button><Share/></Button>
+                </div>              
+                <Image className="w-[20%] h-fit rounded-lg mt-0 min-w-[150px] max-w-[160px] mt-[50px]" width={100} height={100} ref={ref=>{
+                    if(mangaInfo.lat_name && ref)
+                        fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${mangaInfo.lat_name}%2Fbaner.jpg`, {
+                          headers: {
+                            'Accept': 'application/json',
+                            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+                          }
+                        })
+                        .then(data=>data.json())
+                        .then(data=>{
+                            ref.src = data.sizes?.[0].url
+                        })
+                }} src="#" alt=""/>
 
-                        <div className="grow flex items-center justify-center mt-[22%]">
-                            <Button><Star/></Button>
-                        </div>
-                    </div>
-                    <p className="text-xl mt-5">{mangaInfo?.title}</p>
+                <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[-30px]">
+                    <Button><Star/></Button>
+                </div>
+            </div>
+            <div className="bg-white w-full lg:w-3/4">                
+                <div className="flex-col flex items-center justify-center">
+                    <p className="text-xl mt-5 w-2/3 text-center">{mangaInfo?.title}</p>
                     <div className="w-2/3">
                         <TextMore className="mt-2 w-full opacity-80">
                             {mangaInfo?.description}
                         </TextMore>
                     </div>
-                    <div id="yandex_rtb_R-A-8874372-1"></div>
+                    <div className="w-2/3" id="yandex_rtb_R-A-8874372-1"></div>
                     <TabsDonwloads/>
 {/*                    <p>{mangaInfo?.in}</p>*/}
                 </div>
