@@ -20,7 +20,10 @@ async function generateSiteMap(mangaList) {
             xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
      <!--We manually set the two URLs we know already-->
      <url>
-       <loc>https://mangabook.me/</loc>
+      <loc>https://mangabook.me/</loc>
+      <image:image>
+        <image:loc>https://mangabook.me/mangabook-icon.png</image:loc>
+      </image:image>
      </url>
      ${mangaListAndImages
        .map(({ lat_name, baner_url }) => {
