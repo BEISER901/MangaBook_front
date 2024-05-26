@@ -43,7 +43,9 @@ export const Nav = ({
         !navFixed?
         <>            
             <div className="flex absolute flex-wrap backdrop-blur items-center justify-center  w-full h-[60px] lg:pl-20 lg:pr-20">
-                <Image className="relative w-auto" width={100} height={100} priority={true} src="/mangabook-icon.png" alt="Logo" />
+                <div className="w-[100px] h-full relative">
+                    <Image fill priority={true} src="/mangabook-icon.png" alt="Logo" />
+                </div>
 {/*                <div className="text-white lg:text-xl flex flex-col h-full justify-center">
                     <p>Поиск / Каталог / Популярное / О Нас</p>
                 </div>
