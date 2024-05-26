@@ -117,10 +117,20 @@ export default function Home({env}) {
             })
         })
         return(
-            <div className="mt-2 flex items-center justify-center">
-                <div className="flex flex-col bg-white p-2 w-full lg:w-3/4 min-h-[200px] cursor-pointer">
-                    <p className="text-sm border-b border-gray w-full h-[25px] ">
-                        Недавно добавленная манга:
+            <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
+                <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] cursor-pointer gap-y-2.5">
+                    <p className="text-sm border-b border-gray w-full h-[25px] pl-5">
+                        Новости 📌
+                    </p>                        
+                    <div className="bg-gray-100 p-2">
+                        <h1 className="text-[14px]">Мы стартовали! 🎉🥳</h1>
+                        <div className="text-[12px]">Спасибо что Вы с нами. Приятного чтения :3</div>
+{/*                        <div className="border-b border-gray w-full"/>*/}
+                    </div>
+                </div>
+                <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] cursor-pointer">
+                    <p className="text-sm border-b border-gray w-full h-[25px] pl-5">
+                        Недавно добавленная манга
                     </p>
  {/*                   <a href="https://getfile.dokpub.com/yandex/get/https://disk.yandex.kz/i/Y7LGY073Vkj4uQ" download>Скачать файл</a>*/}
                     {
@@ -185,7 +195,7 @@ export default function Home({env}) {
                 login={login}
                 lamaToken={env?.LAMA_TOKEN??""}
             />
-            <div className="flex bg-blue-400bg-[url(/night-city.webp)] w-full justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
+            <div className="flex shadow-xl bg-blue-400bg-[url(/night-city.webp)] w-full justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
                 <Image className="h-auto" width={900} height={900} src="mangabook-baner.png" priority={true} alt="baner"></Image>
             </div>
             <div id="nav_trigger"/> 
