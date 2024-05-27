@@ -164,10 +164,10 @@ export default function Home({ params }: { params: { manga_name: string } }) {
             }} className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 cursor-pointer hover:text-grow-200">
                 {"< Домой"}
             </div>
-            <div className="w-full lg:h-[50vh] h-[500px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover">
+            <div className="w-full lg:h-[500px] h-[500px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover">
                 <div className="w-full h-full bg-[rgb(0,0,0,0.2)]"/>
             </div>
-            <div className="flex w-full mt-[-300px] lg:mt-[-33vh] mt-[-350px] lg:mb-[5vh]">
+            <div className="flex w-full mt-[-300px] lg:mt-[-325px] mt-[-350px] lg:mb-[5vh]">
                 <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[0px]">
                     <Button><Share/></Button>
                 </div>              
@@ -189,7 +189,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                     <Button><Star/></Button>
                 </div>
             </div>
-            <div className="bg-white w-full lg:w-3/4 rounded-t-[60px]">                
+            <div className="bg-white w-full lg:w-3/4 lg:rounded-none rounded-t-[60px]">                
                 <div className="flex-col flex items-center justify-center">
                     <p className="text-xl mt-5 w-2/3 text-center">{mangaInfo?.title}</p>
                     <div className="w-2/3">
