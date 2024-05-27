@@ -90,8 +90,8 @@ export default function Home({ params }: { params: { manga_name: string } }) {
         fetchDownloadUrl()
         window.yaContextCb.push(()=>{
             window.Ya.Context.AdvManager.render({
-                "blockId": "R-A-8874372-1",
-                "renderTo": "yandex_rtb_R-A-8874372-1"
+                "blockId": "R-A-8923111-1",
+                "renderTo": "yandex_rtb_R-A-8923111-1"
             })
         })
     }, [])
