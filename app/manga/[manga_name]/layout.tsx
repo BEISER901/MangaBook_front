@@ -7,8 +7,8 @@ export const generateMetadata = async (
     const supabase = createClient()
     const {data, error} = await supabase.from('MangaList').select('title, description').eq("lat_name", params.manga_name)
   return {
-    title: data?.[0]?.title??"Манга не найдена",
-    description: data?.[0]?.description??"Не удалось найти описание",
+    title: `"${data?.[0]?.title}"` + ". В PDF и EPub формате."??"Манга не найдена",
+    description: data?.[0]?.description+". Скачать на mangabook.me!"??"Не удалось найти описание",
   };
 }
 
