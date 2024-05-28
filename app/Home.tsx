@@ -1,4 +1,4 @@
-'use client'
+ 'use client'
 import React, { useState, useEffect, useRef, useMemo } from "react"
 import { ChevronUpIcon } from "@radix-ui/react-icons"
 import { Button } from "@/components/ui/button"
@@ -51,8 +51,15 @@ function elementInViewport(el) {
   );
 }
 
+const elementRightScroled = (el) => {
+    return el.scrollLeft+400 >= el.scrollWidth - el.clientWidth-1
+} 
+
+
 let paginationCount = 0
+let paginationCountLastChanged = 0
 let mangaContinue = false
+let mangaContinueLastChanged = false
 
 export default function Home({env}) {
     const supabase = createClient();
@@ -85,11 +92,12 @@ export default function Home({env}) {
 
     const Main = () => {
         const [manga, setManga] = useState<any[]>([])
+        const [mangaLastChanged, setMangaLastChanged] = useState<any[]>([])
         useOnceCall(()=>{
             const intervalId = setInterval(()=>{
                 if(elementInViewport(document.getElementById("end"))){
                     setManga((currents)=>[...currents, {}, {}, {}, {}])
-                    supabase.from('MangaList').select('title, description, lat_name, in').range(paginationCount, paginationCount+3).then(data=>{
+                    supabase.from('MangaList').select('id, title, description, lat_name, in').order('id', {ascending: false}).range(paginationCount, paginationCount+3).then(data=>{
                         setManga(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
                     })
                     paginationCount+=4
@@ -97,12 +105,45 @@ export default function Home({env}) {
                     clearInterval(intervalId)
                 }
             }, 500)
+            const intervalIdLastChanged = setInterval(()=>{
+                if(elementRightScroled(document.getElementById("lastChanged"))){
+                    setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
+                    supabase.from('MangaList').select('changed, title, description, lat_name').order('changed').range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
+                        setMangaLastChanged(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
+                    })
+                    paginationCountLastChanged+=4
+                }else{
+                    clearInterval(intervalIdLastChanged)
+                }
+            }, 500)
+            document?.getElementById("lastChanged")?.addEventListener('scroll', event => {
+                if(elementRightScroled(document.getElementById("lastChanged")) && !mangaContinueLastChanged){
+                    const intervalId = setInterval(()=>{
+                        if(elementRightScroled(document.getElementById("lastChanged"))  && !mangaContinueLastChanged ){
+                            setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
+                            supabase.from('MangaList').select('changed, title, description, lat_name', { count: 'exact' }).order('changed').range(paginationCount, paginationCount+3).then(data=>{
+                                setMangaLastChanged(currents=>{
+                                    const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                                    if((data.count??0) <= paginationCountLastChanged){
+                                        if(arr.length)arr.length = (data.count??0)
+                                        mangaContinueLastChanged = true
+                                    }
+                                    return arr
+                                })
+                            })
+                            paginationCountLastChanged+=4
+                        }else{
+                            clearInterval(intervalId)
+                        }
+                    }, 500)   
+                }
+            })
             document.addEventListener('scroll', event => {
                 if(elementInViewport(document.getElementById("end")) && !mangaContinue){
                     const intervalId = setInterval(()=>{
                         if(elementInViewport(document.getElementById("end"))  && !mangaContinue ){
                             setManga((currents)=>[...currents, {}, {}, {}, {}])
-                            supabase.from('MangaList').select('title, description, lat_name, in').range(paginationCount, paginationCount+3).then(data=>{
+                            supabase.from('MangaList').select('id, title, description, lat_name, in').order('id', {ascending: false}).range(paginationCount, paginationCount+3).then(data=>{
                                 setManga(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
                                 if((data.data??[]).length < 4){
                                     mangaContinue = true
@@ -118,6 +159,48 @@ export default function Home({env}) {
         })
         return(
             <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
+                <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 h-[300px] cursor-pointer">
+                    <p className="text-lg border-b border-gray w-full h-[25px] pl-5">
+                        Недавно обновленное
+                    </p>
+ {/*                   <a href="https://getfile.dokpub.com/yandex/get/https://disk.yandex.kz/i/Y7LGY073Vkj4uQ" download>Скачать файл</a>*/}
+                    <div id="lastChanged" className="flex overflow-x-auto overflow-y-hidden h-full">                        
+                        {
+                            mangaLastChanged.map((info, idx)=>{
+                                return(
+                                    <div key={idx}>
+                                        <div className={idx==0?"":"border-b border-gray w-full"}/>
+                                        <div onClick={()=>{
+                                            if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
+                                        }} className="flex flex-col relative m-5">
+                                            <div className={`grow-0 w-[100px] h-[140px] relative`}>
+                                                <Image ref={ref=>{
+                                                    if(info.lat_name && ref && (window.location.href+"#")===ref.src)
+                                                        fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
+                                                          headers: {
+                                                            'Accept': 'application/json',
+                                                            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+                                                          }
+                                                        })
+                                                        .then(data=>data.json())
+                                                        .then(data=>{
+                                                            if(data.sizes?.[0].url){
+                                                                ref.src = data.sizes?.[0].url
+                                                            }else{
+                                                                ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
+                                                            }
+                                                        })
+                                                }} src="#" fill alt=""/>
+                                            </div>                                      
+                                            <div className="flex w-full text-[10px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p></div>
+                                        </div>
+                                    </div>
+                                )
+                            })
+                        }
+                        <div className="" id="endLastChanged"/>
+                    </div>
+                </div>
                 <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] cursor-pointer gap-y-2.5">
                     <p className="text-sm border-b border-gray w-full h-[25px] pl-5">
                         Новости 📌
@@ -152,7 +235,11 @@ export default function Home({env}) {
                                                     })
                                                     .then(data=>data.json())
                                                     .then(data=>{
-                                                        ref.src = data.sizes?.[0].url
+                                                        if(data.sizes?.[0].url){
+                                                            ref.src = data.sizes?.[0].url
+                                                        }else{
+                                                            ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
+                                                        }
                                                     })
                                             }} src="#" fill alt=""/>
                                         </div>

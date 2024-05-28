@@ -84,8 +84,8 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     }
 
     useEffect(()=>{
-        supabase.from('MangaList').select('title, description, lat_name, in, url_original').eq("lat_name", params.manga_name).then(data=>{
-            setMangaInfo(data.data?.[0])
+        supabase.from('MangaList').select('title, description, lat_name, in, url_original, changed').eq("lat_name", params.manga_name).then(data=>{
+            setMangaInfo({...data.data?.[0], changed: new Date(data.data?.[0].changed)})
         })
         fetchDownloadUrl()
         window.yaContextCb.push(()=>{
@@ -189,8 +189,22 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                     <Button><Star/></Button>
                 </div>
             </div>
-            <div className="bg-white w-full lg:w-3/4 lg:rounded-none rounded-t-[60px]">                
+            <div className="bg-white w-full lg:w-3/4 lg:rounded-none rounded-t-[60px]">
                 <div className="flex-col flex items-center justify-center">
+                    <div className="flex flex-col pt-5 gap-y-2">
+                        <div className="flex justify-center w-full">
+                            < a href={mangaInfo.url_original} target="_blank">                                
+                                <Button variant="outline" className="gap-x-2.5">
+                                    <Image className="h-full w-auto" src="https://mangalib.me/favicon.ico" alt="icon" width={100} height={100}/> 
+                                        Оригинал 
+                                </Button>
+                            </a>
+                            <Button variant="outline" className="bg-green-500 text-white">{mangaInfo.in}</Button>
+                        </div>
+                        <div>
+                            <Button variant="outline">{mangaInfo.changed?`Последние обновление: ${(mangaInfo.changed?.getDate().toString().length == 1?"0": "") + mangaInfo.changed?.getDate()}.${(mangaInfo.changed?.getMonth().toString().length == 1?"0": "") + mangaInfo.changed?.getMonth()}.${mangaInfo.changed?.getFullYear()} ${(mangaInfo.changed?.getHours().toString().length == 1?"0": "") + mangaInfo.changed?.getHours()}:${(mangaInfo.changed?.getMinutes().toString().length == 1?"0": "") + mangaInfo.changed?.getMinutes()}:${(mangaInfo.changed?.getSeconds().toString().length == 1?"0": "") + mangaInfo.changed?.getSeconds()}`:""}</Button>
+                        </div>
+                    </div>                
                     <p className="text-xl mt-5 w-2/3 text-center">{mangaInfo?.title}</p>
                     <div className="w-2/3">
                         <TextMore className="mt-2 w-full opacity-80">
