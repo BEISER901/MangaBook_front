@@ -181,7 +181,11 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                         })
                         .then(data=>data.json())
                         .then(data=>{
-                            ref.src = data.sizes?.[0].url
+                            if(data.sizes?.[0].url){
+                                ref.src = data.sizes?.[0].url
+                            }else{
+                                ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
+                            }
                         })
                 }} src="#" alt=""/>
 

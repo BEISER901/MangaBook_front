@@ -94,6 +94,11 @@ export default function Home({env}) {
         const [manga, setManga] = useState<any[]>([])
         const [mangaLastChanged, setMangaLastChanged] = useState<any[]>([])
         useOnceCall(()=>{
+            setManga((currents)=>[...currents, {}, {}, {}, {}])
+            supabase.from('MangaList').select('id, title, description, lat_name, in').order('id', {ascending: false}).range(paginationCount, paginationCount+3).then(data=>{
+                setManga(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
+            })
+            paginationCount+=4
             const intervalId = setInterval(()=>{
                 if(elementInViewport(document.getElementById("end"))){
                     setManga((currents)=>[...currents, {}, {}, {}, {}])
@@ -105,10 +110,15 @@ export default function Home({env}) {
                     clearInterval(intervalId)
                 }
             }, 500)
+            setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
+            supabase.from('MangaList').select('changed, title, description, lat_name').order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
+                setMangaLastChanged(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
+            })
+            paginationCountLastChanged+=4
             const intervalIdLastChanged = setInterval(()=>{
                 if(elementRightScroled(document.getElementById("lastChanged"))){
                     setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
-                    supabase.from('MangaList').select('changed, title, description, lat_name').order('changed').range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
+                    supabase.from('MangaList').select('changed, title, description, lat_name').order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
                         setMangaLastChanged(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
                     })
                     paginationCountLastChanged+=4
@@ -121,11 +131,10 @@ export default function Home({env}) {
                     const intervalId = setInterval(()=>{
                         if(elementRightScroled(document.getElementById("lastChanged"))  && !mangaContinueLastChanged ){
                             setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
-                            supabase.from('MangaList').select('changed, title, description, lat_name', { count: 'exact' }).order('changed').range(paginationCount, paginationCount+3).then(data=>{
+                            supabase.from('MangaList').select('changed, title, description, lat_name', { count: 'exact' }).order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
                                 setMangaLastChanged(currents=>{
                                     const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
                                     if((data.count??0) <= paginationCountLastChanged){
-                                        if(arr.length)arr.length = (data.count??0)
                                         mangaContinueLastChanged = true
                                     }
                                     return arr
@@ -143,8 +152,14 @@ export default function Home({env}) {
                     const intervalId = setInterval(()=>{
                         if(elementInViewport(document.getElementById("end"))  && !mangaContinue ){
                             setManga((currents)=>[...currents, {}, {}, {}, {}])
-                            supabase.from('MangaList').select('id, title, description, lat_name, in').order('id', {ascending: false}).range(paginationCount, paginationCount+3).then(data=>{
-                                setManga(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
+                            supabase.from('MangaList').select('id, title, description, lat_name, in', { count: 'exact' }).order('id', {ascending: false}).range(paginationCount, paginationCount+3).then(data=>{
+                                setManga(currents=>{
+                                    const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                                    if((data.count??0) <= paginationCount){
+                                        mangaContinue = true
+                                    }
+                                    return arr
+                                })
                                 if((data.data??[]).length < 4){
                                     mangaContinue = true
                                 }
