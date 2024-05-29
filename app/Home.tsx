@@ -221,6 +221,11 @@ export default function Home({env}) {
                         Новости 📌
                     </p>                        
                     <div className="bg-gray-100 p-2">
+                        <h1 className="text-[14px]">MangaBook V1 🔍</h1>
+                        <div className="text-[12px]">Воспользуйтесь поиском чтобы найти нужную Вам мангу!</div>
+{/*                        <div className="border-b border-gray w-full"/>*/}
+                    </div>
+                    <div className="bg-gray-100 p-2">
                         <h1 className="text-[14px]">Мы стартовали! 🎉🥳</h1>
                         <div className="text-[12px]">Спасибо что Вы с нами. Приятного чтения :3</div>
 {/*                        <div className="border-b border-gray w-full"/>*/}
