@@ -234,3 +234,9 @@ div:has(> .delete_overlay):hover  .delete_overlay{
     clip-path: inset(0 -0.2ch 0 0)
   }
 }
+
+@keyframes closeUp {
+  to {
+    matgin-top: -100px;
+  }
+}
