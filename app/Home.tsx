@@ -1,8 +1,9 @@
  'use client'
-import React, { useState, useEffect, useRef, useMemo } from "react"
+import React, { useState, useEffect, useRef, useMemo, useCallback } from "react"
 import { ChevronUpIcon } from "@radix-ui/react-icons"
 import { Button } from "@/components/ui/button"
 import { Session, UserMetadata } from '@supabase/supabase-js'
+import { Badge } from "@/components/ui/badge"
 
 import { createClient } from '@/utils/supabase/client'
 
@@ -55,11 +56,41 @@ const elementRightScroled = (el) => {
     return el.scrollLeft+400 >= el.scrollWidth - el.clientWidth-1
 } 
 
+const facts = [
+  "Спасибо, что пользуетесь нашим сайтом!",
+  "Множество популярных манг в pdf и epub форматах для электронных книг!.",
+  "Манга с переводом на русский язык с различных популярных сайтов таких как mangalib.",
+]
 
 let paginationCount = 0
 let paginationCountLastChanged = 0
 let mangaContinue = false
 let mangaContinueLastChanged = false
+
+const Facts = () => {
+    const [currentFact, setCurrentFact] = useState('');
+
+    const updateFact = useCallback(
+        () => {
+          const randomIndex = Math.floor(Math.random() * facts.length);
+          setCurrentFact(facts[randomIndex]);
+        }, []
+    )
+
+    useEffect(() => {
+        updateFact(); 
+        const interval = setInterval(updateFact, 4000);
+
+        return () => clearInterval(interval);
+    }, [updateFact]);
+    return(
+        <div className="absolute w-full flex flex-col-reverse items-center mt-[215px] h-[20px]">            
+            <Badge className="grow-0 text-center text-[10px] w-1/2 bg-[rgb(0,0,0,0)] backdrop-blur hover:bg-[rgb(0,0,0,0)] mb-auto">
+                <p>{currentFact}</p>
+            </Badge>
+        </div>
+    )
+}
 
 export default function Home({env}) {
     const supabase = createClient();
@@ -235,7 +266,7 @@ export default function Home({env}) {
                     <p className="text-sm border-b border-gray w-full h-[25px] pl-5">
                         Недавно добавленная манга
                     </p>
- {/*                   <a href="https://getfile.dokpub.com/yandex/get/https://disk.yandex.kz/i/Y7LGY073Vkj4uQ" download>Скачать файл</a>*/}
+
                     {
                         manga.map((info, idx)=>{
                             return(
@@ -304,6 +335,7 @@ export default function Home({env}) {
             />
             <div className="flex shadow-xl bg-blue-400bg-[url(/night-city.webp)] w-full justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
                 <Image className="h-auto" width={900} height={900} src="mangabook-baner.png" priority={true} alt="baner"></Image>
+                <Facts/>
             </div>
             <div id="nav_trigger"/> 
             <Main/>
