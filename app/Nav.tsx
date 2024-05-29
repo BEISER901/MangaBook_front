@@ -51,7 +51,7 @@ export const Nav = ({
     const [navFixed, setNavFixed] = useState(false)
     const [serchOpened, setSearchOpened] = useState(false)
     const [search, setSearch] = useState("")
-    const [mangaSearch, setMangaSearch] = useState([])
+    const [mangaSearch, setMangaSearch] = useState<any>([])
     useOnceCall(()=>{
         document.addEventListener('scroll', event => {
             setNavFixed(!elementInViewport(document.getElementById("nav_trigger")))
@@ -76,10 +76,10 @@ export const Nav = ({
     return (
         serchOpened?
         <div id="background" onClick={e=>{
-            if(e.target.id == "background")setSearchOpened(false)
+            if((e.target as HTMLElement).id == "background")setSearchOpened(false)
         }} className="fixed flex flex-col overflow-y-auto w-full h-full bg-[rgb(0,0,0,0.5)] z-10">            
             <form onSubmit={e=>{
-                event.preventDefault()
+                event?.preventDefault()
                 if(elementValue(e, "search").length == 0){
                     setSearchOpened(false)
                 }
