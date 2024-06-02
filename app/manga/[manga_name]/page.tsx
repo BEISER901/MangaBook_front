@@ -70,13 +70,13 @@ export default function Home({ params }: { params: { manga_name: string } }) {
         const urlPdf = await fetch(`https://cloud-api.yandex.net/v1/disk/resources/download?path=%2FManga%2F${params.manga_name}%2Fmanga.pdf`, {
           headers: {
             'Accept': 'application/json',
-            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
           }
         }).then(data=>data.json()).then(jsonData=>jsonData.href)
         const urlEPub = await fetch(`https://cloud-api.yandex.net/v1/disk/resources/download?path=%2FManga%2F${params.manga_name}%2Fmanga.epub`, {
           headers: {
             'Accept': 'application/json',
-            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
           }
         }).then(data=>data.json()).then(jsonData=>jsonData.href)
         setMangaInfo(currentInfo=>({...currentInfo, urlPdf, urlEPub}))
