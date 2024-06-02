@@ -164,14 +164,14 @@ export default function Home({ params }: { params: { manga_name: string } }) {
             }} className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 cursor-pointer hover:text-grow-200">
                 {"< Домой"}
             </div>
-            <div className="w-full lg:h-[500px] h-[500px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover">
+            <div className="fixed z-[-1] w-full lg:h-[500px] h-[500px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover">
                 <div className="w-full h-full bg-[rgb(0,0,0,0.2)]"/>
             </div>
-            <div className="flex w-full mt-[-300px] lg:mt-[-325px] mt-[-350px] lg:mb-[5vh]">
+            <div className="flex w-full mt-[200px] lg:mt-[200px] mt-[-350px] lg:mb-[5vh]">
                 <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[0px]">
                     <Button><Share/></Button>
                 </div>              
-                <Image className="w-[20%] h-fit rounded-lg mt-0 min-w-[150px] max-w-[160px] mt-[50px]" width={100} height={100} ref={ref=>{
+                <Image className=" w-[20%] h-fi rounded-lg mt-0 min-w-[150px] max-w-[160px] mt-[50px]" width={100} height={100} ref={ref=>{
                     if(mangaInfo.lat_name && ref)
                         fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${mangaInfo.lat_name}%2Fbaner.jpg`, {
                           headers: {
@@ -193,7 +193,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                     <Button><Star/></Button>
                 </div>
             </div>
-            <div className="bg-white w-full lg:w-3/4 lg:rounded-none rounded-t-[60px]">
+            <div className="shadow-xl bg-white w-full lg:w-3/4 lg:rounded-none rounded-t-[60px]">
                 <div className="flex-col flex items-center justify-center">
                     <div className="flex flex-col pt-5 gap-y-2">
                         <div className="flex justify-center w-full">
