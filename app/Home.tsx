@@ -83,12 +83,10 @@ const Facts = () => {
 
         return () => clearInterval(interval);
     }, [updateFact]);
-    return(
-        <div className="absolute w-full flex flex-col-reverse items-center mt-[215px] h-[20px]">            
-            <Badge className="grow-0 text-center text-[10px] w-1/2 bg-[rgb(0,0,0,0)] backdrop-blur hover:bg-[rgb(0,0,0,0)] mb-auto">
-                <p>{currentFact}</p>
-            </Badge>
-        </div>
+    return(         
+        <Badge className="ml-1/2 grow-0 text-center text-[10px] w-1/2 bg-[rgb(0,0,0,0)] backdrop-blur hover:bg-[rgb(0,0,0,0)] mb-auto">
+            <p className="w-full">{currentFact}</p>
+        </Badge>
     )
 }
 
@@ -333,7 +331,7 @@ export default function Home({env}) {
                 login={login}
                 lamaToken={env?.LAMA_TOKEN??""}
             />
-            <div className="flex shadow-xl bg-blue-400bg-[url(/night-city.webp)] w-full justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
+            <div className="flex-col shadow-xl bg-blue-400bg-[url(/night-city.webp)] w-full items-center justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
                 <Image className="h-auto" width={900} height={900} src="mangabook-baner.png" priority={true} alt="baner"></Image>
                 <Facts/>
             </div>
