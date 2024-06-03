@@ -1,4 +1,4 @@
- 'use client'
+'use client'
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react"
 import { ChevronUpIcon } from "@radix-ui/react-icons"
 import { Button } from "@/components/ui/button"
@@ -331,7 +331,7 @@ export default function Home({env}) {
                 login={login}
                 lamaToken={env?.LAMA_TOKEN??""}
             />
-            <div className="flex-col shadow-xl bg-blue-400bg-[url(/night-city.webp)] w-full items-center justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
+            <div className="flex flex-col shadow-xl bg-blue-400bg-[url(/night-city.webp)] w-full items-center justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
                 <Image className="h-auto" width={900} height={900} src="mangabook-baner.png" priority={true} alt="baner"></Image>
                 <Facts/>
             </div>
