@@ -248,7 +248,12 @@ export default function Home({env}) {
                 <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] cursor-pointer gap-y-2.5">
                     <p className="text-sm border-b border-gray w-full h-[25px] pl-5">
                         Новости 📌
-                    </p>                        
+                    </p>   
+                    <div className="bg-gray-100 p-2">
+                        <h1 className="text-[14px]">Технические работы ⚙</h1>
+                        <div className="text-[12px]">Сервис временно не работает, пока мы решаем проблему манга будет недоступна. Просим прощение за неполадки!</div>
+{/*                        <div className="border-b border-gray w-full"/>*/}
+                    </div>   
                     <div className="bg-gray-100 p-2">
                         <h1 className="text-[14px]">MangaBook V1 🔍</h1>
                         <div className="text-[12px]">Воспользуйтесь поиском чтобы найти нужную Вам мангу!</div>
