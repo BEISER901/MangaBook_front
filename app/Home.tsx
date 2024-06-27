@@ -1,4 +1,4 @@
- 'use client'
+'use client'
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react"
 import { ChevronUpIcon } from "@radix-ui/react-icons"
 import { Button } from "@/components/ui/button"
@@ -83,12 +83,10 @@ const Facts = () => {
 
         return () => clearInterval(interval);
     }, [updateFact]);
-    return(
-        <div className="absolute w-full flex flex-col-reverse items-center mt-[215px] h-[20px]">            
-            <Badge className="grow-0 text-center text-[10px] w-1/2 bg-[rgb(0,0,0,0)] backdrop-blur hover:bg-[rgb(0,0,0,0)] mb-auto">
-                <p>{currentFact}</p>
-            </Badge>
-        </div>
+    return(         
+        <Badge className="ml-1/2 grow-0 text-center text-[10px] w-1/2 bg-[rgb(0,0,0,0)] backdrop-blur hover:bg-[rgb(0,0,0,0)] mb-auto">
+            <p className="w-full">{currentFact}</p>
+        </Badge>
     )
 }
 
@@ -225,7 +223,7 @@ export default function Home({env}) {
                                                         fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                           headers: {
                                                             'Accept': 'application/json',
-                                                            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+                                                            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
                                                           }
                                                         })
                                                         .then(data=>data.json())
@@ -250,7 +248,12 @@ export default function Home({env}) {
                 <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] cursor-pointer gap-y-2.5">
                     <p className="text-sm border-b border-gray w-full h-[25px] pl-5">
                         Новости 📌
-                    </p>                        
+                    </p>   
+                    <div className="bg-gray-100 p-2">
+                        <h1 className="text-[14px]">Технические работы ⚙</h1>
+                        <div className="text-[12px]">Сервис временно не работает, пока мы решаем проблему манга будет недоступна. Просим прощение за неполадки!</div>
+{/*                        <div className="border-b border-gray w-full"/>*/}
+                    </div>   
                     <div className="bg-gray-100 p-2">
                         <h1 className="text-[14px]">MangaBook V1 🔍</h1>
                         <div className="text-[12px]">Воспользуйтесь поиском чтобы найти нужную Вам мангу!</div>
@@ -281,7 +284,7 @@ export default function Home({env}) {
                                                     fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                       headers: {
                                                         'Accept': 'application/json',
-                                                        'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+                                                        'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
                                                       }
                                                     })
                                                     .then(data=>data.json())
@@ -333,7 +336,7 @@ export default function Home({env}) {
                 login={login}
                 lamaToken={env?.LAMA_TOKEN??""}
             />
-            <div className="flex shadow-xl bg-blue-400bg-[url(/night-city.webp)] w-full justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
+            <div className="flex flex-col shadow-xl bg-blue-400bg-[url(/night-city.webp)] w-full items-center justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
                 <Image className="h-auto" width={900} height={900} src="mangabook-baner.png" priority={true} alt="baner"></Image>
                 <Facts/>
             </div>
