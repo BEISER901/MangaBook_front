@@ -70,13 +70,13 @@ export default function Home({ params }: { params: { manga_name: string } }) {
         const urlPdf = await fetch(`https://cloud-api.yandex.net/v1/disk/resources/download?path=%2FManga%2F${params.manga_name}%2Fmanga.pdf`, {
           headers: {
             'Accept': 'application/json',
-            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
           }
         }).then(data=>data.json()).then(jsonData=>jsonData.href)
         const urlEPub = await fetch(`https://cloud-api.yandex.net/v1/disk/resources/download?path=%2FManga%2F${params.manga_name}%2Fmanga.epub`, {
           headers: {
             'Accept': 'application/json',
-            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
           }
         }).then(data=>data.json()).then(jsonData=>jsonData.href)
         setMangaInfo(currentInfo=>({...currentInfo, urlPdf, urlEPub}))
@@ -84,7 +84,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     }
 
     useEffect(()=>{
-        supabase.from('MangaList').select('title, description, lat_name, in, url_original, changed').eq("lat_name", params.manga_name).then(data=>{
+        supabase.from('MangaList').select('title, description, lat_name, in, url_original, changed, chapter_titles').eq("lat_name", params.manga_name).then(data=>{
             setMangaInfo({...data.data?.[0], changed: new Date(data.data?.[0].changed)})
         })
         fetchDownloadUrl()
@@ -164,19 +164,19 @@ export default function Home({ params }: { params: { manga_name: string } }) {
             }} className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 cursor-pointer hover:text-grow-200">
                 {"< Домой"}
             </div>
-            <div className="w-full lg:h-[500px] h-[500px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover">
+            <div className="fixed z-[-1] w-full lg:h-[500px] h-[500px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover">
                 <div className="w-full h-full bg-[rgb(0,0,0,0.2)]"/>
             </div>
-            <div className="flex w-full mt-[-300px] lg:mt-[-325px] mt-[-350px] lg:mb-[5vh]">
+            <div className="flex w-full mt-[200px] lg:mt-[200px] mt-[-350px] lg:mb-[5vh]">
                 <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[0px]">
                     <Button><Share/></Button>
                 </div>              
-                <Image className="w-[20%] h-fit rounded-lg mt-0 min-w-[150px] max-w-[160px] mt-[50px]" width={100} height={100} ref={ref=>{
+                <Image className=" w-[20%] h-fi rounded-lg mt-0 min-w-[150px] max-w-[160px] mt-[50px]" width={100} height={100} ref={ref=>{
                     if(mangaInfo.lat_name && ref)
                         fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${mangaInfo.lat_name}%2Fbaner.jpg`, {
                           headers: {
                             'Accept': 'application/json',
-                            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+                            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
                           }
                         })
                         .then(data=>data.json())
@@ -193,32 +193,62 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                     <Button><Star/></Button>
                 </div>
             </div>
-            <div className="bg-white w-full lg:w-3/4 lg:rounded-none rounded-t-[60px]">
-                <div className="flex-col flex items-center justify-center">
-                    <div className="flex flex-col pt-5 gap-y-2">
-                        <div className="flex justify-center w-full">
-                            < a href={mangaInfo.url_original} target="_blank">                                
-                                <Button variant="outline" className="gap-x-2.5">
-                                    <Image className="h-full w-auto" src="https://mangalib.me/favicon.ico" alt="icon" width={100} height={100}/> 
-                                        Оригинал 
-                                </Button>
-                            </a>
-                            <Button variant="outline" className="bg-green-500 text-white">{mangaInfo.in}</Button>
-                        </div>
-                        <div>
-                            <Button variant="outline">{mangaInfo.changed?`Последние обновление: ${(mangaInfo.changed?.getDate().toString().length == 1?"0": "") + mangaInfo.changed?.getDate()}.${(mangaInfo.changed?.getMonth().toString().length == 1?"0": "") + mangaInfo.changed?.getMonth()}.${mangaInfo.changed?.getFullYear()} ${(mangaInfo.changed?.getHours().toString().length == 1?"0": "") + mangaInfo.changed?.getHours()}:${(mangaInfo.changed?.getMinutes().toString().length == 1?"0": "") + mangaInfo.changed?.getMinutes()}:${(mangaInfo.changed?.getSeconds().toString().length == 1?"0": "") + mangaInfo.changed?.getSeconds()}`:""}</Button>
-                        </div>
-                    </div>                
-                    <p className="text-xl mt-5 w-2/3 text-center">{mangaInfo?.title}</p>
-                    <div className="w-2/3">
-                        <TextMore className="mt-2 w-full opacity-80">
-                            {mangaInfo?.description}
-                        </TextMore>
+            <div className="shadow-xl bg-white w-full lg:w-3/4 lg:rounded-none rounded-t-[60px]">
+                <Tabs defaultValue="about" className="w-full flex flex-col items-center">
+                    <div className="flex-col flex items-center justify-center">
+                        <p className="text-xl mt-5 w-2/3 text-center">{mangaInfo?.title}</p>
+                        <div className="flex flex-col pt-2 gap-y-2">
+                            <div className="flex justify-center w-full">
+                                < a href={mangaInfo.url_original} target="_blank">                                
+                                    <Button variant="outline" className="gap-x-2.5">
+                                        <Image className="h-full w-auto" src="https://mangalib.me/favicon.ico" alt="icon" width={100} height={100}/> 
+                                            Оригинал 
+                                    </Button>
+                                </a>
+                                <Button variant="outline" className="bg-green-500 text-white">{mangaInfo.in}</Button>
+                            </div>
+                            <div>
+                                <Button variant="outline">{mangaInfo.changed?`Последние обновление: ${(mangaInfo.changed?.getDate().toString().length == 1?"0": "") + mangaInfo.changed?.getDate()}.${(mangaInfo.changed?.getMonth().toString().length == 1?"0": "") + mangaInfo.changed?.getMonth()}.${mangaInfo.changed?.getFullYear()} ${(mangaInfo.changed?.getHours().toString().length == 1?"0": "") + mangaInfo.changed?.getHours()}:${(mangaInfo.changed?.getMinutes().toString().length == 1?"0": "") + mangaInfo.changed?.getMinutes()}:${(mangaInfo.changed?.getSeconds().toString().length == 1?"0": "") + mangaInfo.changed?.getSeconds()}`:""}</Button>
+                            </div>
+                        </div>                
+                        <TabsList className="m-2">
+                            <TabsTrigger value="about">О манге</TabsTrigger>
+                            <TabsTrigger value="chapters">Главы</TabsTrigger>
+                            <TabsTrigger value="report">Сообщить о обновлениях</TabsTrigger>
+                        </TabsList>
+                        <TabsContent className="flex-col flex items-center justify-center" value="about">
+                            <div className="w-2/3">
+                                <TextMore className="mt-2 w-full opacity-80">
+                                    {mangaInfo?.description}
+                                </TextMore>
+                            </div>
+                            <div className="w-2/3" id="yandex_rtb_R-A-8923111-1"></div>
+                            <TabsDonwloads/>
+                        </TabsContent>                        
+                        <TabsContent className="flex-col flex justify-center" value="chapters">
+                            <div className="w-full">
+                                {(mangaInfo.chapter_titles??[]).sort((a,b) => a.match(/(?<=Глава )\d*/) - b.match(/(?<=Глава )\d*/)).reverse().map((title, index)=>{
+                                    return(
+                                        <div className={`flex bg-${index%2==0?"gray-100":"white"} p-2 rounded-full`}>
+                                            <div>
+                                                <p className="text-[15px]">{title.split("\n")[0]}</p>
+                                            </div>
+                                            <div className="ml-auto">
+                                                <p className="text-[15px]">{title.split("\n")[2]}</p>
+                                            </div>
+                                        </div>
+                                    )
+                                })}
+                            </div>
+                        </TabsContent>
+                        <TabsContent className="flex-col flex justify-center items-center" value="report">
+                            <div className="w-2/3 flex flex-col justify-center items-center text-center">
+                                Дорогой пользователь, спасибо что Вы решили помочь нашему сервису, если Вы вдруг заметили что манга обновилась и Вы хотите сообщить о ее обновлениях, Вы можете просто нажать на кнопку ниже если она вдруг не нажимается значит кто-то уже сообщил о обновлении. 
+                                <Button className="mt-2">Обновить мангу!</Button>
+                            </div>
+                        </TabsContent>
                     </div>
-                    <div className="w-2/3" id="yandex_rtb_R-A-8923111-1"></div>
-                    <TabsDonwloads/>
-{/*                    <p>{mangaInfo?.in}</p>*/}
-                </div>
+                </Tabs>
             </div>
         </div>
     )
