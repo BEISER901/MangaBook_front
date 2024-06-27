@@ -251,7 +251,7 @@ export default function Home({env}) {
                     </p>   
                     <div className="bg-gray-100 p-2">
                         <h1 className="text-[14px]">Технические работы ⚙</h1>
-                        <div className="text-[12px]">Сервис временно не работает, пока мы решаем проблему манга будет недоступна. Просим прощение за неполадки!</div>
+                        <div className="text-[12px]">Сервис временно работает с ошибками, пока мы решаем проблему некоторая манга будет недоступна. Просим прощение за неполадки!</div>
 {/*                        <div className="border-b border-gray w-full"/>*/}
                     </div>   
                     <div className="bg-gray-100 p-2">
