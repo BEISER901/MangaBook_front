@@ -22,13 +22,15 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 import {
-    CreditCard,
     LogOut,
-    User
+    User,
+    Star,
+    Book
 } from "lucide-react"
 
-import { AuthModal } from "@/components/Screens/Main/Modals/AuthModal"
-import { UserProfile } from "@/components/Screens/Main/Modals/UserProfile"
+import { AuthModal } from "@/components/Screens/Nav/Modals/AuthModal"
+import { SendManga } from "@/components/Screens/Nav/Modals/SendManga"
+import { UserProfile } from "@/components/Screens/Global/Modals/UserProfile"
 
 import { Button } from "@/components/ui/button"
 import { useSearchParams, useRouter } from 'next/navigation'
@@ -42,6 +44,8 @@ export const ProfileDropdownMenu = ({ login, userMetadata, supabase, auth, profi
     const [documentsOpen, setDocumentsOpen] = useState(false)       
     const [resetPassword, setResetPassword] = useState(false)
     const [regorloginOpen, setRegorloginOpen] = useState(false)
+    const [userProfileOpen, setUserProfileOpen] = useState(false)
+    const [sendMangaOpen, setSendMangaOpen] = useState(false)
 
     profileDropdownRef.current.setRegorloginOpen = setRegorloginOpen
     profileDropdownRef.current.setDocumentsOpen = setDocumentsOpen
@@ -62,24 +66,38 @@ export const ProfileDropdownMenu = ({ login, userMetadata, supabase, auth, profi
         <>
             <DropdownMenu modal={false}>
                 <DropdownMenuTrigger asChild>
-                        <Button>{userMetadata && userMetadata.email ? userMetadata.email : 'Войти'}</Button>
+                    {userMetadata && userMetadata.email ?  
+                        <div className="overflow-hidden w-[40px] h-[40px]">
+                            <img className="w-full h-full glass" src="http://localhost:3000/avatars/1.jpg" alt=""/>
+                        </div>
+                    :
+                        <Button className="bg-[none] text-[13px]">
+                            Войти
+                        </Button>
+                    }
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56">
                     {
                         userMetadata?
                         <>
-                            <DropdownMenuLabel>Ваш аккаунт</DropdownMenuLabel>
+                            <DropdownMenuLabel>{"User_" + auth.userSession?.user.id??""}</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuGroup>
                                 <DropdownMenuItem onClick={()=>{
-                                    setDocumentsOpen(true)
+                                    setUserProfileOpen(true)
                                 }}>
                                     <User className="mr-2 h-4 w-4" />
-                                    <span>Добавить документы</span>
+                                    <span>Профиль</span>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={()=>{
+                                    setSendMangaOpen(true)
+                                }}>
+                                    <Book className="mr-2 h-4 w-4" />
+                                    <span>Добавить мангу</span>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem>
-                                    <CreditCard className="mr-2 h-4 w-4" />
-                                    <span>Пополнить баланс</span>
+                                    <Star className="mr-2 h-4 w-4" />
+                                    <span>Избранное</span>
                                 </DropdownMenuItem>
                             </DropdownMenuGroup>
                             <DropdownMenuSeparator />
@@ -102,19 +120,16 @@ export const ProfileDropdownMenu = ({ login, userMetadata, supabase, auth, profi
                     }
                 </DropdownMenuContent>
             </DropdownMenu>
-            <Dialog open={regorloginOpen} onOpenChange={isOpen=>{
+            <Dialog open={regorloginOpen || userProfileOpen || sendMangaOpen} onOpenChange={isOpen=>{
                 setRegorloginOpen(isOpen)
+                setUserProfileOpen(isOpen)
+                setSendMangaOpen(isOpen)
                 router.push("/")
             }
             }>
-                <DialogContent className="sm:max-w-[425px]">
-                    {
-                        userMetadata?
-                        <UserProfile userMetadata={userMetadata} />
-                        :
-                        <AuthModal resetPassword={searchParams?.get("resetPassword")=="true"} auth={auth} />
-                    }
-                </DialogContent>
+                {userProfileOpen?<UserProfile auth={auth} />:<div/>}
+                {regorloginOpen?<AuthModal resetPassword={searchParams?.get("resetPassword")=="true"} auth={auth} />:<div/>}
+                {sendMangaOpen?<SendManga resetPassword={searchParams?.get("resetPassword")=="true"} auth={auth} />:<div/>}
             </Dialog>
         </>
     )

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
-import { ProfileDropdownMenu } from "@/components/Screens/Main/UI/ProfileDropdownMenu";
+import { ProfileDropdownMenu } from "@/components/Screens/Nav/UI/ProfileDropdownMenu";
 import { Suspense } from "react"
 import { useOnceCall } from "@/components/hooks/useOnceCall"
 import { Search, X } from "lucide-react"
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 function elementInViewport(el) {
+if(!el)return
   var top = el.offsetTop;
   var left = el.offsetLeft;
   var width = el.offsetWidth;
@@ -147,7 +148,17 @@ export const Nav = ({
         !navFixed?
         <>            
             <div className="flex absolute flex-wrap backdrop-blur items-center justify-center  w-full h-[60px] lg:pl-20 lg:pr-20">
-                <div className="mr-auto">
+                <div className="mr-auto pl-5 blur-[0.7px]">
+                    <Suspense fallback={<p>...</p>}>
+                        <ProfileDropdownMenu
+                            profileDropdownRef={profileDropdownRef}
+                            auth={auth}
+                            supabase={supabase}
+                            userMetadata={userMetadata}
+                            login={login}
+                            lamaToken={lamaToken}
+                        />
+                    </Suspense>
                 </div>
                 <div className="w-[100px] h-full relative">
                     <Image fill priority={true} src="/mangabook-icon.png" alt="Logo" />
@@ -159,19 +170,6 @@ export const Nav = ({
                         <Search className="select-none"/>
                     </Button>
                 </div>
-{/*                <div className="text-white lg:text-xl flex flex-col h-full justify-center">
-                    <p>Поиск / Каталог / Популярное / О Нас</p>
-                </div>
-                <Suspense fallback={<p>...</p>}>
-                    <ProfileDropdownMenu
-                        profileDropdownRef={profileDropdownRef}
-                        auth={auth}
-                        supabase={supabase}
-                        userMetadata={userMetadata}
-                        login={login}
-                        lamaToken={lamaToken}
-                    />
-                </Suspense>*/}
             </div>
         </>
         :

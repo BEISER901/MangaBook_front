@@ -240,3 +240,19 @@ div:has(> .delete_overlay):hover  .delete_overlay{
     matgin-top: -100px;
   }
 }
+.glass {
+  box-shadow: 0 0 18px 3px rgba(0, 0, 0, .3);
+}
+
+.glass::after {
+  background-color: rgba(255, 255, 255, .6);
+  bottom: 49.65%;
+  content: '';
+  filter: blur(100px);
+  left: .865%;
+  position: absolute;
+  right: .865%;
+  top: 49.65%;
+  transform: rotate(-45deg) skewX(20deg);
+  z-index: -1;
+}

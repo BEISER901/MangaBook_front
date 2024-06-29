@@ -10,11 +10,13 @@ import dynamic from 'next/dynamic'
 
 import { useAuth } from "@/components/hooks/useAuth"
 
-import { Star, Share } from "lucide-react"
+import { Star, Share, SendHorizontal } from "lucide-react"
 
 import Image from 'next/image'
 
 import fetch from 'node-fetch';
+
+import { Input } from "@/components/ui/input"
 
 import {
   Tabs,
@@ -36,6 +38,8 @@ import { useOnceCall } from "@/components/hooks/useOnceCall"
 
 import { useToast } from "@/components/ui/use-toast"
 
+import { useRouter } from 'next/navigation'
+
 declare global {
   interface Window {
     yaContextCb?: any;
@@ -56,10 +60,13 @@ const donwloadByUrl = (url, filename) => {
     xhr.send();
 }
 
+const elementValue = (event, e) => event.target.elements?.[e].value
+
 export default function Home({ params }: { params: { manga_name: string } }) {
     const { toast } = useToast()
     const supabase = createClient();
     const auth = useAuth(supabase)
+    const router = useRouter()
 
     const [mangaInfo, setMangaInfo] = useState<any>({})
     const [downloadUrl, setDownloadUrl] = useState<any>({})
@@ -84,7 +91,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     }
 
     useEffect(()=>{
-        supabase.from('MangaList').select('title, description, lat_name, in, url_original, changed, chapter_titles').eq("lat_name", params.manga_name).then(data=>{
+        supabase.from('MangaList').select('title, description, lat_name, in, url_original, changed, chapter_titles, coments').eq("lat_name", params.manga_name).then(data=>{
             setMangaInfo({...data.data?.[0], changed: new Date(data.data?.[0].changed)})
         })
         fetchDownloadUrl()
@@ -160,7 +167,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     return (
         <div className="flex flex-col items-center min-h-screen">
             <div onClick = {()=>{
-                window.location.href="/"
+                router.back()
             }} className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 cursor-pointer hover:text-grow-200">
                 {"< Домой"}
             </div>
@@ -215,6 +222,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                             <TabsTrigger value="about">О манге</TabsTrigger>
                             <TabsTrigger value="chapters">Главы</TabsTrigger>
                             <TabsTrigger value="report">Сообщить о обновлениях</TabsTrigger>
+{/*                            <TabsTrigger value="coments">Коментарии</TabsTrigger>*/}
                         </TabsList>
                         <TabsContent className="flex-col flex items-center justify-center" value="about">
                             <div className="w-2/3">
@@ -229,7 +237,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                             <div className="w-full">
                                 {(mangaInfo.chapter_titles??[]).sort((a,b) => a.match(/(?<=Глава )\d*/) - b.match(/(?<=Глава )\d*/)).reverse().map((title, index)=>{
                                     return(
-                                        <div className={`flex bg-${index%2==0?"gray-100":"white"} p-2 rounded-full`}>
+                                        <div key={index} className={`flex bg-${index%2==0?"gray-100":"white"} p-2 rounded-full`}>
                                             <div>
                                                 <p className="text-[15px]">{title.split("\n")[0]}</p>
                                             </div>
@@ -243,10 +251,37 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                         </TabsContent>
                         <TabsContent className="flex-col flex justify-center items-center" value="report">
                             <div className="w-2/3 flex flex-col justify-center items-center text-center">
-                                Дорогой пользователь, спасибо что Вы решили помочь нашему сервису, если Вы вдруг заметили что манга обновилась и Вы хотите сообщить о ее обновлениях, Вы можете просто нажать на кнопку ниже если она вдруг не нажимается значит кто-то уже сообщил о обновлении. 
-                                <Button className="mt-2">Обновить мангу!</Button>
+                                Дорогой пользователь, спасибо что Вы решили помочь нашему сервису, если Вы вдруг заметили что манга обновилась и Вы хотите сообщить о ее обновлениях, Вы можете просто нажать на кнопку ниже если она вдруг не нажимается значит манга уже находится в обработке. 
+                                <Button 
+                                ref={async ref=>{
+                                    const { data } = await supabase.from('url_list').select().eq("url", mangaInfo.url_original)
+                                    if(ref)ref.disabled = data.length!=0
+                                }}  
+                                onClick={async ()=>{
+                                    console.log(1)
+                                    await supabase.from('url_list').insert({"url": mangaInfo.url_original})
+                                }} className="mt-2">Обновить мангу!</Button>
                             </div>
                         </TabsContent>
+{/*                        <TabsContent className="min-h-[300px] w-full p-5 pt-0 flex flex-col" value="coments">
+                            <form onSubmit={async e=>{
+                                event?.preventDefault()
+                                e.target.search.value = ""
+                            }} className="flex w-full">
+                                <Input id="search" placeholder="Написать сообщение..." className="text-black backdrop-blur"/>
+                                <Button variant="outline" className="backdrop-blur text-black">
+                                    <SendHorizontal/>
+                                </Button>
+                            </form>        
+                            <div className="grow text-center flex flex-col">
+                                {
+                                    (mangaInfo.coments??[]).length==0?
+                                        <div className="mt-5 text-gray-300">Здесь пока нет ни одного коментария.</div>
+                                    :
+                                        <div/>
+                                }
+                            </div>
+                        </TabsContent>*/}
                     </div>
                 </Tabs>
             </div>
