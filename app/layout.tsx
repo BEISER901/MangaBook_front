@@ -1,6 +1,8 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import localFont from 'next/font/local';
+import localFont from 'next/font/local'
+import { ThemeProvider } from "@/components/theme-provider"
+import { Toaster } from "@/components/ui/toaster"
 
 const diatype = localFont({
     src: '../public/ABCDiatype-Regular.woff2',
@@ -29,7 +31,14 @@ export default function RootLayout({
                 <script src="https://yandex.ru/ads/system/context.js" async></script>
             </head>
             <body className={diatype.className}>
-                {children}
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="light"
+                    disableTransitionOnChange
+                >
+                    {children}
+                    <Toaster />
+                </ThemeProvider>
             </body>
         </html>
     )

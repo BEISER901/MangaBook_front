@@ -255,10 +255,9 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                 <Button 
                                 ref={async ref=>{
                                     const { data } = await supabase.from('url_list').select().eq("url", mangaInfo.url_original)
-                                    if(ref)ref.disabled = data.length!=0
+                                    if(ref)ref.disabled = (data?.length!=0)??false
                                 }}  
                                 onClick={async ()=>{
-                                    console.log(1)
                                     await supabase.from('url_list').insert({"url": mangaInfo.url_original})
                                 }} className="mt-2">Обновить мангу!</Button>
                             </div>

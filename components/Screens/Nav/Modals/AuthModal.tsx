@@ -28,6 +28,7 @@ const emailSchema = z
   .string()
   .email({ message: "Please enter a valid email address." })
 
+const elementValue = (event, e) => event.target.elements?.[e].value
 export const AuthModal = ({ auth, resetPassword}) =>{
     const router = useRouter()
     const origin =
@@ -40,7 +41,6 @@ export const AuthModal = ({ auth, resetPassword}) =>{
     const [passwordRecovery, setPasswordRecovery] = useState(false)
     const [forgotYourPassword, setForgotYourPassword] = useState(false) 
 
-    const elementValue = (event, e) => event.target.elements?.[e].value
 
     return (
         <DialogContent className="sm:max-w-[425px]">
@@ -128,7 +128,7 @@ export const AuthModal = ({ auth, resetPassword}) =>{
                     auth.SignUpWithEmail(elementValue(event, 'email'), elementValue(event, 'password')).then(data=>{
                         if(data.error){
                             toast({
-                                title: "Ошибка авторизации.",
+                                title: "Ошибка регистрации.",
                                 description: {
                                     "Email rate limit exceeded": "Превышен лимит скорости отправки электронной почты.",
                                     "User already registered": "Пользователь уже зарегестрирован."
@@ -146,7 +146,7 @@ export const AuthModal = ({ auth, resetPassword}) =>{
                 }else{
                     setPasswordRecovery(true)
                     toast({
-                        title: "Ошибка авторизации.",
+                        title: "Ошибка регистрации.",
                         description: "Пароли должны совпадать.",
                         duration: 3000,
                     })
@@ -280,8 +280,6 @@ export const AuthModal = ({ auth, resetPassword}) =>{
                             <p className="mt-2 ">Еще нет аккаунта? <span className="text-[#0a94d9] cursor-pointer" onClick={()=>setRegistration(!registration)}>Создать</span></p>
                             {passwordRecovery && <p className="hover:text-blue-500 ml-auto mt-2 cursor-pointer" onClick={()=>setForgotYourPassword(!registration)}>Забыли пароль?</p>}
                         </div>
-
-
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter className="mt-6">

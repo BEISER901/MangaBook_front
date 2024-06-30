@@ -129,7 +129,7 @@ export const ProfileDropdownMenu = ({ login, userMetadata, supabase, auth, profi
             }>
                 {userProfileOpen?<UserProfile auth={auth} />:<div/>}
                 {regorloginOpen?<AuthModal resetPassword={searchParams?.get("resetPassword")=="true"} auth={auth} />:<div/>}
-                {sendMangaOpen?<SendManga resetPassword={searchParams?.get("resetPassword")=="true"} auth={auth} />:<div/>}
+                {sendMangaOpen?<SendManga supabase={supabase} auth={auth} />:<div/>}
             </Dialog>
         </>
     )

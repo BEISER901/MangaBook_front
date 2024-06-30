@@ -140,14 +140,14 @@ export default function Home({env}) {
                 }
             }, 500)
             setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
-            supabase.from('MangaList').select('changed, title, description, lat_name').order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
+            supabase.from('MangaList').select('changed, title, description, lat_name').order('updated_at', {ascending: true}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
                 setMangaLastChanged(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
             })
             paginationCountLastChanged+=4
             const intervalIdLastChanged = setInterval(()=>{
                 if(elementRightScroled(document.getElementById("lastChanged"))){
                     setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
-                    supabase.from('MangaList').select('changed, title, description, lat_name').order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
+                    supabase.from('MangaList').select('changed, title, description, lat_name').order('updated_at', {ascending: true}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
                         setMangaLastChanged(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
                     })
                     paginationCountLastChanged+=4
@@ -160,7 +160,7 @@ export default function Home({env}) {
                     const intervalId = setInterval(()=>{
                         if(elementRightScroled(document.getElementById("lastChanged"))  && !mangaContinueLastChanged ){
                             setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
-                            supabase.from('MangaList').select('changed, title, description, lat_name', { count: 'exact' }).order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
+                            supabase.from('MangaList').select('changed, title, description, lat_name', { count: 'exact' }).order('updated_at', {ascending: true}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
                                 setMangaLastChanged(currents=>{
                                     const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
                                     if((data.count??0) <= paginationCountLastChanged){
@@ -218,7 +218,7 @@ export default function Home({env}) {
                                             if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
                                         }} className="flex flex-col relative m-5">
                                             <div className={`grow-0 w-[100px] h-[140px] relative`}>
-                                                <Image ref={ref=>{
+                                                <Image priority ref={ref=>{
                                                     if(info.lat_name && ref && (window.location.href+"#")===ref.src)
                                                         fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                           headers: {
@@ -251,7 +251,7 @@ export default function Home({env}) {
                     </p>   
                     <div className="bg-gray-100 p-2">
                         <h1 className="text-[14px]">Технические работы ⚙</h1>
-                        <div className="text-[12px]">Сервис временно не работает, пока мы решаем проблему манга будет недоступна. Просим прощение за неполадки!</div>
+                        <div className="text-[12px]">Сервис временно работает с перебоями, пока мы решаем проблему некоторая манга будет недоступна. Просим прощение за неполадки!</div>
 {/*                        <div className="border-b border-gray w-full"/>*/}
                     </div>   
                     <div className="bg-gray-100 p-2">
@@ -278,8 +278,8 @@ export default function Home({env}) {
                                     <div onClick={()=>{
                                         if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
                                     }} className="flex relative m-5 h-[100px]">
-                                        <div className={`h-full grow-0 w-[100px] relative`}>
-                                            <Image ref={ref=>{
+                                        <div className={`h-full grow-0 w-[70px] relative`}>
+                                            <Image priority ref={ref=>{
                                                 if(info.lat_name && ref && (window.location.href+"#")===ref.src)
                                                     fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                       headers: {
