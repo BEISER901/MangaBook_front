@@ -5,16 +5,18 @@ export const useAuth = (supabase) => {
     const [isAuth, setIsAuth] = useState(false)
     const [userMetadata, setUserMetadata] = useState(null)
     const [userSession, setUserSession] = useState(null)
+    const [isLoaded, setIsLoaded] = useState(false)
 
     const Auth = async () => {
         const metadata = await supabase.auth.getUser()
         const session = await supabase.auth.getSession()
         setUserSession(session.data.session)
         setUserMetadata(metadata.data.user)
+        setIsLoaded(true)
     }
 
     useEffect(()=>{
-        Auth()
+        Auth();
     }, [])
 
     const SignOut = async () => {
@@ -37,7 +39,6 @@ export const useAuth = (supabase) => {
             email: email,
             password: password,
           })
-        console.log(error)
         if(!error)setIsAuth(true)
         return {data, error}
     }
@@ -75,10 +76,10 @@ export const useAuth = (supabase) => {
     }
 
     return (
-    	{
-    		SignOut,
-    		SignUpWithEmail,
-    		SignInWithEmail,
+        {
+            SignOut,
+            SignUpWithEmail,
+            SignInWithEmail,
             SignInWithGoogle,
             SignInWithFacebook,
             SignInWithTwitter,
@@ -87,7 +88,8 @@ export const useAuth = (supabase) => {
             Auth,
             isAuth,
             userMetadata,
-            userSession
-    	}
+            userSession,
+            isLoaded
+        }
     )
 }

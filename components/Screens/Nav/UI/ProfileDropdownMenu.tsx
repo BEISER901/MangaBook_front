@@ -35,7 +35,7 @@ import { UserProfile } from "@/components/Screens/Global/Modals/UserProfile"
 import { Button } from "@/components/ui/button"
 import { useSearchParams, useRouter } from 'next/navigation'
 
-export const ProfileDropdownMenu = ({ login, userMetadata, supabase, auth, profileDropdownRef, lamaToken }) =>{
+export const ProfileDropdownMenu = ({ login, supabase, auth, profileDropdownRef, lamaToken }) =>{
     const searchParams = useSearchParams()
     const router = useRouter()
 
@@ -51,34 +51,34 @@ export const ProfileDropdownMenu = ({ login, userMetadata, supabase, auth, profi
     profileDropdownRef.current.setDocumentsOpen = setDocumentsOpen
 
     useEffect(()=>{
-        if((downloadableDocuments??[]).length === 0)setDownloadableDocuments(null)
-        if(userMetadata){
-            setDocumentsOpen(downloadableDocuments)
-        }
         setRegorloginOpen(searchParams?.get("type") == "recovery")
         setResetPassword(searchParams?.get("type") == "recovery")
         if((new URLSearchParams(window.location.hash.slice())).get("type")){
             router.push("?type="+(new URLSearchParams(window.location.hash.slice())).get("type"))
             location.reload()
         }
-    }, [userMetadata])
+    }, [])
     return( 
         <>
             <DropdownMenu modal={false}>
                 <DropdownMenuTrigger asChild>
-                    {userMetadata && userMetadata.email ?  
-                        <div className="overflow-hidden w-[40px] h-[40px]">
-                            <img className="w-full h-full glass" src="http://localhost:3000/avatars/1.jpg" alt=""/>
-                        </div>
-                    :
-                        <Button className="bg-[none] text-[13px]">
-                            Войти
-                        </Button>
+                    {
+                        auth.isLoaded?
+                            auth.userMetadata && auth.userMetadata.email ?  
+                                <div className="overflow-hidden w-[40px] h-[40px]">
+                                    <img className="w-full h-full glass" src="http://localhost:3000/avatars/1.jpg" alt=""/>
+                                </div>
+                            :
+                                <Button className="bg-[none] text-[13px]">
+                                    Войти
+                                </Button>
+                        :
+                            <div/>
                     }
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56">
                     {
-                        userMetadata?
+                        auth.userMetadata?
                         <>
                             <DropdownMenuLabel>{"User_" + auth.userSession?.user.id??""}</DropdownMenuLabel>
                             <DropdownMenuSeparator />

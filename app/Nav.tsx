@@ -45,7 +45,6 @@ export const Nav = ({
     profileDropdownRef,
     auth,
     supabase,
-    userMetadata,
     login,
     lamaToken
 }) => {
@@ -154,7 +153,6 @@ export const Nav = ({
                             profileDropdownRef={profileDropdownRef}
                             auth={auth}
                             supabase={supabase}
-                            userMetadata={userMetadata}
                             login={login}
                             lamaToken={lamaToken}
                         />
