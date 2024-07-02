@@ -12,6 +12,8 @@ import { useAuth } from "@/components/hooks/useAuth"
 
 import { Star, Share, SendHorizontal } from "lucide-react"
 
+import { toast } from "@/components/ui/use-toast"
+
 import Image from 'next/image'
 
 import fetch from 'node-fetch';
@@ -62,6 +64,34 @@ const donwloadByUrl = (url, filename) => {
 
 const elementValue = (event, e) => event.target.elements?.[e].value
 
+const TextCut = ({text, className}) => {
+    const ref = useRef<any>()
+    useEffect(()=>{
+        let truncatedText;
+        while (ref.current?.clientHeight < ref.current?.scrollHeight) {
+          if(ref.current?.innerText.split(' ').length < 2)break
+          const words = ref?.current.innerText.split(' ');
+          words.pop();
+          truncatedText = words.join(' ') + '...';
+          if(ref.current)ref.current.innerText = truncatedText;
+        }
+    }, [text])
+    return(
+        <div ref={ref} className={"hover:text-gray-500 overflow-y-auto "+className}>{text}</div>
+    )
+}
+
+function kitcut(text, limit) {
+  if(text?.trim){    
+      text = text.trim();
+      if( text.length <= limit) return text;
+
+      text = text.slice(0, limit);
+
+      return text.trim() + "...";
+  }
+}
+
 export default function Home({ params }: { params: { manga_name: string } }) {
     const { toast } = useToast()
     const supabase = createClient();
@@ -70,6 +100,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
 
     const [mangaInfo, setMangaInfo] = useState<any>({})
     const [downloadUrl, setDownloadUrl] = useState<any>({})
+    const [favorite, setFavorite] = useState<any>(false)
 
     const [isLoading, setIsLoading] = useState(false)
 
@@ -93,6 +124,12 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     useEffect(()=>{
         supabase.from('MangaList').select('title, description, lat_name, in, url_original, changed, chapter_titles, coments').eq("lat_name", params.manga_name).then(data=>{
             setMangaInfo({...data.data?.[0], changed: new Date(data.data?.[0].changed)})
+            supabase
+            .from("favorites")
+            .select()
+            .eq("lat_name", params.manga_name).then(data=>{
+                setFavorite((data?.data??[]).length != 0)
+            })
         })
         fetchDownloadUrl()
         window.yaContextCb.push(()=>{
@@ -197,7 +234,29 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                 }} src="#" alt=""/>
 
                 <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[0px]">
-                    <Button><Star/></Button>
+                    <Button onClick={async ()=>{
+                        if(favorite){
+                            supabase
+                            .from("favorites")
+                            .delete()
+                            .eq("lat_name", params.manga_name).then(data=>{
+                                setFavorite((data?.data??[]).length != 0)
+                            })
+                            toast({
+                                title: "Манга удалена из закладок ❌",
+                                duration: 3000,
+                            })
+                        }else{
+                            await supabase
+                            .from("favorites")
+                            .insert({user_id: auth.userSession.user.id, title: mangaInfo.title, description: mangaInfo.description, lat_name: mangaInfo.lat_name, in: mangaInfo.in, changed: mangaInfo.changed })
+                            toast({
+                                title: "Манга добавлена в закладки ✅",
+                                duration: 3000,
+                            })
+                        }
+                        setFavorite(favorite=>!favorite)
+                    }}><Star {...(favorite?{fill: "white"}:{})}/></Button>
                 </div>
             </div>
             <div className="shadow-xl bg-white w-full lg:w-3/4 lg:rounded-none rounded-t-[60px]">
@@ -257,8 +316,14 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                     const { data } = await supabase.from('url_list').select().eq("url", mangaInfo.url_original)
                                     if(ref)ref.disabled = (data?.length!=0)??false
                                 }}  
-                                onClick={async ()=>{
+                                onClick={async (event)=>{
                                     await supabase.from('url_list').insert({"url": mangaInfo.url_original})
+                                    event.target.disabled = true
+                                    toast({
+                                        title: "Спасибо за помощь! ✅",
+                                        description: "Манга успешно отправлена на повторную обработку.",
+                                        duration: 3000,
+                                    })
                                 }} className="mt-2">Обновить мангу!</Button>
                             </div>
                         </TabsContent>

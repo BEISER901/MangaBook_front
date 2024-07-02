@@ -30,6 +30,7 @@ import {
 
 import { AuthModal } from "@/components/Screens/Nav/Modals/AuthModal"
 import { SendManga } from "@/components/Screens/Nav/Modals/SendManga"
+import { Favorites } from "@/components/Screens/Nav/Modals/Favorites"
 import { UserProfile } from "@/components/Screens/Global/Modals/UserProfile"
 
 import { Button } from "@/components/ui/button"
@@ -45,6 +46,7 @@ export const ProfileDropdownMenu = ({ login, supabase, auth, profileDropdownRef,
     const [resetPassword, setResetPassword] = useState(false)
     const [regorloginOpen, setRegorloginOpen] = useState(false)
     const [userProfileOpen, setUserProfileOpen] = useState(false)
+    const [favoritesOpen, setFavoritesOpen] = useState(false)
     const [sendMangaOpen, setSendMangaOpen] = useState(false)
 
     profileDropdownRef.current.setRegorloginOpen = setRegorloginOpen
@@ -95,7 +97,9 @@ export const ProfileDropdownMenu = ({ login, supabase, auth, profileDropdownRef,
                                     <Book className="mr-2 h-4 w-4" />
                                     <span>Добавить мангу</span>
                                 </DropdownMenuItem>
-                                <DropdownMenuItem>
+                                <DropdownMenuItem onClick={()=>{
+                                    setFavoritesOpen(true)
+                                }}>
                                     <Star className="mr-2 h-4 w-4" />
                                     <span>Избранное</span>
                                 </DropdownMenuItem>
@@ -120,16 +124,18 @@ export const ProfileDropdownMenu = ({ login, supabase, auth, profileDropdownRef,
                     }
                 </DropdownMenuContent>
             </DropdownMenu>
-            <Dialog open={regorloginOpen || userProfileOpen || sendMangaOpen} onOpenChange={isOpen=>{
+            <Dialog open={regorloginOpen || userProfileOpen || sendMangaOpen || favoritesOpen } onOpenChange={isOpen=>{
                 setRegorloginOpen(isOpen)
                 setUserProfileOpen(isOpen)
                 setSendMangaOpen(isOpen)
+                setFavoritesOpen(isOpen)
                 router.push("/")
             }
             }>
                 {userProfileOpen?<UserProfile auth={auth} />:<div/>}
                 {regorloginOpen?<AuthModal resetPassword={searchParams?.get("resetPassword")=="true"} auth={auth} />:<div/>}
                 {sendMangaOpen?<SendManga supabase={supabase} auth={auth} />:<div/>}
+                {favoritesOpen?<Favorites supabase={supabase} auth={auth} />:<div/>}
             </Dialog>
         </>
     )

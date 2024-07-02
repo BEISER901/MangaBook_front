@@ -191,7 +191,7 @@ const Main = ({auth, supabase}) => {
     }, [auth.isLoaded])
     return(
         <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
-            <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 h-[300px] cursor-pointer">
+            <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 h-[300px] cursor-pointer select-none">
                 <p className="text-lg border-b border-gray w-full h-[25px] pl-5">
                     Недавно обновленное
                 </p>
@@ -200,7 +200,7 @@ const Main = ({auth, supabase}) => {
                     {
                         mangaLastChanged.map((info, idx)=>{
                             return(
-                                <div key={idx}>
+                                <div className="select-none" key={idx}>
                                     <div className={idx==0?"":"border-b border-gray w-full"}/>
                                     <div onClick={()=>{
                                         if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
@@ -233,10 +233,15 @@ const Main = ({auth, supabase}) => {
                     <div className="" id="endLastChanged"/>
                 </div>
             </div>
-            <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] cursor-pointer gap-y-2.5">
+            <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] cursor-pointer gap-y-2.5 select-none">
                 <p className="text-sm border-b border-gray w-full h-[25px] pl-5">
                     Новости 📌
                 </p>   
+                <div className="bg-gray-100 p-2">
+                    <h1 className="text-[14px]">Мы закончили и осправили многие ошибки и дабивили набор новых функций! 🎉🥳</h1>
+                    <div className="text-[12px]">Теперь Вы можете вручную отправить нам ссылку на мангу которой нет на сайте и мы ее обработаем, также теперь зайдя на страницу манги Вы можете увидеть какие главы на данный момент скачены и сравнить их с главами на оригинальном сайте, если вдруг глав не хватает или некоторые из них отстутствуют Вы можете нажать кнопку "Обновить мангу" на странице манги в разделе "Сообщить о обновлениях" и она автоматически начнет повторную конвертацию. Также исправлена проблема иза которой сконвертированная манга была перемешана страницами теперь все страницы идут по порядку и вся бракованная манга была переконвертированна.</div>
+{/*                        <div className="border-b border-gray w-full"/>*/}
+                </div> 
                 <div className="bg-gray-100 p-2">
                     <h1 className="text-[14px]">Технические работы ⚙</h1>
                     <div className="text-[12px]">Сервис временно работает с перебоями, пока мы решаем проблему некоторая манга будет недоступна. Просим прощение за неполадки!</div>
@@ -261,7 +266,7 @@ const Main = ({auth, supabase}) => {
                 {
                     manga.map((info, idx)=>{
                         return(
-                            <div key={idx}>
+                            <div className="select-none" key={idx}>
                                 <div className={idx==0?"":"border-b border-gray w-full"}/>
                                 <div onClick={()=>{
                                     if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
