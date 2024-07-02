@@ -4175,13 +4175,6 @@ react-style-singleton@^2.2.1:
     invariant "^2.2.4"
     tslib "^2.0.0"
 
-react-swipe-to-delete-component@^1.0.8:
-  version "1.0.8"
-  resolved "https://registry.npmjs.org/react-swipe-to-delete-component/-/react-swipe-to-delete-component-1.0.8.tgz"
-  integrity sha512-5XnZ1qF5ykx44593ZLmT1E0+0AFwuZ01XJgv7WrHlVb67gtOHGoot1aI9Tn+OS/It+fbuN95JSFGCpPQE5Rv/g==
-  dependencies:
-    "@babel/runtime" "^7.12.5"
-
 react-syntax-highlighter@^15.5.0:
   version "15.5.0"
   resolved "https://registry.npmjs.org/react-syntax-highlighter/-/react-syntax-highlighter-15.5.0.tgz"
