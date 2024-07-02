@@ -68,7 +68,7 @@ export const ProfileDropdownMenu = ({ login, supabase, auth, profileDropdownRef,
                         auth.isLoaded?
                             auth.userMetadata && auth.userMetadata.email ?  
                                 <div className="overflow-hidden w-[40px] h-[40px]">
-                                    <img className="w-full h-full glass" src="http://localhost:3000/avatars/1.jpg" alt=""/>
+                                    <img className="w-full h-full glass" src="/avatars/1.jpg" alt=""/>
                                 </div>
                             :
                                 <Button className="bg-[none] text-[13px]">
