@@ -117,6 +117,12 @@ const Main = ({auth, supabase}) => {
     const [manga, setManga] = useState<any[]>([])
     const [mangaLastChanged, setMangaLastChanged] = useState<any[]>([])
     useEffect(()=>{
+        window.yaContextCb.push(()=>{
+            window.Ya.Context.AdvManager.render({
+                "blockId": "R-A-8923111-1",
+                "renderTo": "yandex_rtb_R-A-8923111-1"
+            })
+        })
         setManga((currents)=>[...currents, {}, {}, {}, {}])
         supabase.from('MangaList').select('id, title, description, lat_name, in').order('id', {ascending: false}).range(paginationCount, paginationCount+3).then(data=>{
             setManga(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
@@ -197,6 +203,7 @@ const Main = ({auth, supabase}) => {
     }, [auth.isLoaded])
     return(
         <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
+            <div className="w-full h-[50px]" id="yandex_rtb_R-A-8923111-1"></div>
             <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 h-[300px] cursor-pointer select-none">
                 <p className="text-lg border-b border-gray w-full h-[25px] pl-5">
                     Недавно обновленное
