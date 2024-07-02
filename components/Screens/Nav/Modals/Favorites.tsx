@@ -46,7 +46,7 @@ const TextCut = ({text, className}) => {
 }
 
 export const Favorites = ({auth, supabase}) => {
-    const [favorites, setFavorites] = useState([])
+    const [favorites, setFavorites] = useState<any[]>([])
     const [isLoading, setIsLoading] = useState(true)
     useEffect(()=>{
         (async ()=>{

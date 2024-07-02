@@ -3,8 +3,8 @@ import { useOnceCall } from "@/components/hooks/useOnceCall"
 
 export const useAuth = (supabase) => {
     const [isAuth, setIsAuth] = useState(false)
-    const [userMetadata, setUserMetadata] = useState(null)
-    const [userSession, setUserSession] = useState(null)
+    const [userMetadata, setUserMetadata] = useState<any>(null)
+    const [userSession, setUserSession] = useState<any>(null)
     const [isLoaded, setIsLoaded] = useState(false)
 
     const Auth = async () => {

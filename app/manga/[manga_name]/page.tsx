@@ -204,7 +204,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     return (
         <div className="flex flex-col items-center min-h-screen">
             <div onClick = {()=>{
-                router.back()
+                window.location.href = "/"
             }} className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 cursor-pointer hover:text-grow-200">
                 {"< Домой"}
             </div>
@@ -249,7 +249,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                         }else{
                             await supabase
                             .from("favorites")
-                            .insert({user_id: auth.userSession.user.id, title: mangaInfo.title, description: mangaInfo.description, lat_name: mangaInfo.lat_name, in: mangaInfo.in, changed: mangaInfo.changed })
+                            .insert({user_id: auth?.userSession?.user?.id, title: mangaInfo.title, description: mangaInfo.description, lat_name: mangaInfo.lat_name, in: mangaInfo.in, changed: mangaInfo.changed })
                             toast({
                                 title: "Манга добавлена в закладки ✅",
                                 duration: 3000,
@@ -317,8 +317,9 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                     if(ref)ref.disabled = (data?.length!=0)??false
                                 }}  
                                 onClick={async (event)=>{
+                                    const target = (event.target as HTMLInputElement)
                                     await supabase.from('url_list').insert({"url": mangaInfo.url_original})
-                                    event.target.disabled = true
+                                    target.disabled = true
                                     toast({
                                         title: "Спасибо за помощь! ✅",
                                         description: "Манга успешно отправлена на повторную обработку.",
