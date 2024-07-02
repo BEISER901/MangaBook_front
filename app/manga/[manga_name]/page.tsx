@@ -42,6 +42,9 @@ import { useToast } from "@/components/ui/use-toast"
 
 import { useRouter } from 'next/navigation'
 
+import { YandexMetrica } from '../../../src/providers/YandexMetrica'
+import { pointYandexGoal } from '../../../src/utils/pointYandexGoal'
+
 declare global {
   interface Window {
     yaContextCb?: any;
@@ -176,7 +179,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                   </CardHeader>
                   <div/>
                   <CardFooter>
-                    <a href={mangaInfo.urlEPub} download={params.manga_name}>
+                    <a onClick={()=>pointYandexGoal("downloadEpub")} href={mangaInfo.urlEPub} download={params.manga_name}>
                         <Button disabled={!mangaInfo.urlEPub} className="w-full">Загрузить</Button>
                     </a>
                   </CardFooter>
@@ -191,7 +194,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                     </CardDescription>
                   </CardHeader>
                   <CardFooter>
-                    <a href={mangaInfo.urlPdf} download={params.manga_name}>
+                    <a onClick={()=>pointYandexGoal("downloadPdf")} href={mangaInfo.urlPdf} download={params.manga_name}>
                         <Button onClick={()=>donwloadByUrl(mangaInfo.urlPdf, params.manga_name)} disabled={!mangaInfo.urlPdf} className="w-full">Загрузить</Button>
                     </a>
                   </CardFooter>
@@ -202,154 +205,159 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     }
 
     return (
-        <div className="flex flex-col items-center min-h-screen">
-            <div onClick = {()=>{
-                window.location.href = "/"
-            }} className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 cursor-pointer hover:text-grow-200">
-                {"< Домой"}
-            </div>
-            <div className="fixed z-[-1] w-full lg:h-[500px] h-[500px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover">
-                <div className="w-full h-full bg-[rgb(0,0,0,0.2)]"/>
-            </div>
-            <div className="flex w-full mt-[200px] lg:mt-[200px] mt-[-350px] lg:mb-[5vh]">
-                <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[0px]">
-                    <Button><Share/></Button>
-                </div>              
-                <Image className=" w-[20%] h-fi rounded-lg mt-0 min-w-[150px] max-w-[160px] mt-[50px]" width={100} height={100} ref={ref=>{
-                    if(mangaInfo.lat_name && ref)
-                        fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${mangaInfo.lat_name}%2Fbaner.jpg`, {
-                          headers: {
-                            'Accept': 'application/json',
-                            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
-                          }
-                        })
-                        .then(data=>data.json())
-                        .then(data=>{
-                            if(data.sizes?.[0].url){
-                                ref.src = data.sizes?.[0].url
-                            }else{
-                                ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
-                            }
-                        })
-                }} src="#" alt=""/>
+        <YandexMetrica>
+            
+            <div className="flex flex-col items-center min-h-screen">
+                <div onClick = {()=>{
+                    window.location.href = "/"
+                }} className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 cursor-pointer hover:text-grow-200">
+                    {"< Домой"}
+                </div>
+                <div className="fixed z-[-1] w-full lg:h-[500px] h-[500px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover">
+                    <div className="w-full h-full bg-[rgb(0,0,0,0.2)]"/>
+                </div>
+                <div className="flex w-full mt-[200px] lg:mt-[200px] mt-[-350px] lg:mb-[5vh]">
+                    <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[0px]">
+                        <Button><Share/></Button>
+                    </div>              
+                    <Image className=" w-[20%] h-fi rounded-lg mt-0 min-w-[150px] max-w-[160px] mt-[50px]" width={100} height={100} ref={ref=>{
+                        if(mangaInfo.lat_name && ref)
+                            fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${mangaInfo.lat_name}%2Fbaner.jpg`, {
+                              headers: {
+                                'Accept': 'application/json',
+                                'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
+                              }
+                            })
+                            .then(data=>data.json())
+                            .then(data=>{
+                                if(data.sizes?.[0].url){
+                                    ref.src = data.sizes?.[0].url
+                                }else{
+                                    ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
+                                }
+                            })
+                    }} src="#" alt=""/>
 
-                <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[0px]">
-                    <Button onClick={async ()=>{
-                        if(favorite){
-                            supabase
-                            .from("favorites")
-                            .delete()
-                            .eq("lat_name", params.manga_name).then(data=>{
-                                setFavorite((data?.data??[]).length != 0)
-                            })
-                            toast({
-                                title: "Манга удалена из закладок ❌",
-                                duration: 3000,
-                            })
-                        }else{
-                            await supabase
-                            .from("favorites")
-                            .insert({user_id: auth?.userSession?.user?.id, title: mangaInfo.title, description: mangaInfo.description, lat_name: mangaInfo.lat_name, in: mangaInfo.in, changed: mangaInfo.changed })
-                            toast({
-                                title: "Манга добавлена в закладки ✅",
-                                duration: 3000,
-                            })
-                        }
-                        setFavorite(favorite=>!favorite)
-                    }}><Star {...(favorite?{fill: "white"}:{})}/></Button>
+                    <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[0px]">
+                        <Button onClick={async ()=>{
+                            if(favorite){
+                                supabase
+                                .from("favorites")
+                                .delete()
+                                .eq("lat_name", params.manga_name).then(data=>{
+                                    setFavorite((data?.data??[]).length != 0)
+                                })
+                                toast({
+                                    title: "Манга удалена из закладок ❌",
+                                    duration: 3000,
+                                })
+                                pointYandexGoal("favoriteUnclicked")
+                            }else{
+                                await supabase
+                                .from("favorites")
+                                .insert({user_id: auth?.userSession?.user?.id, title: mangaInfo.title, description: mangaInfo.description, lat_name: mangaInfo.lat_name, in: mangaInfo.in, changed: mangaInfo.changed })
+                                toast({
+                                    title: "Манга добавлена в закладки ✅",
+                                    duration: 3000,
+                                })
+                                pointYandexGoal("favoriteClicked")
+                            }
+                            setFavorite(favorite=>!favorite)
+                        }}><Star {...(favorite?{fill: "white"}:{})}/></Button>
+                    </div>
+                </div>
+                <div className="shadow-xl bg-white w-full lg:w-3/4 lg:rounded-none rounded-t-[60px]">
+                    <Tabs defaultValue="about" className="w-full flex flex-col items-center">
+                        <div className="flex-col flex items-center justify-center">
+                            <p className="text-xl mt-5 w-2/3 text-center">{mangaInfo?.title}</p>
+                            <div className="flex flex-col pt-2 gap-y-2">
+                                <div className="flex justify-center w-full">
+                                    < a href={mangaInfo.url_original} target="_blank">                                
+                                        <Button variant="outline" className="gap-x-2.5">
+                                            <Image className="h-full w-auto" src="https://mangalib.me/favicon.ico" alt="icon" width={100} height={100}/> 
+                                                Оригинал 
+                                        </Button>
+                                    </a>
+                                    <Button variant="outline" className="bg-green-500 text-white">{mangaInfo.in}</Button>
+                                </div>
+                                <div>
+                                    <Button variant="outline">{mangaInfo.changed?`Последние обновление: ${(mangaInfo.changed?.getDate().toString().length == 1?"0": "") + mangaInfo.changed?.getDate()}.${(mangaInfo.changed?.getMonth().toString().length == 1?"0": "") + mangaInfo.changed?.getMonth()}.${mangaInfo.changed?.getFullYear()} ${(mangaInfo.changed?.getHours().toString().length == 1?"0": "") + mangaInfo.changed?.getHours()}:${(mangaInfo.changed?.getMinutes().toString().length == 1?"0": "") + mangaInfo.changed?.getMinutes()}:${(mangaInfo.changed?.getSeconds().toString().length == 1?"0": "") + mangaInfo.changed?.getSeconds()}`:""}</Button>
+                                </div>
+                            </div>                
+                            <TabsList className="m-2">
+                                <TabsTrigger value="about">О манге</TabsTrigger>
+                                <TabsTrigger value="chapters">Главы</TabsTrigger>
+                                <TabsTrigger value="report">Сообщить о обновлениях</TabsTrigger>
+    {/*                            <TabsTrigger value="coments">Коментарии</TabsTrigger>*/}
+                            </TabsList>
+                            <TabsContent className="flex-col flex items-center justify-center" value="about">
+                                <div className="w-2/3">
+                                    <TextMore className="mt-2 w-full opacity-80">
+                                        {mangaInfo?.description}
+                                    </TextMore>
+                                </div>
+                                <div className="w-2/3" id="yandex_rtb_R-A-8923111-1"></div>
+                                <TabsDonwloads/>
+                            </TabsContent>                        
+                            <TabsContent className="flex-col flex justify-center" value="chapters">
+                                <div className="w-full">
+                                    {(mangaInfo.chapter_titles??[]).sort((a,b) => a.match(/(?<=Глава )\d*/) - b.match(/(?<=Глава )\d*/)).reverse().map((title, index)=>{
+                                        return(
+                                            <div key={index} className={`flex bg-${index%2==0?"gray-100":"white"} p-2 rounded-full`}>
+                                                <div>
+                                                    <p className="text-[15px]">{title.split("\n")[0]}</p>
+                                                </div>
+                                                <div className="ml-auto">
+                                                    <p className="text-[15px]">{title.split("\n")[2]}</p>
+                                                </div>
+                                            </div>
+                                        )
+                                    })}
+                                </div>
+                            </TabsContent>
+                            <TabsContent className="flex-col flex justify-center items-center" value="report">
+                                <div className="w-2/3 flex flex-col justify-center items-center text-center">
+                                    Дорогой пользователь, спасибо что Вы решили помочь нашему сервису, если Вы вдруг заметили что манга обновилась и Вы хотите сообщить о ее обновлениях, Вы можете просто нажать на кнопку ниже если она вдруг не нажимается значит манга уже находится в обработке. 
+                                    <Button 
+                                    ref={async ref=>{
+                                        const { data } = await supabase.from('url_list').select().eq("url", mangaInfo.url_original)
+                                        if(ref)ref.disabled = (data?.length!=0)??false
+                                    }}  
+                                    onClick={async (event)=>{
+                                        const target = (event.target as HTMLInputElement)
+                                        await supabase.from('url_list').insert({"url": mangaInfo.url_original})
+                                        target.disabled = true
+                                        toast({
+                                            title: "Спасибо за помощь! ✅",
+                                            description: "Манга успешно отправлена на повторную обработку.",
+                                            duration: 3000,
+                                        })
+                                    }} className="mt-2">Обновить мангу!</Button>
+                                </div>
+                            </TabsContent>
+    {/*                        <TabsContent className="min-h-[300px] w-full p-5 pt-0 flex flex-col" value="coments">
+                                <form onSubmit={async e=>{
+                                    event?.preventDefault()
+                                    e.target.search.value = ""
+                                }} className="flex w-full">
+                                    <Input id="search" placeholder="Написать сообщение..." className="text-black backdrop-blur"/>
+                                    <Button variant="outline" className="backdrop-blur text-black">
+                                        <SendHorizontal/>
+                                    </Button>
+                                </form>        
+                                <div className="grow text-center flex flex-col">
+                                    {
+                                        (mangaInfo.coments??[]).length==0?
+                                            <div className="mt-5 text-gray-300">Здесь пока нет ни одного коментария.</div>
+                                        :
+                                            <div/>
+                                    }
+                                </div>
+                            </TabsContent>*/}
+                        </div>
+                    </Tabs>
                 </div>
             </div>
-            <div className="shadow-xl bg-white w-full lg:w-3/4 lg:rounded-none rounded-t-[60px]">
-                <Tabs defaultValue="about" className="w-full flex flex-col items-center">
-                    <div className="flex-col flex items-center justify-center">
-                        <p className="text-xl mt-5 w-2/3 text-center">{mangaInfo?.title}</p>
-                        <div className="flex flex-col pt-2 gap-y-2">
-                            <div className="flex justify-center w-full">
-                                < a href={mangaInfo.url_original} target="_blank">                                
-                                    <Button variant="outline" className="gap-x-2.5">
-                                        <Image className="h-full w-auto" src="https://mangalib.me/favicon.ico" alt="icon" width={100} height={100}/> 
-                                            Оригинал 
-                                    </Button>
-                                </a>
-                                <Button variant="outline" className="bg-green-500 text-white">{mangaInfo.in}</Button>
-                            </div>
-                            <div>
-                                <Button variant="outline">{mangaInfo.changed?`Последние обновление: ${(mangaInfo.changed?.getDate().toString().length == 1?"0": "") + mangaInfo.changed?.getDate()}.${(mangaInfo.changed?.getMonth().toString().length == 1?"0": "") + mangaInfo.changed?.getMonth()}.${mangaInfo.changed?.getFullYear()} ${(mangaInfo.changed?.getHours().toString().length == 1?"0": "") + mangaInfo.changed?.getHours()}:${(mangaInfo.changed?.getMinutes().toString().length == 1?"0": "") + mangaInfo.changed?.getMinutes()}:${(mangaInfo.changed?.getSeconds().toString().length == 1?"0": "") + mangaInfo.changed?.getSeconds()}`:""}</Button>
-                            </div>
-                        </div>                
-                        <TabsList className="m-2">
-                            <TabsTrigger value="about">О манге</TabsTrigger>
-                            <TabsTrigger value="chapters">Главы</TabsTrigger>
-                            <TabsTrigger value="report">Сообщить о обновлениях</TabsTrigger>
-{/*                            <TabsTrigger value="coments">Коментарии</TabsTrigger>*/}
-                        </TabsList>
-                        <TabsContent className="flex-col flex items-center justify-center" value="about">
-                            <div className="w-2/3">
-                                <TextMore className="mt-2 w-full opacity-80">
-                                    {mangaInfo?.description}
-                                </TextMore>
-                            </div>
-                            <div className="w-2/3" id="yandex_rtb_R-A-8923111-1"></div>
-                            <TabsDonwloads/>
-                        </TabsContent>                        
-                        <TabsContent className="flex-col flex justify-center" value="chapters">
-                            <div className="w-full">
-                                {(mangaInfo.chapter_titles??[]).sort((a,b) => a.match(/(?<=Глава )\d*/) - b.match(/(?<=Глава )\d*/)).reverse().map((title, index)=>{
-                                    return(
-                                        <div key={index} className={`flex bg-${index%2==0?"gray-100":"white"} p-2 rounded-full`}>
-                                            <div>
-                                                <p className="text-[15px]">{title.split("\n")[0]}</p>
-                                            </div>
-                                            <div className="ml-auto">
-                                                <p className="text-[15px]">{title.split("\n")[2]}</p>
-                                            </div>
-                                        </div>
-                                    )
-                                })}
-                            </div>
-                        </TabsContent>
-                        <TabsContent className="flex-col flex justify-center items-center" value="report">
-                            <div className="w-2/3 flex flex-col justify-center items-center text-center">
-                                Дорогой пользователь, спасибо что Вы решили помочь нашему сервису, если Вы вдруг заметили что манга обновилась и Вы хотите сообщить о ее обновлениях, Вы можете просто нажать на кнопку ниже если она вдруг не нажимается значит манга уже находится в обработке. 
-                                <Button 
-                                ref={async ref=>{
-                                    const { data } = await supabase.from('url_list').select().eq("url", mangaInfo.url_original)
-                                    if(ref)ref.disabled = (data?.length!=0)??false
-                                }}  
-                                onClick={async (event)=>{
-                                    const target = (event.target as HTMLInputElement)
-                                    await supabase.from('url_list').insert({"url": mangaInfo.url_original})
-                                    target.disabled = true
-                                    toast({
-                                        title: "Спасибо за помощь! ✅",
-                                        description: "Манга успешно отправлена на повторную обработку.",
-                                        duration: 3000,
-                                    })
-                                }} className="mt-2">Обновить мангу!</Button>
-                            </div>
-                        </TabsContent>
-{/*                        <TabsContent className="min-h-[300px] w-full p-5 pt-0 flex flex-col" value="coments">
-                            <form onSubmit={async e=>{
-                                event?.preventDefault()
-                                e.target.search.value = ""
-                            }} className="flex w-full">
-                                <Input id="search" placeholder="Написать сообщение..." className="text-black backdrop-blur"/>
-                                <Button variant="outline" className="backdrop-blur text-black">
-                                    <SendHorizontal/>
-                                </Button>
-                            </form>        
-                            <div className="grow text-center flex flex-col">
-                                {
-                                    (mangaInfo.coments??[]).length==0?
-                                        <div className="mt-5 text-gray-300">Здесь пока нет ни одного коментария.</div>
-                                    :
-                                        <div/>
-                                }
-                            </div>
-                        </TabsContent>*/}
-                    </div>
-                </Tabs>
-            </div>
-        </div>
+        </YandexMetrica>
     )
 }

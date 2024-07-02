@@ -18,6 +18,12 @@ import { useOnceCall } from "@/components/hooks/useOnceCall"
 
 import fetch from 'node-fetch';
 
+import type { AppProps } from 'next/app'
+
+import { YandexMetrica } from '../src/providers/YandexMetrica'
+import { pointYandexGoal } from '../src/utils/pointYandexGoal'
+
+
 const ShazamLoading = dynamic(() => import('@/components/shared/loaders/shazam/Shazam'))
 const DrawerAnswer = dynamic(() => import('./DrawerAnswer'))
 
@@ -203,6 +209,7 @@ const Main = ({auth, supabase}) => {
                                 <div className="select-none" key={idx}>
                                     <div className={idx==0?"":"border-b border-gray w-full"}/>
                                     <div onClick={()=>{
+                                        pointYandexGoal(info.lat_name)
                                         if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
                                     }} className="flex flex-col relative m-5">
                                         <div className={`grow-0 w-[100px] h-[140px] relative`}>
@@ -269,6 +276,7 @@ const Main = ({auth, supabase}) => {
                             <div className="select-none" key={idx}>
                                 <div className={idx==0?"":"border-b border-gray w-full"}/>
                                 <div onClick={()=>{
+                                    pointYandexGoal(info.lat_name)
                                     if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
                                 }} className="flex relative m-5 h-[100px]">
                                     <div className={`h-full grow-0 w-[70px] relative`}>
@@ -322,21 +330,23 @@ export default function Home({env}) {
     const auth = useAuth(supabase)
 
     return (
-        <div className="flex flex-col min-h-screen">
-            <Nav
-                profileDropdownRef={profileDropdownRef}
-                auth={auth}
-                supabase={supabase}
-                login={login}
-                lamaToken={env?.LAMA_TOKEN??""}
-            />
-            <div className="flex flex-col shadow-xl bg-blue-400bg-[url(/night-city.webp)] w-full items-center justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
-                <Image className="h-auto" width={900} height={900} src="mangabook-baner.png" priority={true} alt="baner"></Image>
-                <Facts/>
-            </div>
-            <div id="nav_trigger"/> 
-            <Main auth={auth} supabase={supabase}/>
-            <Footer/>
-        </div >
+        <YandexMetrica>
+            <div className="flex flex-col min-h-screen">
+                <Nav
+                    profileDropdownRef={profileDropdownRef}
+                    auth={auth}
+                    supabase={supabase}
+                    login={login}
+                    lamaToken={env?.LAMA_TOKEN??""}
+                />
+                <div className="flex flex-col shadow-xl bg-blue-400bg-[url(/night-city.webp)] w-full items-center justify-center text-center overflow-hidden bg-[url(/night-city-blured.webp)]">
+                    <Image className="h-auto" width={900} height={900} src="mangabook-baner.png" priority={true} alt="baner"></Image>
+                    <Facts/>
+                </div>
+                <div id="nav_trigger"/> 
+                <Main auth={auth} supabase={supabase}/>
+                <Footer/>
+            </div >
+        </YandexMetrica>
     )
 }
