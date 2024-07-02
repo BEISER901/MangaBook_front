@@ -203,7 +203,7 @@ const Main = ({auth, supabase}) => {
     }, [auth.isLoaded])
     return(
         <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
-            <div className="w-full h-[50px]" id="yandex_rtb_R-A-8923111-1"></div>
+            <div className="w-full h-[75px]" id="yandex_rtb_R-A-8923111-1"></div>
             <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 h-[300px] cursor-pointer select-none">
                 <p className="text-lg border-b border-gray w-full h-[25px] pl-5">
                     Недавно обновленное
