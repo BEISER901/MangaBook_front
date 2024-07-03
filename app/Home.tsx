@@ -251,11 +251,10 @@ const Main = ({auth, supabase}) => {
                 <p className="text-sm border-b border-gray w-full h-[25px] pl-5">
                     Новости 📌
                 </p>   
-                <div className="h-[500px] overflow-y-auto">
+                <div className="h-[500px] overflow-y-auto w-full flex flex-col gap-y-2.5">
                 <div className="bg-gray-100 p-2">
                     <h1 className="text-[14px]">Конвертация мангис Mangalib  временно не работает</h1>
-                    <div>
-                    Иза ошибки скачивания глав из Mangalib временно не работает конвертация на нашем сайте просим прощения за неудобство.
+                    <div className="text-[12px]">Иза ошибки скачивания глав из Mangalib временно не работает конвертация на нашем сайте просим прощения за неудобство.
                     </div>
                 </div>
                 <div className="bg-gray-100 p-2">
