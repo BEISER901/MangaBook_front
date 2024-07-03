@@ -253,7 +253,7 @@ const Main = ({auth, supabase}) => {
                 </p>   
                 <div className="h-[500px] overflow-y-auto w-full flex flex-col gap-y-2.5">
                 <div className="bg-gray-100 p-2">
-                    <h1 className="text-[14px]">Конвертация мангис Mangalib  временно не работает</h1>
+                    <h1 className="text-[14px]">Конвертация манги Mangalib  временно не работает</h1>
                     <div className="text-[12px]">Иза ошибки скачивания глав из Mangalib временно не работает конвертация на нашем сайте просим прощения за неудобство.
                     </div>
                 </div>
