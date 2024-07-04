@@ -250,15 +250,16 @@ const Main = ({auth, supabase}) => {
                 </div>
             </div>
             <div ref={(el)=>{
-                window.onscroll = ()=>{
-                    el.querySelector("#more").classList.remove('hidden')
-                    el.querySelector("#news-scroll").classList.add('[&>*]:overflow-hidden')
-                    el.querySelector("#news-scroll > *").classList.remove("h-[400px]")
+
+                window.onscroll = () => {
+                    el?.querySelector("#more")?.classList.remove('hidden')
+                    el?.querySelector("#news-scroll")?.classList.add('[&>*]:overflow-hidden')
+                    el?.querySelector("#news-scroll > *")?.classList.remove("h-[400px]")
                 }
             }} onClick={(e)=>{
-                e.currentTarget.querySelector("#more").classList.add('hidden')
-                e.currentTarget.querySelector("#news-scroll").classList.remove('[&>*]:overflow-hidden')
-                e.currentTarget.querySelector("#news-scroll > *").classList.add("h-[400px]")
+                e?.currentTarget?.querySelector("#more")?.classList.add('hidden')
+                e?.currentTarget?.querySelector("#news-scroll")?.classList.remove('[&>*]:overflow-hidden')
+                e?.currentTarget?.querySelector("#news-scroll > *")?.classList.add("h-[400px]")
             }} id="news" className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] cursor-pointer gap-y-2.5 select-none">
                 <p className="text-sm border-b border-gray w-full h-[25px] pl-5">
                     Новости 📌
