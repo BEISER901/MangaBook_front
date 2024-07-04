@@ -256,3 +256,7 @@ div:has(> .delete_overlay):hover  .delete_overlay{
   transform: rotate(-45deg) skewX(20deg);
   z-index: -1;
 }
+
+.bg-text-gradient {
+  background: linear-gradient(0deg, rgb(239.06, 239.06, 239.06) 0%,  rgba(0,0,0,0) 80%);
+}

@@ -20,8 +20,10 @@ import fetch from 'node-fetch';
 
 import type { AppProps } from 'next/app'
 
-import { YandexMetrica } from '../src/providers/YandexMetrica'
-import { pointYandexGoal } from '../src/utils/pointYandexGoal'
+import { YandexMetrica } from '@/src/providers/YandexMetrica'
+import { pointYandexGoal } from '@/src/utils/pointYandexGoal'
+
+import newsJson from '@/src/labels/news.json'
 
 
 const ShazamLoading = dynamic(() => import('@/components/shared/loaders/shazam/Shazam'))
@@ -213,7 +215,7 @@ const Main = ({auth, supabase}) => {
                     {
                         mangaLastChanged.map((info, idx)=>{
                             return(
-                                <div className="select-none" key={idx}>
+                                <div className="select-none outline-none" key={idx}>
                                     <div className={idx==0?"":"border-b border-gray w-full"}/>
                                     <div onClick={()=>{
                                         pointYandexGoal(info.lat_name)
@@ -247,36 +249,38 @@ const Main = ({auth, supabase}) => {
                     <div className="" id="endLastChanged"/>
                 </div>
             </div>
-            <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] cursor-pointer gap-y-2.5 select-none">
+            <div ref={(el)=>{
+                window.onscroll = ()=>{
+                    el.querySelector("#more").classList.remove('hidden')
+                    el.querySelector("#news-scroll").classList.add('[&>*]:overflow-hidden')
+                    el.querySelector("#news-scroll > *").classList.remove("h-[400px]")
+                }
+            }} onClick={(e)=>{
+                e.currentTarget.querySelector("#more").classList.add('hidden')
+                e.currentTarget.querySelector("#news-scroll").classList.remove('[&>*]:overflow-hidden')
+                e.currentTarget.querySelector("#news-scroll > *").classList.add("h-[400px]")
+            }} id="news" className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] cursor-pointer gap-y-2.5 select-none">
                 <p className="text-sm border-b border-gray w-full h-[25px] pl-5">
                     Новости 📌
                 </p>   
-                <div className="h-[500px] overflow-y-auto w-full flex flex-col gap-y-2.5">
-                <div className="bg-gray-100 p-2">
-                    <h1 className="text-[14px]">Конвертация манги Mangalib  временно не работает</h1>
-                    <div className="text-[12px]">Иза ошибки скачивания глав из Mangalib временно не работает конвертация на нашем сайте просим прощения за неудобство.
+                <div id="news-scroll" className="[&>*]:overflow-hidden">                    
+                    <div className="h-[180px] overflow-y-auto w-full flex flex-col gap-y-2.5">
+                        {
+                            newsJson.map((news, idx)=>{
+                                return (
+                                    <div className="bg-gray-100 p-2 z-0">
+                                        <h1 className="text-[14px]">{news?.title??""}</h1>
+                                        <div className="text-[12px] text-gray-500">
+                                            {news?.description??""}
+                                        </div>
+                                    </div>
+                                )
+                            })
+                        }
                     </div>
                 </div>
-                <div className="bg-gray-100 p-2">
-                    <h1 className="text-[14px]">Мы закончили технические работы были исправилены многие ошибки и был добавлен набор новых функций! 🎉🥳</h1>
-                    <div className="text-[12px]">Теперь Вы можете вручную отправить нам ссылку на мангу которой нет на сайте и мы ее обработаем, также теперь зайдя на страницу манги Вы можете увидеть какие главы на данный момент скачены и сравнить их с главами на оригинальном сайте, если вдруг глав не хватает или некоторые из них отстутствуют Вы можете нажать кнопку "Обновить мангу" на странице манги в разделе "Сообщить о обновлениях" и она автоматически начнет повторную конвертацию. Также исправлена проблема иза которой сконвертированная манга была перемешана страницами теперь все страницы идут по порядку и вся бракованная манга была переконвертированна.</div>
-{/*                        <div className="border-b border-gray w-full"/>*/}
-                </div> 
-                <div className="bg-gray-100 p-2">
-                    <h1 className="text-[14px]">Технические работы ⚙</h1>
-                    <div className="text-[12px]">Сервис временно работает с перебоями, пока мы решаем проблему некоторая манга будет недоступна. Просим прощение за неполадки!</div>
-{/*                        <div className="border-b border-gray w-full"/>*/}
-                </div>   
-                <div className="bg-gray-100 p-2">
-                    <h1 className="text-[14px]">MangaBook V1 🔍</h1>
-                    <div className="text-[12px]">Воспользуйтесь поиском чтобы найти нужную Вам мангу!</div>
-{/*                        <div className="border-b border-gray w-full"/>*/}
-                </div>
-                <div className="bg-gray-100 p-2">
-                    <h1 className="text-[14px]">Мы стартовали! 🎉🥳</h1>
-                    <div className="text-[12px]">Спасибо что Вы с нами. Приятного чтения :3</div>
-{/*                        <div className="border-b border-gray w-full"/>*/}
-                </div>
+                <div id="more" className="z-20 bg-text-gradient w-full h-[70px] mt-[-70px] flex justify-center items-center">
+                    <span className="mt-[40px] text-[17px] text-gray-500">Ещё</span>
                 </div>
             </div>
             <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] cursor-pointer">
