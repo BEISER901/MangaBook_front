@@ -122,7 +122,7 @@ export const SendManga = ({auth, supabase}) =>
                         }
                         toast({
                             title: "Манга успешно отправлена ✅",
-                            description: <span>Она будет доступна по следующей ссылке: <a className="text-blue-500" href={`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}>{`https://mangabook.me/manga/${target?.manga.value.split(".html")[0].split("//")[1]}`}</a></span>,
+                            description: <span>Она будет доступна по следующей ссылке: <a className="text-blue-500" href={`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}>{`https://mangabook.me/manga/${target?.manga.value.split(".html")[0].split("//")[1].split("/")[1]}`}</a></span>,
                             duration: 3000,
                         })
                         // Ссылка успешно отправилена
