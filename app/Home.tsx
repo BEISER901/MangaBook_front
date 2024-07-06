@@ -243,7 +243,7 @@ const Main = ({auth, supabase}) => {
                 const intervalId = setInterval(()=>{
                     if(elementRightScroled(document.getElementById("lastChanged"))  && !mangaContinueLastChanged ){
                         setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
-                        supabase.from('MangaList').select('changed, title, description, lat_name', { count: 'exact' }).order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
+                        supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
                             setMangaLastChanged(currents=>{
                                 const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
                                 if((data.count??0) <= paginationCountLastChanged){
