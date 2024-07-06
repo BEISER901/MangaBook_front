@@ -358,7 +358,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                             )
                                         })
                                     :
-                                        (mangaInfo.chapter_titles??[]).sort((a,b) => Number(a.split("\n")[0].replace("#", "")) - Number(b.split("\n")[0].replace("#", ""))).map((title, index)=>{
+                                        (mangaInfo.chapter_titles??[]).sort((a,b) => Number(a.split("\n")[0].replace("#", "")) - Number(b.split("\n")[0].replace("#", ""))).reverse().map((title, index)=>{
                                             return(
                                                 <div key={index} className={`w-full flex bg-${index%2==0?"gray-100":"white"} p-2 rounded-full`}>
                                                     <div>
