@@ -77,7 +77,7 @@ export const Nav = ({
         serchOpened?
         <div id="background" onClick={e=>{
             if((e.target as HTMLElement).id == "background")setSearchOpened(false)
-        }} className="fixed flex flex-col overflow-y-auto w-full h-full bg-[rgb(0,0,0,0.5)] z-10">            
+        }} className="fixed flex flex-col overflow-y-auto w-full h-full bg-[rgb(0,0,0,0.5)] z-20">            
             <form onSubmit={e=>{
                 event?.preventDefault()
                 if(elementValue(e, "search").length == 0){
@@ -146,7 +146,7 @@ export const Nav = ({
         :
         !navFixed?
         <>            
-            <div className="flex absolute flex-wrap backdrop-blur items-center justify-center  w-full h-[60px] lg:pl-20 lg:pr-20">
+            <div className="flex absolute flex-wrap backdrop-blur items-center justify-center  w-full h-[60px] lg:pl-20 lg:pr-20 z-20">
                 <div className="mr-auto pl-5 blur-[0.7px]">
                     <Suspense fallback={<p>...</p>}>
                         <ProfileDropdownMenu
@@ -171,7 +171,7 @@ export const Nav = ({
             </div>
         </>
         :
-        <div className="z-10 w-full flex pl-20 bg-black justify-center items-center fixed">
+        <div className="z-20 w-full flex pl-20 bg-black justify-center items-center fixed">
             <div className="mr-auto">
             </div>
             <div className="h-[60px]">

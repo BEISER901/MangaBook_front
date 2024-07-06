@@ -28,6 +28,16 @@ import {
 } from "@/components/ui/tabs"
 
 import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  DropdownMenuItem
+} from "@/components/ui/dropdown-menu"
+
+import {
   Card,
   CardContent,
   CardDescription,
@@ -105,6 +115,8 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     const [downloadUrl, setDownloadUrl] = useState<any>({})
     const [favorite, setFavorite] = useState<any>(false)
 
+    const [otherSites, setOtherSites] = useState<any[]>([])
+
     const [isLoading, setIsLoading] = useState(false)
 
     const fetchDownloadUrl = async () => {
@@ -125,13 +137,19 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     }
 
     useEffect(()=>{
-        supabase.from('MangaList').select('title, description, lat_name, in, url_original, changed, chapter_titles, coments').eq("lat_name", params.manga_name).then(data=>{
-            setMangaInfo({...data.data?.[0], changed: new Date(data.data?.[0].changed)})
+        supabase.from('MangaList').select('title, description, lat_name, in, url_original, changed, chapter_titles, title_lower').eq("lat_name", params.manga_name).then(data=>{
+            setMangaInfo({...data?.data?.[0], changed: new Date(data?.data?.[0].changed)})
             supabase
             .from("favorites")
             .select()
             .eq("lat_name", params.manga_name).then(data=>{
                 setFavorite((data?.data??[]).length != 0)
+            })
+            supabase
+            .from("MangaList")
+            .select("url_original, lat_name")
+            .eq("title_lower", `${data?.data?.[0].title_lower}`).then(data=>{
+                setOtherSites(data?.data??[])
             })
         })
         fetchDownloadUrl()
@@ -208,10 +226,34 @@ export default function Home({ params }: { params: { manga_name: string } }) {
         <YandexMetrica>
             
             <div className="flex flex-col items-center min-h-screen">
-                <div onClick = {()=>{
-                    window.location.href = "/"
-                }} className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 cursor-pointer hover:text-grow-200">
-                    {"< Домой"}
+                <div className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
+                    <div className="cursor-pointer" onClick = {()=>{
+                        window.location.href = "/"
+                    }}>{"< Домой"}</div>
+                </div>
+                <div className="text-white mt-[60px] flex absolute flex-wrap items-center justify-between  w-full h-[35px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="outline" className="ml-auto mr-[10px] gap-x-2.5 backdrop-blur">
+                                <Image className="h-full w-auto bg-white rounded-[5px]" src={mangaInfo?.url_original? mangaInfo.url_original.includes("mangalib.me")? "https://mangalib.me/favicon.ico":"https://com-x.life/favicon.ico": "#"} alt="icon" width={100} height={100}/> 
+                                    {mangaInfo?.url_original? mangaInfo.url_original.includes("mangalib.me")?"MangaLib":"Com-X":""}
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>    
+                            {
+                                otherSites.map((data)=>{
+                                    return(
+                                        <Button onClick={()=>{
+                                            window.location.href = "/manga/" + data?.lat_name
+                                        }} disabled={data?.url_original == mangaInfo?.url_original} variant="outline" className="ml-auto mr-[10px] gap-x-2.5 backdrop-blur">
+                                            <Image className="h-full w-auto bg-white rounded-[5px]" src={data?.url_original? data.url_original.includes("mangalib.me")? "https://mangalib.me/favicon.ico":"https://com-x.life/favicon.ico": "#"} alt="icon" width={100} height={100}/> 
+                                                {data?.url_original? data.url_original.includes("mangalib.me")?"MangaLib":"Com-X":""}
+                                        </Button>
+                                    )
+                                })
+                            }
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                 </div>
                 <div className="fixed z-[-1] w-full lg:h-[500px] h-[500px] bg-[url(/night-city-blured.webp)] bg-bottom bg-cover">
                     <div className="w-full h-full bg-[rgb(0,0,0,0.2)]"/>
@@ -255,7 +297,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                             }else{
                                 await supabase
                                 .from("favorites")
-                                .insert({user_id: auth?.userSession?.user?.id, title: mangaInfo.title, description: mangaInfo.description, lat_name: mangaInfo.lat_name, in: mangaInfo.in, changed: mangaInfo.changed })
+                                .insert({user_id: auth?.userSession?.user?.id, title: mangaInfo.title, description: mangaInfo.description, lat_name: mangaInfo.lat_name, in: mangaInfo.in, changed: mangaInfo.changed, url_original: mangaInfo?.url_original })
                                 toast({
                                     title: "Манга добавлена в закладки ✅",
                                     duration: 3000,
@@ -274,7 +316,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                 <div className="flex justify-center w-full">
                                     < a href={mangaInfo.url_original} target="_blank">                                
                                         <Button variant="outline" className="gap-x-2.5">
-                                            <Image className="h-full w-auto" src="https://mangalib.me/favicon.ico" alt="icon" width={100} height={100}/> 
+                                            <Image className="h-full w-auto" src={mangaInfo?.url_original? mangaInfo.url_original.includes("mangalib.me")? "https://mangalib.me/favicon.ico":"https://com-x.life/favicon.ico": "#"} alt="icon" width={100} height={100}/> 
                                                 Оригинал 
                                         </Button>
                                     </a>
@@ -299,20 +341,36 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                 <div className="w-2/3" id="yandex_rtb_R-A-8923111-1"></div>
                                 <TabsDonwloads/>
                             </TabsContent>                        
-                            <TabsContent className="flex-col flex justify-center" value="chapters">
+                            <TabsContent className="flex-col flex justify-center w-full" value="chapters">
                                 <div className="w-full">
-                                    {(mangaInfo.chapter_titles??[]).sort((a,b) => a.match(/(?<=Глава )\d*/) - b.match(/(?<=Глава )\d*/)).reverse().map((title, index)=>{
-                                        return(
-                                            <div key={index} className={`flex bg-${index%2==0?"gray-100":"white"} p-2 rounded-full`}>
-                                                <div>
-                                                    <p className="text-[15px]">{title.split("\n")[0]}</p>
+                                    {
+                                    mangaInfo.url_original?.includes("mangalib.me")?
+                                        (mangaInfo.chapter_titles??[]).sort((a,b) => a.match(/(?<=Глава )\d*/) - b.match(/(?<=Глава )\d*/)).reverse().map((title, index)=>{
+                                            return(
+                                                <div key={index} className={`w-full flex bg-${index%2==0?"gray-100":"white"} p-2 rounded-full`}>
+                                                    <div>
+                                                        <p className="text-[15px]">{title.split("\n")[0]}</p>
+                                                    </div>
+                                                    <div className="ml-auto">
+                                                        <p className="text-[15px]">{title.split("\n")[2]}</p>
+                                                    </div>
                                                 </div>
-                                                <div className="ml-auto">
-                                                    <p className="text-[15px]">{title.split("\n")[2]}</p>
+                                            )
+                                        })
+                                    :
+                                        (mangaInfo.chapter_titles??[]).sort((a,b) => Number(a.split("\n")[0].replace("#", "")) - Number(b.split("\n")[0].replace("#", ""))).map((title, index)=>{
+                                            return(
+                                                <div key={index} className={`w-full flex bg-${index%2==0?"gray-100":"white"} p-2 rounded-full`}>
+                                                    <div>
+                                                        <p className="text-[15px]">{title.split("\n")[1]}</p>
+                                                    </div>
+                                                    <div className="ml-auto">
+                                                        <p className="text-[15px]">{title.split("\n")[2]}</p>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        )
-                                    })}
+                                            )
+                                        })
+                                    }
                                 </div>
                             </TabsContent>
                             <TabsContent className="flex-col flex justify-center items-center" value="report">

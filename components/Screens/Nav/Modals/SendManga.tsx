@@ -25,8 +25,10 @@ export const SendManga = ({auth, supabase}) =>
             </DialogTitle>
         </DialogHeader>
         <DialogDescription>
-            Добавте ссылку на страницу с мангой, мы еще работаем над тем чтобы показывать статус обработки, пока что Вы можете проверять появилась ли манга на сайте.
+            Добавте ссылку на страницу с мангой, мы еще работаем над тем чтобы показывать статус обработки, пока что Вы можете проверять появилась ли манга на сайте. Также ознакомтесь с потдерживаемыми сайта на данный момет.
         </DialogDescription>
+        <a href="https://com-x.life" className="hover:text-blue-500 text-blue-400">https://com-x.life</a>
+        <a href="https://mangalib.me" className="hover:text-blue-500 text-blue-400">https://mangalib.me</a>
         <div>
             <form onSubmit={async e=>{
                 event?.preventDefault()
@@ -38,8 +40,17 @@ export const SendManga = ({auth, supabase}) =>
                         description: "Вставте в поле ссылку на мангу с потдерживаемого сайта.",
                         duration: 3000,
                     })
+                } 
+                if (target?.manga.value.indexOf("https://mangalib.me") != -1){
+                    // Временно не потдерживается
+                    toast({
+                        title: "Сайт временно не потдерживается в связи с неполадками ❌",
+                        description: "Проблема скоро будет исправлена! Попробуйте другой сайт из списка потдерживаемых.",
+                        duration: 3000,
+                    })
+                    return
                 }
-                else if (target?.manga.value.indexOf("https://mangalib.me") == -1){
+                if (target?.manga.value.indexOf("https://mangalib.me") == -1 && target?.manga.value.indexOf("https://com-x.life") == -1){
                     // Неизвестный сайт
                     toast({
                         title: "Данный сайт не потдерживается либо его не существует ❌",
@@ -56,37 +67,71 @@ export const SendManga = ({auth, supabase}) =>
                     })
                 }
                 else{
-                    let existInUrlsList = await supabase.from('url_list').select("url").eq("url", `https://${target?.manga.value.split("//")[1].split("?")[0].split("/")[0]}/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`).then(data=>data.data.length !== 0)
-                    let existInMangaList = await supabase.from('MangaList').select("url_original").eq("url_original", `https://${target?.manga.value.split("//")[1].split("?")[0].split("/")[0]}/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`).then(data=>data.data.length !== 0)
-                    if(existInMangaList){
-                        // Уже опубликовано
+                    if(target?.manga.value.indexOf("https://mangalib.me") != -1){
+                        // mangalib
+                        let existInUrlsList = await supabase.from('url_list').select("url").eq("url", `https://${target?.manga.value.split("//")[1].split("?")[0].split("/")[0]}/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`).then(data=>data.data.length !== 0)
+                        let existInMangaList = await supabase.from('MangaList').select("url_original").eq("url_original", `https://${target?.manga.value.split("//")[1].split("?")[0].split("/")[0]}/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`).then(data=>data.data.length !== 0)
+                        if(existInMangaList){
+                            // Уже опубликовано
+                            toast({
+                                title: "Данная манга уже опубликована Вы можете посмотреть ее по ссылке.",
+                                description: <a className="text-blue-500" href={`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}>{`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}</a>,
+                                duration: 3000,
+                            })
+                            return
+                        }
+                        if(existInUrlsList){
+                            // Уже в обработке
+                            toast({
+                                title: "Манга уже в обработке Вы сможете ее посмотреть после того как она обработается по ссылке.",
+                                description: <a className="text-blue-500" href={`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}>{`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}</a>,
+                                duration: 3000,
+                            })
+                            return
+                        }
                         toast({
-                            title: "Данная манга уже опубликована Вы можете посмотреть ее по ссылке.",
-                            description: <a className="text-blue-500" href={`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}>{`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}</a>,
+                            title: "Манга успешно отправлена ✅",
+                            description: <span>Она будет доступна по следующей ссылке: <a className="text-blue-500" href={`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}>{`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}</a></span>,
                             duration: 3000,
                         })
-                        return
+                        // Ссылка успешно отправилена
+                        await supabase.from('url_list').insert({url: `https://${target?.manga.value.split("//")[1].split("?")[0].split("/")[0]}/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`})
+                        if(target?.manga)target.manga.value = ""
                     }
-                    if(existInUrlsList){
-                        // Уже в обработке
+                    else if(target?.manga.value.indexOf("https://com-x.life") != -1){
+                        // Com-X
+                        let existInUrlsList = await supabase.from('url_list').select("url").eq("url", `${target?.manga.value.split(".html")[0]}.html#chapters`).then(data=>data.data.length !== 0)
+                        let existInMangaList = await supabase.from('MangaList').select("url_original").eq("url_original", `${target?.manga.value.split(".html")[0]}.html#chapters`).then(data=>data.data.length !== 0)
+                        if(existInMangaList){
+                            // Уже опубликовано
+                            toast({
+                                title: "Данная манга уже опубликована Вы можете посмотреть ее по ссылке.",
+                                description: <a className="text-blue-500" href={`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}>{`https://mangabook.me/manga/${target?.manga.value.split(".html")[0].split("//")[1]}`}</a>,
+                                duration: 3000,
+                            })
+                            return
+                        }
+                        if(existInUrlsList){
+                            // Уже в обработке
+                            toast({
+                                title: "Манга уже в обработке Вы сможете ее посмотреть после того как она обработается по ссылке.",
+                                description: <a className="text-blue-500" href={`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}>{`https://mangabook.me/manga/${target?.manga.value.split(".html")[0].split("//")[1]}`}</a>,
+                                duration: 3000,
+                            })
+                            return
+                        }
                         toast({
-                            title: "Манга уже в обработке Вы сможете ее посмотреть после того как она обработается по ссылке.",
-                            description: <a className="text-blue-500" href={`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}>{`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}</a>,
+                            title: "Манга успешно отправлена ✅",
+                            description: <span>Она будет доступна по следующей ссылке: <a className="text-blue-500" href={`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}>{`https://mangabook.me/manga/${target?.manga.value.split(".html")[0].split("//")[1]}`}</a></span>,
                             duration: 3000,
                         })
-                        return
+                        // Ссылка успешно отправилена
+                        await supabase.from('url_list').insert({url: `https://${target?.manga.value.split("//")[1].split("?")[0].split("/")[0]}/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1].split(".html")[0]}.html#chapters`})
+                        if(target?.manga)target.manga.value = ""
                     }
-                    toast({
-                        title: "Манга успешно отправлена ✅",
-                        description: <span>Она будет доступна по следующей ссылке: <a className="text-blue-500" href={`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}>{`https://mangabook.me/manga/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`}</a></span>,
-                        duration: 3000,
-                    })
-                    // Ссылка успешно отправилена
-                    await supabase.from('url_list').insert({url: `https://${target?.manga.value.split("//")[1].split("?")[0].split("/")[0]}/${target?.manga.value.split("//")[1].split("?")[0].split("/")[1]}`})
-                    if(target?.manga)target.manga.value = ""
                 }
             }} className="flex w-full mt-2">
-                <Input id="manga" placeholder="https://mangalib.me/..." className="text-black backdrop-blur"/>
+                <Input id="manga" placeholder="https://com-x.life/..." className="text-black backdrop-blur"/>
                 <Button variant="outline" className="backdrop-blur text-black">
                     +
                 </Button>

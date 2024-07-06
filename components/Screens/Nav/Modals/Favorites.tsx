@@ -50,7 +50,7 @@ export const Favorites = ({auth, supabase}) => {
     const [isLoading, setIsLoading] = useState(true)
     useEffect(()=>{
         (async ()=>{
-            const { data } = await supabase.from("favorites").select("title, description, lat_name, in, created_at").order('created_at', {ascending: false}).eq("user_id", auth.userSession.user.id)
+            const { data } = await supabase.from("favorites").select("title, description, lat_name, in, created_at, url_original").order('created_at', {ascending: false}).eq("user_id", auth.userSession.user.id)
             console.log(data)
             setFavorites(data??[])
             setIsLoading(false)
@@ -66,9 +66,6 @@ export const Favorites = ({auth, supabase}) => {
                     <p className="pt-2">{"User_" + auth.userSession?.user.id??""}</p>
                 </DialogTitle>
             </DialogHeader>
-            <DialogDescription>
-                Потяните в праую сторону мангу чтобы удалить ее из избранных.
-            </DialogDescription>
             <div>
                 {
                     isLoading?
@@ -103,6 +100,9 @@ export const Favorites = ({auth, supabase}) => {
                                                                     }
                                                                 })
                                                         }} src="#" fill alt=""/>
+                                                        <div className="relative z-10 text-[12px] text-white h-10px">
+                                                            <Image className="h-[15px] w-auto bg-white rounded-[5px]" src={info?.url_original? info.url_original.includes("mangalib.me")? "https://mangalib.me/favicon.ico":"https://com-x.life/favicon.ico": "#"} alt="icon" width={100} height={100}/> 
+                                                        </div>
                                                     </div>
                                                     <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
                                                         <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
