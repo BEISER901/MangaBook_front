@@ -87,6 +87,7 @@ let paginationCountComX = 0
 let mangaContinueComX = false
 let paginationCountLastChanged = 0
 let mangaContinueLastChanged = false
+let savedScroll = 0
 
 const Facts = () => {
     const [currentFact, setCurrentFact] = useState('');
@@ -132,98 +133,19 @@ const Main = ({auth, supabase}) => {
     const [mangaMangalib, setMangaMangalib] = useState<any[]>([])
     const [mangaComx, setMangaComx] = useState<any[]>([])
     const [mangaLastChanged, setMangaLastChanged] = useState<any[]>([])
-    useEffect(()=>{
-        window.yaContextCb.push(()=>{
-            window.Ya.Context.AdvManager.render({
-                "blockId": "R-A-8923111-1",
-                "renderTo": "yandex_rtb_R-A-8923111-1"
-            })
-        })
+    
+    const [mangaSite, setMangaSite] = useState("")
 
-        setMangaMangalib((currents)=>[...currents, {}, {}, {}, {}])
-        supabase.from('MangaList').select('id, title, description, lat_name, in, url_original').ilike("url_original", "%mangalib.me%").order('id', {ascending: false}).range(paginationCountMangalib, paginationCountMangalib+3).then(data=>{
-            setMangaMangalib(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
-        })
-        paginationCountMangalib+=4
-        const intervalId = setInterval(()=>{
-            if(elementInViewport(document.getElementById("end"))){
-                setMangaMangalib((currents)=>[...currents, {}, {}, {}, {}])
-                supabase.from('MangaList').select('id, title, description, lat_name, in, url_original').ilike("url_original", "%mangalib.me%").order('id', {ascending: false}).range(paginationCountMangalib, paginationCountMangalib+3).then(data=>{
-                    setMangaMangalib(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
-                })
-                paginationCountMangalib+=4
-            }else{
-                clearInterval(intervalId)
-            }
-        }, 500)
-        document.addEventListener('scroll', event => {
-            if(elementInViewport(document.getElementById("end")) && !mangaContinueMangalib){
-                const intervalId = setInterval(()=>{
-                    if(elementInViewport(document.getElementById("end"))  && !mangaContinueMangalib ){
-                        setMangaMangalib((currents)=>[...currents, {}, {}, {}, {}])
-                        supabase.from('MangaList').select('id, title, description, lat_name, in, url_original', { count: 'exact' }).ilike("url_original", "%mangalib.me%").order('id', {ascending: false}).range(paginationCountMangalib, paginationCountMangalib+3).then(data=>{
-                            setMangaMangalib(currents=>{
-                                const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
-                                if((data.count??0) <= paginationCountMangalib){
-                                    mangaContinueMangalib = true
-                                }
-                                return arr
-                            })
-                            if((data.data??[]).length < 4){
-                                mangaContinueMangalib = true
-                            }
-                        })
-                        paginationCountMangalib+=4
-                    }else{
-                        clearInterval(intervalId)
-                    }
-                }, 500)   
-            }
-        })
-
-        setMangaComx((currents)=>[...currents, {}, {}, {}, {}])
-        supabase.from('MangaList').select('id, title, description, lat_name, in, url_original').ilike("url_original", "%com-x.life%").order('id', {ascending: false}).range(paginationCountComX, paginationCountComX+3).then(data=>{
-            setMangaComx(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
-        })
-        paginationCountComX+=4
-        const intervalComXId = setInterval(()=>{
-            if(elementInViewport(document.getElementById("endComx"))){
-                setMangaComx((currents)=>[...currents, {}, {}, {}, {}])
-                supabase.from('MangaList').select('id, title, description, lat_name, in, url_original').ilike("url_original", "%com-x.life%").order('id', {ascending: false}).range(paginationCountComX, paginationCountComX+3).then(data=>{
-                    setMangaComx(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
-                })
-                paginationCountComX+=4
-            }else{
-                clearInterval(intervalComXId)
-            }
-        }, 500)
-        document.addEventListener('scroll', event => {
-            if(elementInViewport(document.getElementById("endComx")) && !mangaContinueComX){
-                const intervalComXId = setInterval(()=>{
-                    if(elementInViewport(document.getElementById("endComx"))  && !mangaContinueComX ){
-                        setMangaComx((currents)=>[...currents, {}, {}, {}, {}])
-                        supabase.from('MangaList').select('id, title, description, lat_name, in, url_original', { count: 'exact' }).ilike("url_original", "%com-x.life%").order('id', {ascending: false}).range(paginationCountComX, paginationCountComX+3).then(data=>{
-                            setMangaComx(currents=>{
-                                const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
-                                if((data.count??0) <= paginationCountComX){
-                                    mangaContinueComX = true
-                                }
-                                return arr
-                            })
-                            if((data.data??[]).length < 4){
-                                mangaContinueComX = true
-                            }
-                        })
-                        paginationCountComX+=4
-                    }else{
-                        clearInterval(intervalComXId)
-                    }
-                }, 500)   
-            }
-        })
+    const mangaFetch = async () => {
+        paginationCountMangalib = 0
+        mangaContinueMangalib = false
+        paginationCountComX = 0
+        mangaContinueComX = false
+        paginationCountLastChanged = 0
+        mangaContinueLastChanged = false
 
         setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
-        supabase.from('MangaList').select('changed, title, description, lat_name, url_original').order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
+        supabase.from('MangaList').select('changed, title, description, lat_name, url_original').order('changed', {ascending: false}).range(0, paginationCountLastChanged+3).then(data=>{
             setMangaLastChanged(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
         })
         paginationCountLastChanged+=4
@@ -259,10 +181,116 @@ const Main = ({auth, supabase}) => {
                 }, 500)   
             }
         })
+
+        setMangaMangalib((currents)=>[...currents, {}, {}, {}, {}])
+        await supabase.from('MangaList').select('id, title, description, lat_name, in, url_original').ilike("url_original", "%mangalib.me%").order('id', {ascending: false}).range(0, window.sessionStorage.getItem("paginationMangalib")?Number(window.sessionStorage.getItem("paginationMangalib"))-1:paginationCountMangalib+3).then(data=>{
+            setMangaMangalib(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
+            paginationCountMangalib=data.data.length
+        })
+        const intervalId = setInterval(()=>{
+            if(elementInViewport(document.getElementById("end"))){
+                setMangaMangalib((currents)=>[...currents, {}, {}, {}, {}])
+                supabase.from('MangaList').select('id, title, description, lat_name, in, url_original').ilike("url_original", "%mangalib.me%").order('id', {ascending: false}).range(paginationCountMangalib, paginationCountMangalib+3).then(data=>{
+                    setMangaMangalib(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
+                })
+                paginationCountMangalib+=4
+            }else{
+                clearInterval(intervalId)
+            }
+        }, 500)
+        document.addEventListener('scroll', event => {
+            if(elementInViewport(document.getElementById("end")) && !mangaContinueMangalib){
+                const intervalId = setInterval(()=>{
+                    if(elementInViewport(document.getElementById("end"))  && !mangaContinueMangalib ){
+                        setMangaMangalib((currents)=>[...currents, {}, {}, {}, {}])
+                        supabase.from('MangaList').select('id, title, description, lat_name, in, url_original', { count: 'exact' }).ilike("url_original", "%mangalib.me%").order('id', {ascending: false}).range(paginationCountMangalib, paginationCountMangalib+3).then(data=>{
+                            setMangaMangalib(currents=>{
+                                const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                                if((data.count??0) <= paginationCountMangalib){
+                                    mangaContinueMangalib = true
+                                }
+                                window.sessionStorage.setItem("paginationMangalib", `${arr.length}`)
+                                return arr
+                            })
+                            if((data.data??[]).length < 4){
+                                mangaContinueMangalib = true
+                            }
+                        })
+                        paginationCountMangalib+=4
+                    }else{
+                        clearInterval(intervalId)
+                    }
+                }, 500)   
+            }
+        })
+
+        setMangaComx((currents)=>[...currents, {}, {}, {}, {}])
+        await supabase.from('MangaList').select('id, title, description, lat_name, in, url_original').ilike("url_original", "%com-x.life%").order('id', {ascending: false}).range(0, paginationCountComX+3).then(data=>{
+            setMangaComx(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
+            paginationCountComX=data.data.length
+        })
+        const intervalComXId = setInterval(()=>{
+            if(elementInViewport(document.getElementById("endComx"))){
+                setMangaComx((currents)=>[...currents, {}, {}, {}, {}])
+                supabase.from('MangaList').select('id, title, description, lat_name, in, url_original').ilike("url_original", "%com-x.life%").order('id', {ascending: false}).range(paginationCountComX, window.sessionStorage.getItem("mangaContinueComX")? Number(window.sessionStorage.getItem("mangaContinueComX"))-1: paginationCountComX+3).then(data=>{
+                    setMangaComx(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
+                })
+                paginationCountComX+=4
+            }else{
+                clearInterval(intervalComXId)
+            }
+        }, 500)
+        document.addEventListener('scroll', event => {
+            if(elementInViewport(document.getElementById("endComx")) && !mangaContinueComX){
+                const intervalComXId = setInterval(()=>{
+                    if(elementInViewport(document.getElementById("endComx"))  && !mangaContinueComX ){
+                        setMangaComx((currents)=>[...currents, {}, {}, {}, {}])
+                        supabase.from('MangaList').select('id, title, description, lat_name, in, url_original', { count: 'exact' }).ilike("url_original", "%com-x.life%").order('id', {ascending: false}).range(paginationCountComX, paginationCountComX+3).then(data=>{
+                            setMangaComx(currents=>{
+                                const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                                if((data.count??0) <= paginationCountComX){
+                                    mangaContinueComX = true
+                                }
+                                window.sessionStorage.setItem("mangaContinueComX", `${arr.length}`)
+                                return arr
+                            })
+                            if((data.data??[]).length < 4){
+                                mangaContinueComX = true
+                            }
+                        })
+                        paginationCountComX+=4
+                    }else{
+                        clearInterval(intervalComXId)
+                    }
+                }, 500)   
+            }
+        })
+
+        window.scrollTo(window.scrollX, Number(window.sessionStorage.getItem("scrollY")))
+
+        document.addEventListener('scroll', event => {
+            window.sessionStorage.setItem("scrollY", `${window?.scrollY??0}`)
+        })
+    }
+
+    useEffect(()=>{
+        window.yaContextCb.push(()=>{
+            window.Ya.Context.AdvManager.render({
+                "blockId": "R-A-8923111-1",
+                "renderTo": "yandex_rtb_R-A-8923111-1"
+            })
+        })
+        if(auth.isLoaded==true){
+            mangaFetch()
+        }
     }, [auth.isLoaded])
+
+    useEffect(()=>{
+        setMangaSite(window.location.href.split("#")[1] == "mangalib" || window.location.href.split("#")[1] == "comx"?window.location.href.split("#")[1]:"mangalib")
+    }, [])
     return(
         <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
-            <div className="w-full h-[75px]" id="yandex_rtb_R-A-8923111-1"></div>
+            <div className="w-full h-[56px]" id="yandex_rtb_R-A-8923111-1"></div>
             <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 h-[300px] lg:cursor-pointer select-none">
                 <p className="text-lg border-b border-gray w-full h-[25px] pl-5">
                     Недавно обновленное
@@ -330,7 +358,7 @@ const Main = ({auth, supabase}) => {
                         {
                             newsJson.map((news, idx)=>{
                                 return (
-                                    <div className="bg-gray-100 p-2 z-0">
+                                    <div key={idx} className="bg-gray-100 p-2 z-0">
                                         <h1 className="text-[14px]">{news?.title??""}</h1>
                                         <div className="text-[12px] text-gray-500">
                                             {news?.description??""}
@@ -345,7 +373,10 @@ const Main = ({auth, supabase}) => {
                     <span className="mt-[40px] text-[17px] text-gray-500">Ещё</span>
                 </div>
             </div>
-            <Tabs defaultValue="mangalib" className="w-full flex flex-col">
+            <Tabs value={mangaSite} onValueChange={value=>{
+                setMangaSite(value)
+                window.location.href="#"+value
+            }} className="w-full flex flex-col">
                 <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] lg:cursor-pointer">
                     <TabsList className="flex p-2 gap-2 bg-[none] h-[40px] [&>*]:h-full [&>*]:gap-2 flex justify-start">   
                         <TabsTrigger value="mangalib">
