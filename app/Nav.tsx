@@ -91,7 +91,7 @@ export const Nav = ({
                     if(e.target.value.length == 0){
                         setMangaSearch([])
                     }else{
-                        supabase.from('MangaList').select('title, description, lat_name').ilike('title', `%${e.target.value}%`).limit(6).then(data=>{
+                        supabase.from('MangaList').select('description, lat_name, title').ilike('title_lower', `%${e.target.value}%`.toLowerCase()).limit(6).then(data=>{
                             setMangaSearch(data.data)
                         })
                     }
@@ -109,17 +109,17 @@ export const Nav = ({
                 {
                     mangaSearch.map((info, idx)=>{
                         return(
-                            <div key={info.lat_name} className="bg-white rounded-md">
+                            <div key={info?.lat_name} className="bg-white rounded-md">
                                 <div onClick={()=>{
                                     if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
                                 }} className="flex relative m-5 h-[100px]">
                                     <div className={`h-full grow-0 w-[100px] relative`}>
                                         <Image ref={ref=>{
-                                            if(info.lat_name && ref && (window.location.href+"#")===ref.src)
+                                            if(info.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref.src)
                                                 fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                   headers: {
                                                     'Accept': 'application/json',
-                                                    'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEEIWEhAABsbovooS5LFKO4tvJ3F9303Bp_8A'
+                                                    'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
                                                   }
                                                 })
                                                 .then(data=>data.json())
@@ -130,7 +130,7 @@ export const Nav = ({
                                                         ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
                                                     }
                                                 })
-                                        }} src="#" fill alt=""/>
+                                        }} src="https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif" fill alt=""/>
                                     </div>
                                     <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
                                         <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>

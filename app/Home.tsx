@@ -286,7 +286,7 @@ const Main = ({auth, supabase}) => {
     }, [auth.isLoaded])
 
     useEffect(()=>{
-        setMangaSite(window.location.href.split("#")[1] == "mangalib" || window.location.href.split("#")[1] == "comx"?window.location.href.split("#")[1]:"mangalib")
+        setMangaSite(window.location.href.split("#")[1] == "mangalib" || window.location.href.split("#")[1] == "comx"?window.location.href.split("#")[1]:"comx")
     }, [])
     return(
         <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
@@ -311,7 +311,7 @@ const Main = ({auth, supabase}) => {
                                                 <Image className="h-[15px] w-auto bg-white rounded-[5px]" src={info?.url_original? info.url_original.includes("mangalib.me")? "https://mangalib.me/favicon.ico":"https://com-x.life/favicon.ico": "#"} alt="icon" width={100} height={100}/> 
                                             </div>
                                             <Image priority ref={ref=>{
-                                                if(info.lat_name && ref && (window.location.href+"#")===ref.src){                                                    
+                                                if(info.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref.src){                                                    
                                                     fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                       headers: {
                                                         'Accept': 'application/json',
@@ -327,7 +327,7 @@ const Main = ({auth, supabase}) => {
                                                         }
                                                     })
                                                 }
-                                            }} src="#" fill alt=""/>
+                                            }} src="https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif" fill alt=""/>
                                         </div>                                      
                                         <div className="flex w-full text-[10px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p></div>
                                     </div>
@@ -376,16 +376,17 @@ const Main = ({auth, supabase}) => {
             <Tabs value={mangaSite} onValueChange={value=>{
                 setMangaSite(value)
                 window.location.href="#"+value
-            }} className="w-full flex flex-col">
-                <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 min-h-[200px] lg:cursor-pointer">
+            }} className="w-full lg:w-4/6">
+            <div className="w-full flex flex-col justify-center">               
+                <div className="flex flex-col bg-white p-2 w-full min-h-[200px] lg:cursor-pointer">
                     <TabsList className="flex p-2 gap-2 bg-[none] h-[40px] [&>*]:h-full [&>*]:gap-2 flex justify-start">   
-                        <TabsTrigger value="mangalib">
-                                <Image className="h-full w-auto" src="https://mangalib.me/favicon.ico" alt="icon" width={100} height={100}/> 
-                                    MangaLib
-                        </TabsTrigger>
                         <TabsTrigger value="comx">
                                 <Image className="h-full w-auto" src="https://com-x.life/favicon.ico" alt="icon" width={100} height={100}/> 
                                     ComX                  
+                        </TabsTrigger>
+                        <TabsTrigger value="mangalib">
+                                <Image className="h-full w-auto" src="https://mangalib.me/favicon.ico" alt="icon" width={100} height={100}/> 
+                                    MangaLib
                         </TabsTrigger>
                     </TabsList>
                     <p className="text-sm border-b border-gray w-full h-[25px] pl-5">
@@ -403,7 +404,7 @@ const Main = ({auth, supabase}) => {
                                         }} className="flex relative m-5 h-[100px]">
                                             <div className={`h-full grow-0 w-[70px] relative`}>
                                                 <Image priority ref={ref=>{
-                                                    if(info.lat_name && ref && (window.location.href+"#")===ref.src)
+                                                    if(info.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref.src)
                                                         fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                           headers: {
                                                             'Accept': 'application/json',
@@ -418,7 +419,7 @@ const Main = ({auth, supabase}) => {
                                                                 ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
                                                             }
                                                         })
-                                                }} src="#" fill alt=""/>
+                                                }} src="https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif" fill alt=""/>
                                             </div>
                                             <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
                                                 <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
@@ -443,7 +444,7 @@ const Main = ({auth, supabase}) => {
                                         }} className="flex relative m-5 h-[100px]">
                                             <div className={`h-full grow-0 w-[70px] relative`}>
                                                 <Image priority ref={ref=>{
-                                                    if(info.lat_name && ref && (window.location.href+"#")===ref.src)
+                                                    if(info?.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref?.src)
                                                         fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                           headers: {
                                                             'Accept': 'application/json',
@@ -458,7 +459,7 @@ const Main = ({auth, supabase}) => {
                                                                 ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
                                                             }
                                                         })
-                                                }} src="#" fill alt=""/>
+                                                }} src="https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif" fill alt=""/>
                                             </div>
                                             <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
                                                 <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
@@ -472,6 +473,7 @@ const Main = ({auth, supabase}) => {
                         <div id="endComx"/>
                     </TabsContent>
                 </div>
+            </div>
             </Tabs>
         </div>
     )

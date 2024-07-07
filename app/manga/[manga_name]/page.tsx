@@ -377,9 +377,10 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                 <div className="w-2/3 flex flex-col justify-center items-center text-center">
                                     Дорогой пользователь, спасибо что Вы решили помочь нашему сервису, если Вы вдруг заметили что манга обновилась и Вы хотите сообщить о ее обновлениях, Вы можете просто нажать на кнопку ниже если она вдруг не нажимается значит манга уже находится в обработке. 
                                     <Button 
-                                    ref={async ref=>{
-                                        const { data } = await supabase.from('url_list').select().eq("url", mangaInfo.url_original)
-                                        if(ref)ref.disabled = (data?.length!=0)??false
+                                    ref={ref=>{
+                                        supabase.from('url_list').select().eq("url", mangaInfo.url_original).then(({data})=>{
+                                            if(ref)ref.disabled = (data?.length!=0)??false
+                                        })
                                     }}  
                                     onClick={async (event)=>{
                                         const target = (event.target as HTMLInputElement)

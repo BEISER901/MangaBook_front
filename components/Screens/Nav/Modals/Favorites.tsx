@@ -84,7 +84,7 @@ export const Favorites = ({auth, supabase}) => {
                                                 }} className="flex relative m-5 h-[100px]">
                                                     <div className={`h-full grow-0 w-[70px] relative`}>
                                                         <Image priority ref={ref=>{
-                                                            if(info.lat_name && ref && (window.location.href+"#")===ref.src)
+                                                            if(info.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref.src)
                                                                 fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                                   headers: {
                                                                     'Accept': 'application/json',
@@ -99,7 +99,7 @@ export const Favorites = ({auth, supabase}) => {
                                                                         ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
                                                                     }
                                                                 })
-                                                        }} src="#" fill alt=""/>
+                                                        }} src="https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif" fill alt=""/>
                                                         <div className="relative z-10 text-[12px] text-white h-10px">
                                                             <Image className="h-[15px] w-auto bg-white rounded-[5px]" src={info?.url_original? info.url_original.includes("mangalib.me")? "https://mangalib.me/favicon.ico":"https://com-x.life/favicon.ico": "#"} alt="icon" width={100} height={100}/> 
                                                         </div>
