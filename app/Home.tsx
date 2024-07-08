@@ -435,8 +435,8 @@ const Main = ({auth, supabase}) => {
 
         window.yaContextCb.push(()=>{
             window.Ya.Context.AdvManager.render({
-                "blockId": "R-A-8923111-1",
-                "renderTo": "yandex_rtb_R-A-8923111-1"
+                "blockId": "R-A-8923111-2",
+                "renderTo": "yandex_rtb_R-A-8923111-2"
             })
         })
         if(auth.isLoaded==true){
@@ -449,7 +449,7 @@ const Main = ({auth, supabase}) => {
     }, [])
     return(
         <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
-            <div className="w-full h-[56px]" id="yandex_rtb_R-A-8923111-1"></div>
+            <div className="w-full h-[56px]" id="yandex_rtb_R-A-8923111-2"></div>
             <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 h-[300px] select-none">
                 <div className="flex text-lg border-b border-gray w-full h-[50px] pl-5 items-center">
                     <div>Недавно обновленное</div>
