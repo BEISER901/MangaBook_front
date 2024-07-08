@@ -32,6 +32,7 @@ import { AuthModal } from "@/components/Screens/Nav/Modals/AuthModal"
 import { SendManga } from "@/components/Screens/Nav/Modals/SendManga"
 import { Favorites } from "@/components/Screens/Nav/Modals/Favorites"
 import { UserProfile } from "@/components/Screens/Global/Modals/UserProfile"
+import { Suspense } from "react"
 
 import { Button } from "@/components/ui/button"
 import { useSearchParams, useRouter } from 'next/navigation'
@@ -60,6 +61,13 @@ export const ProfileDropdownMenu = ({ login, supabase, auth, profileDropdownRef,
             location.reload()
         }
     }, [])
+    useEffect(()=>{
+        if(auth.isLoaded){
+            setUserProfileOpen(window.location.hash=="#profile")
+            setFavoritesOpen(window.location.hash=="#favorites")
+            setSendMangaOpen(window.location.hash=="#manga_send")
+        }
+    }, [auth.isLoaded])
     return( 
         <>
             <DropdownMenu modal={false}>
@@ -87,18 +95,21 @@ export const ProfileDropdownMenu = ({ login, supabase, auth, profileDropdownRef,
                             <DropdownMenuGroup>
                                 <DropdownMenuItem onClick={()=>{
                                     setUserProfileOpen(true)
+                                    window.location.hash="profile"
                                 }}>
                                     <User className="mr-2 h-4 w-4" />
                                     <span>Профиль</span>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={()=>{
                                     setSendMangaOpen(true)
+                                    window.location.hash="manga_send"
                                 }}>
                                     <Book className="mr-2 h-4 w-4" />
                                     <span>Добавить мангу</span>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={()=>{
                                     setFavoritesOpen(true)
+                                    window.location.hash="favorites"
                                 }}>
                                     <Star className="mr-2 h-4 w-4" />
                                     <span>Избранное</span>
@@ -123,19 +134,22 @@ export const ProfileDropdownMenu = ({ login, supabase, auth, profileDropdownRef,
                         </>
                     }
                 </DropdownMenuContent>
-            </DropdownMenu>
+            </DropdownMenu>                
             <Dialog open={regorloginOpen || userProfileOpen || sendMangaOpen || favoritesOpen } onOpenChange={isOpen=>{
                 setRegorloginOpen(isOpen)
                 setUserProfileOpen(isOpen)
                 setSendMangaOpen(isOpen)
                 setFavoritesOpen(isOpen)
+                window.location.hash=""
                 router.push("/")
             }
             }>
-                {userProfileOpen?<UserProfile auth={auth} />:<div/>}
-                {regorloginOpen?<AuthModal resetPassword={searchParams?.get("resetPassword")=="true"} auth={auth} />:<div/>}
-                {sendMangaOpen?<SendManga supabase={supabase} auth={auth} />:<div/>}
-                {favoritesOpen?<Favorites supabase={supabase} auth={auth} />:<div/>}
+                <Suspense>
+                    {userProfileOpen?<UserProfile auth={auth} />:<div/>}
+                    {regorloginOpen?<AuthModal resetPassword={searchParams?.get("resetPassword")=="true"} auth={auth} />:<div/>}
+                    {sendMangaOpen?<SendManga supabase={supabase} auth={auth} />:<div/>}
+                    {favoritesOpen?<Favorites supabase={supabase} auth={auth} />:<div/>}
+                </Suspense>
             </Dialog>
         </>
     )

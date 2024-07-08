@@ -148,15 +148,13 @@ export const Nav = ({
         <>            
             <div className="flex absolute flex-wrap backdrop-blur items-center justify-center  w-full h-[60px] lg:pl-20 lg:pr-20 z-20">
                 <div className="mr-auto pl-5 blur-[0.7px]">
-                    <Suspense fallback={<p>...</p>}>
-                        <ProfileDropdownMenu
-                            profileDropdownRef={profileDropdownRef}
-                            auth={auth}
-                            supabase={supabase}
-                            login={login}
-                            lamaToken={lamaToken}
-                        />
-                    </Suspense>
+                    <ProfileDropdownMenu
+                        profileDropdownRef={profileDropdownRef}
+                        auth={auth}
+                        supabase={supabase}
+                        login={login}
+                        lamaToken={lamaToken}
+                    />
                 </div>
                 <div className="w-[100px] h-full relative">
                     <Image fill priority={true} src="/mangabook-icon.png" alt="Logo" />

@@ -422,7 +422,7 @@ const Main = ({auth, supabase}) => {
             </div>
             <Tabs value={mangaSite} onValueChange={value=>{
                 setMangaSite(value)
-                window.location.href="#"+value
+                window.location.hash=value
             }} className="w-full lg:w-4/6">
             <div className="w-full flex flex-col justify-center">               
                 <div className="flex flex-col bg-white p-2 w-full min-h-[200px] lg:cursor-pointer">
@@ -443,7 +443,7 @@ const Main = ({auth, supabase}) => {
                         {
                             mangaMangalib.map((info, idx)=>{
                                 return(
-                                    <div className="select-none" key={info.lat_name}>
+                                    <div className="select-none" key={idx}>
                                         <div className={idx==0?"":"border-b border-gray w-full"}/>
                                         <div onClick={()=>{
                                             pointYandexGoal(info.lat_name)
@@ -484,7 +484,7 @@ const Main = ({auth, supabase}) => {
                         {
                             mangaComx.map((info, idx)=>{
                                 return(
-                                    <div className="select-none" key={info.lat_name}>
+                                    <div className="select-none" key={idx}>
                                         <div className={idx==0?"":"border-b border-gray w-full"}/>
                                         <div onClick={()=>{
                                             pointYandexGoal(info.lat_name)
