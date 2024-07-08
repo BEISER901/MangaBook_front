@@ -1,4 +1,5 @@
 'use client'
+import { useRouter } from 'next/navigation'
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react"
 import { ChevronUpIcon } from "@radix-ui/react-icons"
 import { Button } from "@/components/ui/button"
@@ -130,6 +131,7 @@ const TextCut = ({text, className}) => {
 }
 
 const Main = ({auth, supabase}) => {
+    const router = useRouter()
     const [mangaMangalib, setMangaMangalib] = useState<any[]>([])
     const [mangaComx, setMangaComx] = useState<any[]>([])
     const [mangaLastChanged, setMangaLastChanged] = useState<any[]>([])
@@ -143,23 +145,38 @@ const Main = ({auth, supabase}) => {
         mangaContinueComX = false
         paginationCountLastChanged = 0
         mangaContinueLastChanged = false
-
-        setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
-        supabase.from('MangaList').select('changed, title, description, lat_name, url_original').order('changed', {ascending: false}).range(0, paginationCountLastChanged+3).then(data=>{
-            setMangaLastChanged(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
-        })
-        paginationCountLastChanged+=4
-        const intervalIdLastChanged = setInterval(()=>{
-            if(elementRightScroled(document.getElementById("lastChanged"))){
-                setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
-                supabase.from('MangaList').select('changed, title, description, lat_name, url_original').order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
-                    setMangaLastChanged(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
+        if(window.sessionStorage.getItem("mangaLstChanged") === null){            
+            setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
+            supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('changed', {ascending: false}).range(0, paginationCountLastChanged+3).then(data=>{
+                setMangaLastChanged(currents=>{
+                    const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                    if((data.count??0) <= paginationCountLastChanged){
+                        mangaContinueLastChanged = true
+                    }
+                    window.sessionStorage.setItem("mangaLstChanged", JSON.stringify(arr))
+                    return arr
                 })
-                paginationCountLastChanged+=4
-            }else{
-                clearInterval(intervalIdLastChanged)
-            }
-        }, 500)
+            })
+            paginationCountLastChanged+=4
+            const intervalIdLastChanged = setInterval(()=>{
+                if(elementRightScroled(document.getElementById("lastChanged"))){
+                    setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
+                    supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
+                        setMangaLastChanged(currents=>{
+                            const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                            if((data.count??0) <= paginationCountLastChanged){
+                                mangaContinueLastChanged = true
+                            }
+                            window.sessionStorage.setItem("mangaLstChanged", JSON.stringify(arr))
+                            return arr
+                        })
+                    })
+                    paginationCountLastChanged+=4
+                }else{
+                    clearInterval(intervalIdLastChanged)
+                }
+            }, 500)
+        }
         document?.getElementById("lastChanged")?.addEventListener('scroll', event => {
             if(elementRightScroled(document.getElementById("lastChanged")) && !mangaContinueLastChanged){
                 const intervalId = setInterval(()=>{
@@ -171,6 +188,7 @@ const Main = ({auth, supabase}) => {
                                 if((data.count??0) <= paginationCountLastChanged){
                                     mangaContinueLastChanged = true
                                 }
+                                window.sessionStorage.setItem("mangaLstChanged", JSON.stringify(arr))
                                 return arr
                             })
                         })
@@ -181,23 +199,38 @@ const Main = ({auth, supabase}) => {
                 }, 500)   
             }
         })
-
-        setMangaMangalib((currents)=>[...currents, {}, {}, {}, {}])
-        await supabase.from('MangaList').select('id, title, description, lat_name, in, url_original').ilike("url_original", "%mangalib.me%").order('id', {ascending: false}).range(0, window.sessionStorage.getItem("paginationMangalib")?Number(window.sessionStorage.getItem("paginationMangalib"))-1:paginationCountMangalib+3).then(data=>{
-            setMangaMangalib(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
-            paginationCountMangalib=data.data.length
-        })
-        const intervalId = setInterval(()=>{
-            if(elementInViewport(document.getElementById("end"))){
-                setMangaMangalib((currents)=>[...currents, {}, {}, {}, {}])
-                supabase.from('MangaList').select('id, title, description, lat_name, in, url_original').ilike("url_original", "%mangalib.me%").order('id', {ascending: false}).range(paginationCountMangalib, paginationCountMangalib+3).then(data=>{
-                    setMangaMangalib(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
+        if(window.sessionStorage.getItem("mangaMangalib") === null){
+            setMangaMangalib((currents)=>[...currents, {}, {}, {}, {}])
+            if(mangaMangalib.length == 0)await supabase.from('MangaList').select('id, title, description, lat_name, in, url_original', { count: 'exact' }).ilike("url_original", "%mangalib.me%").order('id', {ascending: false}).range(0, window.sessionStorage.getItem("paginationMangalib")?Number(window.sessionStorage.getItem("paginationMangalib"))-1:paginationCountMangalib+3).then(data=>{
+                setMangaMangalib(currents=>{
+                    const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                    if((data.count??0) <= paginationCountMangalib){
+                        mangaContinueMangalib = true
+                    }
+                    window.sessionStorage.setItem("mangaMangalib", JSON.stringify(arr))
+                    return arr
                 })
-                paginationCountMangalib+=4
-            }else{
-                clearInterval(intervalId)
-            }
-        }, 500)
+                paginationCountMangalib=data.data.length
+            })
+            const intervalId = setInterval(()=>{
+                if(elementInViewport(document.getElementById("end"))){
+                    setMangaMangalib((currents)=>[...currents, {}, {}, {}, {}])
+                    supabase.from('MangaList').select('id, title, description, lat_name, in, url_original', { count: 'exact' }).ilike("url_original", "%mangalib.me%").order('id', {ascending: false}).range(paginationCountMangalib, paginationCountMangalib+3).then(data=>{
+                        setMangaMangalib(currents=>{
+                            const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                            if((data.count??0) <= paginationCountMangalib){
+                                mangaContinueMangalib = true
+                            }
+                            window.sessionStorage.setItem("mangaMangalib", JSON.stringify(arr))
+                            return arr
+                        })
+                    })
+                    paginationCountMangalib+=4
+                }else{
+                    clearInterval(intervalId)
+                }
+            }, 500)
+        }
         document.addEventListener('scroll', event => {
             if(elementInViewport(document.getElementById("end")) && !mangaContinueMangalib){
                 const intervalId = setInterval(()=>{
@@ -209,7 +242,7 @@ const Main = ({auth, supabase}) => {
                                 if((data.count??0) <= paginationCountMangalib){
                                     mangaContinueMangalib = true
                                 }
-                                window.sessionStorage.setItem("paginationMangalib", `${arr.length}`)
+                                window.sessionStorage.setItem("mangaMangalib", JSON.stringify(arr))
                                 return arr
                             })
                             if((data.data??[]).length < 4){
@@ -223,23 +256,38 @@ const Main = ({auth, supabase}) => {
                 }, 500)   
             }
         })
-
-        setMangaComx((currents)=>[...currents, {}, {}, {}, {}])
-        await supabase.from('MangaList').select('id, title, description, lat_name, in, url_original').ilike("url_original", "%com-x.life%").order('id', {ascending: false}).range(0, paginationCountComX+3).then(data=>{
-            setMangaComx(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
-            paginationCountComX=data.data.length
-        })
-        const intervalComXId = setInterval(()=>{
-            if(elementInViewport(document.getElementById("endComx"))){
-                setMangaComx((currents)=>[...currents, {}, {}, {}, {}])
-                supabase.from('MangaList').select('id, title, description, lat_name, in, url_original').ilike("url_original", "%com-x.life%").order('id', {ascending: false}).range(paginationCountComX, window.sessionStorage.getItem("mangaContinueComX")? Number(window.sessionStorage.getItem("mangaContinueComX"))-1: paginationCountComX+3).then(data=>{
-                    setMangaComx(currents=>[...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])])
+        if(window.sessionStorage.getItem("mangaComX") === null){            
+            setMangaComx((currents)=>[...currents, {}, {}, {}, {}])
+            if(mangaComx.length == 0) await supabase.from('MangaList').select('id, title, description, lat_name, in, url_original', { count: 'exact' }).ilike("url_original", "%com-x.life%").order('id', {ascending: false}).range(0, window.sessionStorage.getItem("mangaContinueComX")? Number(window.sessionStorage.getItem("mangaContinueComX"))-1: paginationCountComX+3).then(data=>{
+                setMangaComx(currents=>{
+                    const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                    if((data.count??0) <= paginationCountComX){
+                        mangaContinueComX = true
+                    }
+                    window.sessionStorage.setItem("mangaComX", JSON.stringify(arr))
+                    return arr
                 })
-                paginationCountComX+=4
-            }else{
-                clearInterval(intervalComXId)
-            }
-        }, 500)
+                paginationCountComX=data.data.length
+            })
+            const intervalComXId = setInterval(()=>{
+                if(elementInViewport(document.getElementById("endComx"))){
+                    setMangaComx((currents)=>[...currents, {}, {}, {}, {}])
+                    supabase.from('MangaList').select('id, title, description, lat_name, in, url_original', { count: 'exact' }).ilike("url_original", "%com-x.life%").order('id', {ascending: false}).range(paginationCountComX, paginationCountComX+3).then(data=>{
+                        setMangaComx(currents=>{
+                            const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                            if((data.count??0) <= paginationCountComX){
+                                mangaContinueComX = true
+                            }
+                            window.sessionStorage.setItem("mangaComX", JSON.stringify(arr))
+                            return arr
+                        })
+                    })
+                    paginationCountComX+=4
+                }else{
+                    clearInterval(intervalComXId)
+                }
+            }, 500)
+        }
         document.addEventListener('scroll', event => {
             if(elementInViewport(document.getElementById("endComx")) && !mangaContinueComX){
                 const intervalComXId = setInterval(()=>{
@@ -251,7 +299,7 @@ const Main = ({auth, supabase}) => {
                                 if((data.count??0) <= paginationCountComX){
                                     mangaContinueComX = true
                                 }
-                                window.sessionStorage.setItem("mangaContinueComX", `${arr.length}`)
+                                window.sessionStorage.setItem("mangaComX", JSON.stringify(arr))
                                 return arr
                             })
                             if((data.data??[]).length < 4){
@@ -265,15 +313,13 @@ const Main = ({auth, supabase}) => {
                 }, 500)   
             }
         })
-
-        window.scrollTo(window.scrollX, Number(window.sessionStorage.getItem("scrollY")))
-
-        document.addEventListener('scroll', event => {
-            window.sessionStorage.setItem("scrollY", `${window?.scrollY??0}`)
-        })
     }
 
     useEffect(()=>{
+        setMangaLastChanged(JSON.parse(window.sessionStorage.getItem("mangaLstChanged")??"[]"))
+        setMangaComx(JSON.parse(window.sessionStorage.getItem("mangaComX")??"[]"))
+        setMangaMangalib(JSON.parse(window.sessionStorage.getItem("mangaMangalib")??"[]"))
+
         window.yaContextCb.push(()=>{
             window.Ya.Context.AdvManager.render({
                 "blockId": "R-A-8923111-1",
@@ -304,7 +350,7 @@ const Main = ({auth, supabase}) => {
                                     <div className={idx==0?"":"border-b border-gray w-full"}/>
                                     <div onClick={()=>{
                                         pointYandexGoal(info.lat_name)
-                                        if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
+                                        if(info?.lat_name)router.push(`/manga/${info.lat_name}`)
                                     }} className="flex flex-col relative m-5">
                                         <div className={`grow-0 w-[100px] h-[140px] relative flex flex-col`}>
                                             <div className="relative z-10 text-[12px] text-white h-10px">
@@ -322,12 +368,13 @@ const Main = ({auth, supabase}) => {
                                                     .then(data=>{
                                                         if(data.sizes?.[0].url){
                                                             ref.src = data.sizes?.[0].url
+                                                            window.sessionStorage.setItem(`img_${info?.lat_name}`, data.sizes?.[0].url)
                                                         }else{
                                                             ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
                                                         }
                                                     })
                                                 }
-                                            }} src="https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif" fill alt=""/>
+                                            }} src={window.sessionStorage.getItem(`img_${info?.lat_name}`)??"https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"} fill alt=""/>
                                         </div>                                      
                                         <div className="flex w-full text-[10px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p></div>
                                     </div>
@@ -396,11 +443,11 @@ const Main = ({auth, supabase}) => {
                         {
                             mangaMangalib.map((info, idx)=>{
                                 return(
-                                    <div className="select-none" key={idx}>
+                                    <div className="select-none" key={info.lat_name}>
                                         <div className={idx==0?"":"border-b border-gray w-full"}/>
                                         <div onClick={()=>{
                                             pointYandexGoal(info.lat_name)
-                                            if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
+                                            if(info?.lat_name)router.push(`/manga/${info.lat_name}`)
                                         }} className="flex relative m-5 h-[100px]">
                                             <div className={`h-full grow-0 w-[70px] relative`}>
                                                 <Image priority ref={ref=>{
@@ -415,11 +462,12 @@ const Main = ({auth, supabase}) => {
                                                         .then(data=>{
                                                             if(data.sizes?.[0].url){
                                                                 ref.src = data.sizes?.[0].url
+                                                                window.sessionStorage.setItem(`img_${info?.lat_name}`, data.sizes?.[0].url)
                                                             }else{
                                                                 ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
                                                             }
                                                         })
-                                                }} src="https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif" fill alt=""/>
+                                                }} src={window.sessionStorage.getItem(`img_${info?.lat_name}`)??"https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"} fill alt=""/>
                                             </div>
                                             <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
                                                 <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
@@ -436,11 +484,11 @@ const Main = ({auth, supabase}) => {
                         {
                             mangaComx.map((info, idx)=>{
                                 return(
-                                    <div className="select-none" key={idx}>
+                                    <div className="select-none" key={info.lat_name}>
                                         <div className={idx==0?"":"border-b border-gray w-full"}/>
                                         <div onClick={()=>{
                                             pointYandexGoal(info.lat_name)
-                                            if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
+                                            if(info?.lat_name)router.push(`/manga/${info.lat_name}`)
                                         }} className="flex relative m-5 h-[100px]">
                                             <div className={`h-full grow-0 w-[70px] relative`}>
                                                 <Image priority ref={ref=>{
@@ -455,11 +503,12 @@ const Main = ({auth, supabase}) => {
                                                         .then(data=>{
                                                             if(data.sizes?.[0].url){
                                                                 ref.src = data.sizes?.[0].url
+                                                                window.sessionStorage.setItem(`img_${info?.lat_name}`, data.sizes?.[0].url)
                                                             }else{
                                                                 ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
                                                             }
                                                         })
-                                                }} src="https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif" fill alt=""/>
+                                                }} src={window.sessionStorage.getItem(`img_${info?.lat_name}`)??"https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"} fill alt=""/>
                                             </div>
                                             <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
                                                 <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>

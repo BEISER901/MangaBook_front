@@ -228,7 +228,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
             <div className="flex flex-col items-center min-h-screen">
                 <div className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
                     <div className="cursor-pointer" onClick = {()=>{
-                        window.location.href = "/"
+                        router.back()
                     }}>{"< Домой"}</div>
                 </div>
                 <div className="text-white mt-[60px] flex absolute flex-wrap items-center justify-between  w-full h-[35px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
@@ -314,7 +314,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                             <p className="text-xl mt-5 w-2/3 text-center">{mangaInfo?.title}</p>
                             <div className="flex flex-col pt-2 gap-y-2">
                                 <div className="flex justify-center w-full">
-                                    < a href={mangaInfo.url_original} target="_blank">                                
+                                    <a href={mangaInfo.url_original} target="_blank">                                
                                         <Button variant="outline" className="gap-x-2.5">
                                             <Image className="h-full w-auto" src={mangaInfo?.url_original? mangaInfo.url_original.includes("mangalib.me")? "https://mangalib.me/favicon.ico":"https://com-x.life/favicon.ico": "#"} alt="icon" width={100} height={100}/> 
                                                 Оригинал 
