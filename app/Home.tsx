@@ -513,7 +513,7 @@ const Main = ({auth, supabase}) => {
                     <div className="flex text-sm border-b border-gray w-full h-[30px] pl-5 items-center">
                         <div className="h-[15px]">Недавно добавленная манга</div>
                         <div className="ml-auto text-[13px] mr-[15px] text-gray-400 hover:text-gray-500 flex items-center cursor-pointer" onClick={()=>{
-                            lastChangedReload()
+                            mangaReload()
                         }}><RotateCw className="h-[15px]"/> Обновить</div>
                     </div>
                     <TabsContent className="flex-col flex" value="mangalib">                        

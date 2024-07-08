@@ -26,9 +26,11 @@ export const SendManga = ({auth, supabase}) =>
         </DialogHeader>
         <DialogDescription>
             Добавте ссылку на страницу с мангой, мы еще работаем над тем чтобы показывать статус обработки, пока что Вы можете проверять появилась ли манга на сайте. Также ознакомтесь с потдерживаемыми сайта на данный момет.
+            <br/>
+            <a href="https://com-x.life" className="hover:text-blue-500 text-blue-400">https://com-x.life</a>
+            <br/>
+            <a href="https://mangalib.me" className="hover:text-blue-500 text-blue-400">https://mangalib.me</a>
         </DialogDescription>
-        <a href="https://com-x.life" className="hover:text-blue-500 text-blue-400">https://com-x.life</a>
-        <a href="https://mangalib.me" className="hover:text-blue-500 text-blue-400">https://mangalib.me</a>
         <div>
             <form onSubmit={async e=>{
                 event?.preventDefault()
@@ -41,7 +43,7 @@ export const SendManga = ({auth, supabase}) =>
                         duration: 3000,
                     })
                 } 
-                if (target?.manga.value.indexOf("https://mangalib.me") != -1){
+/*                if (target?.manga.value.indexOf("https://mangalib.me") != -1){
                     // Временно не потдерживается
                     toast({
                         title: "Сайт временно не потдерживается в связи с неполадками ❌",
@@ -49,7 +51,7 @@ export const SendManga = ({auth, supabase}) =>
                         duration: 3000,
                     })
                     return
-                }
+                }*/
                 if (target?.manga.value.indexOf("https://mangalib.me") == -1 && target?.manga.value.indexOf("https://com-x.life") == -1){
                     // Неизвестный сайт
                     toast({
