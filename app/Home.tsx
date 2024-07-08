@@ -16,6 +16,7 @@ import { Nav } from './Nav';
 import Image from 'next/image'
 
 import { useOnceCall } from "@/components/hooks/useOnceCall"
+import { RotateCw } from "lucide-react"
 
 import {
   Tabs,
@@ -137,6 +138,76 @@ const Main = ({auth, supabase}) => {
     const [mangaLastChanged, setMangaLastChanged] = useState<any[]>([])
     
     const [mangaSite, setMangaSite] = useState("")
+
+    const mangaReload = async () => {
+        paginationCountMangalib = 0
+        mangaContinueMangalib = false
+        paginationCountComX = 0
+        mangaContinueComX = false
+
+        window.sessionStorage.removeItem("mangaMangalib")
+        window.sessionStorage.removeItem("mangaComX")
+
+        setMangaMangalib([{}, {}, {}, {}])
+        if(mangaMangalib.length == 0)await supabase.from('MangaList').select('id, title, description, lat_name, in, url_original', { count: 'exact' }).ilike("url_original", "%mangalib.me%").order('id', {ascending: false}).range(0, window.sessionStorage.getItem("paginationMangalib")?Number(window.sessionStorage.getItem("paginationMangalib"))-1:paginationCountMangalib+3).then(data=>{
+            setMangaMangalib(currents=>{
+                const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                if((data.count??0) <= paginationCountMangalib){
+                    mangaContinueMangalib = true
+                }
+                window.sessionStorage.setItem("mangaMangalib", JSON.stringify(arr))
+                return arr
+            })
+            paginationCountMangalib=data.data.length
+        })
+        setMangaComx([{}, {}, {}, {}])
+        if(mangaComx.length == 0) await supabase.from('MangaList').select('id, title, description, lat_name, in, url_original', { count: 'exact' }).ilike("url_original", "%com-x.life%").order('id', {ascending: false}).range(0, window.sessionStorage.getItem("mangaContinueComX")? Number(window.sessionStorage.getItem("mangaContinueComX"))-1: paginationCountComX+3).then(data=>{
+            setMangaComx(currents=>{
+                const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                if((data.count??0) <= paginationCountComX){
+                    mangaContinueComX = true
+                }
+                window.sessionStorage.setItem("mangaComX", JSON.stringify(arr))
+                return arr
+            })
+            paginationCountComX=data.data.length
+        })
+    }
+    const lastChangedReload = () => {
+        paginationCountLastChanged = 0
+        mangaContinueLastChanged = false
+        setMangaLastChanged([{}, {}, {}, {}])
+        window.sessionStorage.removeItem("mangaLstChanged")
+        supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('changed', {ascending: false}).range(0, paginationCountLastChanged+3).then(data=>{
+            setMangaLastChanged(currents=>{
+                const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                if((data.count??0) <= paginationCountLastChanged){
+                    mangaContinueLastChanged = true
+                }
+                window.sessionStorage.setItem("mangaLstChanged", JSON.stringify(arr))
+                return arr
+            })
+        })
+        paginationCountLastChanged+=4
+        const intervalIdLastChanged = setInterval(()=>{
+            if(elementRightScroled(document.getElementById("lastChanged"))){
+                setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
+                supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
+                    setMangaLastChanged(currents=>{
+                        const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
+                        if((data.count??0) <= paginationCountLastChanged){
+                            mangaContinueLastChanged = true
+                        }
+                        window.sessionStorage.setItem("mangaLstChanged", JSON.stringify(arr))
+                        return arr
+                    })
+                })
+                paginationCountLastChanged+=4
+            }else{
+                clearInterval(intervalIdLastChanged)
+            }
+        }, 500)
+    }
 
     const mangaFetch = async () => {
         paginationCountMangalib = 0
@@ -337,12 +408,15 @@ const Main = ({auth, supabase}) => {
     return(
         <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
             <div className="w-full h-[56px]" id="yandex_rtb_R-A-8923111-1"></div>
-            <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 h-[300px] lg:cursor-pointer select-none">
-                <p className="text-lg border-b border-gray w-full h-[25px] pl-5">
-                    Недавно обновленное
-                </p>
+            <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 h-[300px] select-none">
+                <div className="flex text-lg border-b border-gray w-full h-[50px] pl-5 items-center">
+                    <div>Недавно обновленное</div>
+                    <div className="cursor-pointer ml-auto text-[13px] mr-[15px] text-gray-400 hover:text-gray-500 flex items-center" onClick={()=>{
+                        lastChangedReload()
+                    }}><RotateCw className="h-[15px]"/> Обновить</div>
+                </div>
 {/*                   <a href="https://getfile.dokpub.com/yandex/get/https://disk.yandex.kz/i/Y7LGY073Vkj4uQ" download>Скачать файл</a>*/}
-                <div id="lastChanged" className="flex overflow-x-auto overflow-y-hidden h-full">                        
+                <div id="lastChanged" className="flex overflow-x-auto overflow-y-hidden h-full lg:cursor-pointer">                        
                     {
                         mangaLastChanged.map((info, idx)=>{
                             return(
@@ -435,10 +509,13 @@ const Main = ({auth, supabase}) => {
                                 <Image className="h-full w-auto" src="https://mangalib.me/favicon.ico" alt="icon" width={100} height={100}/> 
                                     MangaLib
                         </TabsTrigger>
-                    </TabsList>
-                    <p className="text-sm border-b border-gray w-full h-[25px] pl-5">
-                        Недавно добавленная манга
-                    </p>
+                    </TabsList>                        
+                    <div className="flex text-sm border-b border-gray w-full h-[30px] pl-5 items-center">
+                        <div className="h-[15px]">Недавно добавленная манга</div>
+                        <div className="ml-auto text-[13px] mr-[15px] text-gray-400 hover:text-gray-500 flex items-center cursor-pointer" onClick={()=>{
+                            lastChangedReload()
+                        }}><RotateCw className="h-[15px]"/> Обновить</div>
+                    </div>
                     <TabsContent className="flex-col flex" value="mangalib">                        
                         {
                             mangaMangalib.map((info, idx)=>{
