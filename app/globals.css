@@ -4,6 +4,7 @@
 
 body {
   font-family: 'ABCDiatype', sans-serif;
+  overflow-x: hidden;
 }
 
 

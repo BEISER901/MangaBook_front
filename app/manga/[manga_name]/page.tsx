@@ -340,7 +340,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                     <Button variant="outline">{mangaInfo.changed?`Последние обновление: ${(mangaInfo.changed?.getDate().toString().length == 1?"0": "") + mangaInfo.changed?.getDate()}.${(mangaInfo.changed?.getMonth().toString().length == 1?"0": "") + mangaInfo.changed?.getMonth()}.${mangaInfo.changed?.getFullYear()} ${(mangaInfo.changed?.getHours().toString().length == 1?"0": "") + mangaInfo.changed?.getHours()}:${(mangaInfo.changed?.getMinutes().toString().length == 1?"0": "") + mangaInfo.changed?.getMinutes()}:${(mangaInfo.changed?.getSeconds().toString().length == 1?"0": "") + mangaInfo.changed?.getSeconds()}`:""}</Button>
                                 </div>
                             </div>                
-                            <TabsList className="m-2">
+                            <TabsList className="m-2 lg:[&>*]:text-[15px] [&>*]:text-[10px]">
                                 <TabsTrigger value="about">О манге</TabsTrigger>
                                 <TabsTrigger value="chapters">Главы</TabsTrigger>
                                 <TabsTrigger value="report">Сообщить о обновлениях</TabsTrigger>
