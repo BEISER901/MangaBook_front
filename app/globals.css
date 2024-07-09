@@ -7,6 +7,9 @@ body {
   overflow-x: hidden;
 }
 
+body > section {
+  overflow-x: hidden;
+}
 
 @layer base {
   :root {
