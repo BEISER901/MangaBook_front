@@ -439,7 +439,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                                         return (                                                    
                                                             <div className="text-[15px] text-start lg:cursor-pointer glass p-[10px]">
                                                                 <img className="w-[40px] h-[40px]" src="/avatars/1.jpg" alt=""/>
-                                                                <p>{data.user_name + `${data.user_id == auth.userSession?.user.id? " (Вы)":""}`}</p>
+                                                                <p>{data.user_name + `${data.user_id == auth.userSession?.user.id && data.user_name != "User_undefined"? " (Вы)":""}`}</p>
                                                                 <p className="text-[13px]">{data.text}</p>
                                                                 <p onClick={()=>{
                                                                     const messageInput = (document?.querySelector("#message") as HTMLInputElement)
