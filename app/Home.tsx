@@ -148,7 +148,7 @@ const Main = ({auth, supabase}) => {
         window.sessionStorage.removeItem("mangaMangalib")
         window.sessionStorage.removeItem("mangaComX")
 
-        (()=>{
+        await (async ()=>{
                 setMangaMangalib([{}, {}, {}, {}])
                 await supabase.from('MangaList').select('id, title, description, lat_name, in, url_original', { count: 'exact' }).ilike("url_original", "%mangalib.me%").order('id', {ascending: false}).range(0, window.sessionStorage.getItem("paginationMangalib")?Number(window.sessionStorage.getItem("paginationMangalib"))-1:paginationCountMangalib+3).then(data=>{
                     setMangaMangalib(currents=>{
@@ -181,7 +181,7 @@ const Main = ({auth, supabase}) => {
                 }, 500)
             }
         )();
-        (()=>{            
+        await (async ()=>{            
             setMangaComx([{}, {}, {}, {}])
             await supabase.from('MangaList').select('id, title, description, lat_name, in, url_original', { count: 'exact' }).ilike("url_original", "%com-x.life%").order('id', {ascending: false}).range(0, window.sessionStorage.getItem("mangaContinueComX")? Number(window.sessionStorage.getItem("mangaContinueComX"))-1: paginationCountComX+3).then(data=>{
                 setMangaComx(currents=>{
