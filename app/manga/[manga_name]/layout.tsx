@@ -3,7 +3,7 @@ import { createClient } from '@/utils/supabase/client'
 
 export const generateMetadata = async (
   { params }: { params: { manga_name: string } }
-): Promise<Metadata> => {
+): Promise<any> => {
     const supabase = createClient()
     const {data, error} = await supabase.from('MangaList').select('title, description, url_original, lat_name').eq("lat_name", params.manga_name)
   return {
