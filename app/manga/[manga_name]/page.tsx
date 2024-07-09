@@ -55,12 +55,12 @@ import { useRouter } from 'next/navigation'
 import { YandexMetrica } from '../../../src/providers/YandexMetrica'
 import { pointYandexGoal } from '../../../src/utils/pointYandexGoal'
 
-declare global {
-  interface Window {
-    yaContextCb?: any;
-    Ya?:any;
-  }
-}
+import BadWordsNext from 'bad-words-next'
+import ru from 'bad-words-next/data/ru.json'
+import ru_lat from 'bad-words-next/data/ru_lat.json'
+
+const badwords = new BadWordsNext({ data: ru })
+const badwords_lat = new BadWordsNext({ data: ru_lat })
 
 const donwloadByUrl = (url, filename) => {
     var xhr = new XMLHttpRequest();
@@ -74,6 +74,14 @@ const donwloadByUrl = (url, filename) => {
     }
     xhr.send();
 }
+
+declare global {
+  interface Window {
+    yaContextCb?: any;
+    Ya?:any;
+  }
+}
+
 
 const elementValue = (event, e) => event.target.elements?.[e].value
 
@@ -150,6 +158,12 @@ export default function Home({ params }: { params: { manga_name: string } }) {
             .select("url_original, lat_name")
             .eq("title_lower", `${data?.data?.[0].title_lower}`).then(data=>{
                 setOtherSites(data?.data??[])
+            })
+            supabase
+            .from("coments")
+            .select()
+            .eq("url_original", `${data?.data?.[0].url_original}`).then(data=>{
+                setMangaInfo(current=>({...current, coments: data.data}))
             })
         })
         fetchDownloadUrl()
@@ -397,10 +411,20 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                             <TabsContent className="min-h-[300px] w-full p-5 pt-0 flex flex-col" value="coments">
                                 <form onSubmit={async e=>{
                                     event?.preventDefault()
-                                    e.target.search.value = ""
+                                    const target = (e.target as any)
+                                    let filteredText = target.message.value
+                                    badwords.filter(filteredText, badword=>{
+                                        filteredText = filteredText.replace(badword, Array.from(badword).map(simbol=>"*").join(""))
+                                    })
+                                    badwords_lat.filter(filteredText, badword=>{
+                                        filteredText = filteredText.replace(badword, Array.from(badword).map(simbol=>"*").join(""))
+                                    })
+                                    const {data} = await supabase.from('coments').insert({"user_id": auth.userSession?.user.id, "text": filteredText, for: null, "user_name": "User_" + auth.userSession?.user.id??"", "url_original": mangaInfo.url_original}).select()
+                                    setMangaInfo(current=>({...current, coments: [...current.coments, data?.[0]]}))
+                                    target.message.value = ""
                                 }} className="flex w-full">
-                                    <Input id="search" placeholder="Написать сообщение..." className="text-black backdrop-blur"/>
-                                    <Button variant="outline" className="backdrop-blur text-black">
+                                    <Input id="message" placeholder="Написать сообщение..." className="text-black backdrop-blur glass"/>
+                                    <Button variant="outline" className="backdrop-blur text-black ">
                                         <SendHorizontal/>
                                     </Button>
                                 </form>        
@@ -409,7 +433,24 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                         (mangaInfo.coments??[]).length==0?
                                             <div className="mt-5 text-gray-300">Здесь пока нет ни одного коментария.</div>
                                         :
-                                            <div/>
+                                            <div className="flex flex-col-reverse gap-2 mt-[15px] mb-[40px]">
+                                                {                                                
+                                                    (mangaInfo.coments??[]).map((data, idx)=>{
+                                                        return (                                                    
+                                                            <div className="text-[15px] text-start lg:cursor-pointer glass p-[10px]">
+                                                                <img className="w-[40px] h-[40px]" src="/avatars/1.jpg" alt=""/>
+                                                                <p>{data.user_name + `${data.user_id == auth.userSession?.user.id? " (Вы)":""}`}</p>
+                                                                <p className="text-[13px]">{data.text}</p>
+                                                                <p onClick={()=>{
+                                                                    const messageInput = (document?.querySelector("#message") as HTMLInputElement)
+                                                                    if(messageInput?.value)messageInput.value += (messageInput?.value==""?"":" ") + "@" + data?.user_name + " "
+                                                                    messageInput.focus()
+                                                                }} className="text-end text-blue-400 hover:text-blue-500 cursor-pointer">Ответить</p>
+                                                            </div>
+                                                        )
+                                                    })
+                                                }
+                                            </div>
                                     }
                                 </div>
                             </TabsContent>
