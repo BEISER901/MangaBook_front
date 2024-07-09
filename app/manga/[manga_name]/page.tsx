@@ -228,8 +228,8 @@ export default function Home({ params }: { params: { manga_name: string } }) {
             <div className="flex flex-col items-center min-h-screen">
                 <div className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
                     <div className="cursor-pointer" onClick = {()=>{
-                        router.push("/")
-                    }}>{"< Домой"}</div>
+                        router.back()
+                    }}>{"< Назад"}</div>
                 </div>
                 <div className="text-white mt-[60px] flex absolute flex-wrap items-center justify-between  w-full h-[35px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
                     <DropdownMenu>
@@ -330,7 +330,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                 <TabsTrigger value="about">О манге</TabsTrigger>
                                 <TabsTrigger value="chapters">Главы</TabsTrigger>
                                 <TabsTrigger value="report">Сообщить о обновлениях</TabsTrigger>
-    {/*                            <TabsTrigger value="coments">Коментарии</TabsTrigger>*/}
+                                <TabsTrigger value="coments">Коментарии</TabsTrigger>
                             </TabsList>
                             <TabsContent className="flex-col flex items-center justify-center" value="about">
                                 <div className="w-2/3">
@@ -394,7 +394,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                     }} className="mt-2">Обновить мангу!</Button>
                                 </div>
                             </TabsContent>
-    {/*                        <TabsContent className="min-h-[300px] w-full p-5 pt-0 flex flex-col" value="coments">
+                            <TabsContent className="min-h-[300px] w-full p-5 pt-0 flex flex-col" value="coments">
                                 <form onSubmit={async e=>{
                                     event?.preventDefault()
                                     e.target.search.value = ""
@@ -412,7 +412,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                             <div/>
                                     }
                                 </div>
-                            </TabsContent>*/}
+                            </TabsContent>
                         </div>
                     </Tabs>
                 </div>
