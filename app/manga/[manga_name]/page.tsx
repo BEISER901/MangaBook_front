@@ -38,6 +38,16 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+
+import {
   Card,
   CardContent,
   CardDescription,
@@ -51,6 +61,8 @@ import { useOnceCall } from "@/components/hooks/useOnceCall"
 import { useToast } from "@/components/ui/use-toast"
 
 import { useRouter } from 'next/navigation'
+
+import { AuthModal } from "@/components/Screens/Global/Modals/AuthModal"
 
 import { YandexMetrica } from '../../../src/providers/YandexMetrica'
 import { pointYandexGoal } from '../../../src/utils/pointYandexGoal'
@@ -122,6 +134,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
     const [mangaInfo, setMangaInfo] = useState<any>({})
     const [downloadUrl, setDownloadUrl] = useState<any>({})
     const [favorite, setFavorite] = useState<any>(false)
+    const [authOpen, setAuthOpen] = useState(false)
 
     const [otherSites, setOtherSites] = useState<any[]>([])
 
@@ -211,7 +224,13 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                   </CardHeader>
                   <div/>
                   <CardFooter>
-                    <a onClick={()=>pointYandexGoal("downloadEpub")} href={mangaInfo.urlEPub} download={params.manga_name}>
+                    <a onClick={()=>{
+                        if(!auth?.isAuth){
+                            setAuthOpen(true)
+                            return
+                        }
+                        pointYandexGoal("downloadEpub")
+                    }} href={auth?.isAuth?mangaInfo.urlEPub:"#"} download={params.manga_name}>
                         <Button disabled={!mangaInfo.urlEPub} className="w-full">Загрузить</Button>
                     </a>
                   </CardFooter>
@@ -226,7 +245,13 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                     </CardDescription>
                   </CardHeader>
                   <CardFooter>
-                    <a onClick={()=>pointYandexGoal("downloadPdf")} href={mangaInfo.urlPdf} download={params.manga_name}>
+                    <a onClick={()=>{
+                        if(!auth?.isAuth){
+                            setAuthOpen(true)
+                            return
+                        }
+                        pointYandexGoal("downloadPdf")
+                    }} href={auth?.isAuth?mangaInfo.urlPdf:"#"} download={params.manga_name}>
                         <Button onClick={()=>donwloadByUrl(mangaInfo.urlPdf, params.manga_name)} disabled={!mangaInfo.urlPdf} className="w-full">Загрузить</Button>
                     </a>
                   </CardFooter>
@@ -296,6 +321,10 @@ export default function Home({ params }: { params: { manga_name: string } }) {
 
                     <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[0px]">
                         <Button onClick={async ()=>{
+                            if(!auth?.isAuth){
+                                setAuthOpen(true)
+                                return
+                            }
                             if(favorite){
                                 supabase
                                 .from("favorites")
@@ -397,6 +426,10 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                         })
                                     }}  
                                     onClick={async (event)=>{
+                                        if(!auth?.isAuth){
+                                            setAuthOpen(true)
+                                            return
+                                        }
                                         const target = (event.target as HTMLInputElement)
                                         await supabase.from('url_list').insert({"url": mangaInfo.url_original})
                                         target.disabled = true
@@ -411,17 +444,21 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                             <TabsContent className="min-h-[300px] w-full p-5 pt-0 flex flex-col" value="coments">
                                 <form onSubmit={async e=>{
                                     event?.preventDefault()
-                                    const target = (e.target as any)
-                                    let filteredText = target.message.value
-                                    badwords.filter(filteredText, badword=>{
-                                        filteredText = filteredText.replace(badword, Array.from(badword).map(simbol=>"*").join(""))
-                                    })
-                                    badwords_lat.filter(filteredText, badword=>{
-                                        filteredText = filteredText.replace(badword, Array.from(badword).map(simbol=>"*").join(""))
-                                    })
-                                    const {data} = await supabase.from('coments').insert({"user_id": auth.userSession?.user.id, "text": filteredText, for: null, "user_name": "User_" + auth.userSession?.user.id??"", "url_original": mangaInfo.url_original}).select()
-                                    setMangaInfo(current=>({...current, coments: [...current.coments, data?.[0]]}))
-                                    target.message.value = ""
+                                    if(auth?.isAuth){                                        
+                                        const target = (e.target as any)
+                                        let filteredText = target.message.value
+                                        badwords.filter(filteredText, badword=>{
+                                            filteredText = filteredText.replace(badword, Array.from(badword).map(simbol=>"*").join(""))
+                                        })
+                                        badwords_lat.filter(filteredText, badword=>{
+                                            filteredText = filteredText.replace(badword, Array.from(badword).map(simbol=>"*").join(""))
+                                        })
+                                        const {data} = await supabase.from('coments').insert({"user_id": auth.userSession?.user.id, "text": filteredText, for: null, "user_name": "User_" + auth.userSession?.user.id??"", "url_original": mangaInfo.url_original}).select()
+                                        setMangaInfo(current=>({...current, coments: [...current.coments, data?.[0]]}))
+                                        target.message.value = ""
+                                    }else{
+                                        setAuthOpen(true)
+                                    }
                                 }} className="flex w-full">
                                     <Input id="message" placeholder="Написать сообщение..." className="text-black backdrop-blur glass"/>
                                     <Button variant="outline" className="backdrop-blur text-black ">
@@ -457,6 +494,11 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                         </div>
                     </Tabs>
                 </div>
+                <Dialog open={ authOpen } onOpenChange={isOpen=>{
+                    setAuthOpen(isOpen)  
+                }}>
+                    <AuthModal auth={auth}/>
+                </Dialog>
             </div>
         </YandexMetrica>
     )

@@ -31,7 +31,7 @@ const emailSchema = z
   .email({ message: "Please enter a valid email address." })
 
 const elementValue = (event, e) => event.target.elements?.[e].value
-export const AuthModal = ({ auth, resetPassword}) =>{
+export const AuthModal = ({ auth, resetPassword=false}) =>{
     const router = useRouter()
     const origin =
         typeof window !== 'undefined' && window.location.origin

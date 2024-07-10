@@ -28,7 +28,7 @@ import {
     Book
 } from "lucide-react"
 
-import { AuthModal } from "@/components/Screens/Nav/Modals/AuthModal"
+import { AuthModal } from "@/components/Screens/Global/Modals/AuthModal"
 import { SendManga } from "@/components/Screens/Nav/Modals/SendManga"
 import { Favorites } from "@/components/Screens/Nav/Modals/Favorites"
 import { UserProfile } from "@/components/Screens/Global/Modals/UserProfile"
