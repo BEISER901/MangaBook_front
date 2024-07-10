@@ -225,12 +225,12 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                   <div/>
                   <CardFooter>
                     <a onClick={()=>{
-                        if(!auth?.isAuth){
+                        if(!auth?.userMetadata){
                             setAuthOpen(true)
                             return
                         }
                         pointYandexGoal("downloadEpub")
-                    }} href={auth?.isAuth?mangaInfo.urlEPub:"#"} download={params.manga_name}>
+                    }} href={auth?.userMetadata?mangaInfo.urlEPub:"#"} download={params.manga_name}>
                         <Button disabled={!mangaInfo.urlEPub} className="w-full">Загрузить</Button>
                     </a>
                   </CardFooter>
@@ -246,12 +246,12 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                   </CardHeader>
                   <CardFooter>
                     <a onClick={()=>{
-                        if(!auth?.isAuth){
+                        if(!auth?.userMetadata){
                             setAuthOpen(true)
                             return
                         }
                         pointYandexGoal("downloadPdf")
-                    }} href={auth?.isAuth?mangaInfo.urlPdf:"#"} download={params.manga_name}>
+                    }} href={auth?.userMetadata?mangaInfo.urlPdf:"#"} download={params.manga_name}>
                         <Button onClick={()=>donwloadByUrl(mangaInfo.urlPdf, params.manga_name)} disabled={!mangaInfo.urlPdf} className="w-full">Загрузить</Button>
                     </a>
                   </CardFooter>
@@ -321,7 +321,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
 
                     <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[0px]">
                         <Button onClick={async ()=>{
-                            if(!auth?.isAuth){
+                            if(!auth?.userMetadata){
                                 setAuthOpen(true)
                                 return
                             }
@@ -426,7 +426,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                         })
                                     }}  
                                     onClick={async (event)=>{
-                                        if(!auth?.isAuth){
+                                        if(!auth?.userMetadata){
                                             setAuthOpen(true)
                                             return
                                         }
@@ -444,7 +444,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                             <TabsContent className="min-h-[300px] w-full p-5 pt-0 flex flex-col" value="coments">
                                 <form onSubmit={async e=>{
                                     event?.preventDefault()
-                                    if(auth?.isAuth){                                        
+                                    if(auth?.userMetadata){                                        
                                         const target = (e.target as any)
                                         let filteredText = target.message.value
                                         badwords.filter(filteredText, badword=>{
