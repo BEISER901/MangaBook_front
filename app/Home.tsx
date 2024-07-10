@@ -89,7 +89,8 @@ const facts = [
   "Yare, yare друг мой.",
   "Уже читал Наруто?",
   "Поделись своими мыслями о манге в комментариях, это нам очень сильно помогает",
-  "Сасукее!"
+  "Сасукее!",
+  "Непонравился факт? Кликни на него чтобы пропустить."
 ]
 
 let paginationCountMangalib = 0
@@ -117,7 +118,7 @@ const Facts = () => {
         return () => clearInterval(interval);
     }, [updateFact]);
     return(         
-        <Badge className="ml-1/2 grow-0 text-center text-[10px] w-1/2 bg-[rgb(0,0,0,0)] backdrop-blur hover:bg-[rgb(0,0,0,0)] mb-auto">
+        <Badge className="ml-1/2 grow-0 text-center text-[10px] w-1/2 bg-[rgb(0,0,0,0)] backdrop-blur hover:bg-[rgb(0,0,0,0)] mb-auto" onClick={()=>updateFact()}>
             <p className="w-full">{currentFact}</p>
         </Badge>
     )
