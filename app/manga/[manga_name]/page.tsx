@@ -156,16 +156,20 @@ export default function Home({ params }: { params: { manga_name: string } }) {
         setMangaInfo(currentInfo=>({...currentInfo, urlPdf, urlEPub}))
         setDownloadUrl(downloadUrl)
     }
-
     useEffect(()=>{
-        supabase.from('MangaList').select('title, description, lat_name, in, url_original, changed, chapter_titles, title_lower').eq("lat_name", params.manga_name).then(data=>{
-            setMangaInfo({...data?.data?.[0], changed: new Date(data?.data?.[0].changed)})
+        if(auth.isLoaded){            
             supabase
             .from("favorites")
             .select()
-            .eq("lat_name", params.manga_name).then(data=>{
+            .eq("lat_name", params.manga_name)
+            .eq("user_id", auth.userSession?.user.id).then(data=>{
                 setFavorite((data?.data??[]).length != 0)
             })
+        }
+    }, [auth.isLoaded])
+    useEffect(()=>{
+        supabase.from('MangaList').select('title, description, lat_name, in, url_original, changed, chapter_titles, title_lower').eq("lat_name", params.manga_name).then(data=>{
+            setMangaInfo({...data?.data?.[0], changed: new Date(data?.data?.[0].changed)})
             supabase
             .from("MangaList")
             .select("url_original, lat_name")
