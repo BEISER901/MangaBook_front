@@ -461,12 +461,16 @@ const Main = ({auth, supabase}) => {
         <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
             <div className="w-full h-[56px]" id="yandex_rtb_R-A-8923111-2"></div>
             <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 h-[300px] select-none">
+                <div className="flex text-lg border-b border-gray w-full h-[50px] pl-5 items-center text-center">
+                    Войдите или зарегестрируйтесь чтобы сконвертировать и скачать свою мангу.
+                </div>
                 <div className="flex text-lg border-b border-gray w-full h-[50px] pl-5 items-center">
-                    <div>Недавно обновленное</div>
+                    <div>Популярная манга по скачиванию</div>
                     <div className="cursor-pointer ml-auto text-[13px] mr-[15px] text-gray-400 hover:text-gray-500 flex items-center" onClick={()=>{
                         lastChangedReload()
                     }}><RotateCw className="h-[15px]"/> Обновить</div>
                 </div>
+
 {/*                   <a href="https://getfile.dokpub.com/yandex/get/https://disk.yandex.kz/i/Y7LGY073Vkj4uQ" download>Скачать файл</a>*/}
                 <div id="lastChanged" className="flex overflow-x-auto overflow-y-hidden h-full lg:cursor-pointer">                        
                     {
@@ -563,7 +567,7 @@ const Main = ({auth, supabase}) => {
                         </TabsTrigger>
                     </TabsList>                        
                     <div className="flex text-sm border-b border-gray w-full h-[30px] pl-5 items-center">
-                        <div className="h-[15px]">Недавно добавленная манга</div>
+                        <div className="h-[15px]">Манга за все время</div>
                         <div className="ml-auto text-[13px] mr-[15px] text-gray-400 hover:text-gray-500 flex items-center cursor-pointer" onClick={()=>{
                             mangaReload()
                         }}><RotateCw className="h-[15px]"/> Обновить</div>
