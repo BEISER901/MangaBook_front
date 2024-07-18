@@ -146,7 +146,7 @@ export const Nav = ({
         :
         !navFixed?
         <>            
-            <div className="flex absolute flex-wrap backdrop-blur items-center justify-center  w-full h-[60px] lg:pl-20 lg:pr-20 z-20">
+            <div className="flex absolute flex-wrap  items-center justify-center  w-full h-[60px] lg:pl-20 lg:pr-20 z-20">
                 <div className="mr-auto pl-5 blur-[0.7px]">
                     <ProfileDropdownMenu
                         profileDropdownRef={profileDropdownRef}
@@ -159,7 +159,7 @@ export const Nav = ({
                 <div className="w-[100px] h-full relative">
                     <Image fill priority={true} src="/mangabook-icon.png" alt="Logo" />
                 </div>
-                <div className="ml-auto text-white blur-[0.7px]">
+                <div className="ml-auto text-white">
                     <Button variant="ghost" onClick={event=>{
                         setSearchOpened(true)
                     }}>
@@ -175,7 +175,7 @@ export const Nav = ({
             <div className="h-[60px]">
                 <Image priority={true} src="/text_icon.png" alt="Logo" width={200} height={100} className="m-[-19px]" />
             </div>
-            <div className="ml-auto text-white blur-[0.7px]">
+            <div className="ml-auto text-white">
                 <Button variant="ghost" onClick={event=>{
                     setSearchOpened(true)
                 }}>
