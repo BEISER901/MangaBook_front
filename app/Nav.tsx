@@ -147,6 +147,11 @@ export const Nav = ({
         !navFixed?
         <>            
             <div className="flex absolute flex-wrap  items-center justify-center  w-full h-[60px] lg:pl-20 lg:pr-20 z-20">
+               <div className="flex items-center justify-center absolute w-full h-[60px] lg:pl-20 lg:pr-20 z-20">
+                    <div className="w-[100px] h-full relative">
+                        <Image fill priority={true} src="/mangabook-icon.png" alt="Logo" />
+                    </div>
+                </div>
                 <div className="mr-auto pl-5">
                     <ProfileDropdownMenu
                         profileDropdownRef={profileDropdownRef}
@@ -155,11 +160,6 @@ export const Nav = ({
                         login={login}
                         lamaToken={lamaToken}
                     />
-                </div>
-                <div className="flex items-center justify-center absolute w-full h-[60px] lg:pl-20 lg:pr-20 z-20">
-                    <div className="w-[100px] h-full relative">
-                        <Image fill priority={true} src="/mangabook-icon.png" alt="Logo" />
-                    </div>
                 </div>
                 <div className="ml-auto text-white">
                     <Button variant="ghost" onClick={event=>{
