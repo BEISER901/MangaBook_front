@@ -464,8 +464,8 @@ const Main = ({auth, supabase}) => {
         if(window.location.hash == "#authSuccess"){
             toast({
                 title: "Добро пожаловать! 🥳",
-                description: <p>Чтобы сконвертировать мангу нажмите на иконку профиля и выберите <span><a className="text-blue-500" href="#manga_send">"Добавить мангу"</a></span>, также воспользуетесь <span><a className="text-blue-500" href="#search">поисковиком</a></span> для поиска манги на сайте.</p>,
-                duration: 5000,
+                description: <p>Чтобы сконвертировать мангу нажмите на иконку профиля и выберите <span><a className="text-blue-500" href="#manga_send">"Добавить мангу"</a></span>, также воспользуетесь <span><a className="text-blue-500" href="#search">поисковиком</a></span> для поиска манги на сайте. Чтобы закрыть уведомление, Вы можете пролистать его вправую сторону.</p>,
+                duration: 15000,
             })
             window.location.hash=""
         }
