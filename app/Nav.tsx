@@ -164,7 +164,7 @@ export const Nav = ({
                     </Button>
                 </div>
             </div>
-            <div className="flex items-center justify-center absolute w-full h-[60px] lg:pl-20 lg:pr-20 z-20">
+            <div className="flex items-center justify-center absolute w-full h-[60px] lg:pl-20 lg:pr-20 z-10">
                     <div className="w-[100px] h-full relative">
                         <Image fill priority={true} src="/mangabook-icon.png" alt="Logo" />
                     </div>
