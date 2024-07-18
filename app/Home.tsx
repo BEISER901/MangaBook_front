@@ -149,7 +149,6 @@ const TextCut = ({text, className}) => {
 }
 
 const Main = ({auth, supabase}) => {
-    const { setSearchParam, saveScrollPosition } = usePersistentScroll()
     const router = useRouter()
     const [mangaMangalib, setMangaMangalib] = useState<any[]>([])
     const [mangaComx, setMangaComx] = useState<any[]>([])
@@ -603,7 +602,6 @@ const Main = ({auth, supabase}) => {
                                         <div onClick={()=>{
                                             pointYandexGoal(info.lat_name)
                                             if(info?.lat_name){
-    setSearchParam('exampleParam', '9999')
     router.push(`/manga/${info.lat_name}`)
 }
                                         }} className="flex relative m-5 h-[100px]">
