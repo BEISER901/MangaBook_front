@@ -31,7 +31,7 @@ export default function MangaInfoLayout({
     return (
         <html lang="en">
             <head>
-                <link rel="canonical" href={"https://mangabook.me/manga/"+manga_name} />
+                <link rel="canonical" href={"https://mangabook.me/manga/"+params?.manga_name} />
             </head>
             <body>
                 <section>{children}</section>
