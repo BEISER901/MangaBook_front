@@ -17,7 +17,10 @@ export const generateMetadata = async (
     "twitter:title": `Скачать на читалку / ${data?.[0]?.title} / PDF и EPub / Бесплатно / ${data?.[0]?.url_original?.includes("mangalib.me")? "mangalib.me":"com-x.life"}`,
     "twitter:url": "https://mangabook.me/manga/"+ data?.[0]?.lat_name,
     "twitter:description": data?.[0]?.description??"Не удалось найти описание",
-    "twitter:card": "summary_large_image"
+    "twitter:card": "summary_large_image",
+    alternates: {
+      canonical: "https://mangabook.me/manga/"+params?.manga_name,
+    }
   };
 }
 
@@ -29,13 +32,6 @@ export default function MangaInfoLayout({
     params: { manga_name: string }
 }) {
     return (
-        <html lang="en">
-            <head>
-                <link rel="canonical" href={"https://mangabook.me/manga/"+params?.manga_name} />
-            </head>
-            <body>
-                <section>{children}</section>
-            </body>
-        </html>
+        <section>{children}</section>
     )
 }
