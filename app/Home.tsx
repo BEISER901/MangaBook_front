@@ -476,7 +476,7 @@ const Main = ({auth, supabase}) => {
             {auth.isLoaded?
                 !(auth.userMetadata && auth.userMetadata.email) ?  
                     <div className="bg-white p-2 w-full lg:w-4/6 select-none text-center">
-                        <p className="text-center"><span><a className="hover:text-blue-400 text-blue-500 border-b border-blue-300" href="#log">Войдите</a></span> или <span><a className="hover:text-blue-400 text-blue-500 border-b border-blue-300" href="#reg">зарегестрируйтесь</a></span> чтобы сконвертировать и скачать свою мангу.</p>
+                        <p className="text-center"><span><a className="hover:text-blue-400 text-blue-500 border-b border-blue-300" href="#log">Войдите</a></span> или <span><a className="hover:text-blue-400 text-blue-500 border-b border-blue-300" href="#reg">зарегестрируйтесь</a></span> чтобы конвертировать и скачать свою мангу.</p>
                     </div>
                 :
                     <div/>
@@ -587,7 +587,7 @@ const Main = ({auth, supabase}) => {
                         </TabsTrigger>
                     </TabsList>                        
                     <div className="flex text-sm border-b border-gray w-full h-[30px] pl-5 items-center">
-                        <div className="h-[15px]">Манга за все время</div>
+                        <div className="h-[15px]">Конвертированная манга за все время</div>
                         <div className="ml-auto text-[13px] mr-[15px] text-gray-400 hover:text-gray-500 flex items-center cursor-pointer" onClick={()=>{
                             mangaReload()
                         }}><RotateCw className="h-[15px]"/> Обновить</div>
