@@ -22,11 +22,20 @@ export const generateMetadata = async (
 }
 
 export default function MangaInfoLayout({
-    children
+    children,
+    params
 }: {
-    children: React.ReactNode
+    children: React.ReactNode,
+    params: { manga_name: string }
 }) {
     return (
-        <section>{children}</section>
+        <html lang="en">
+            <head>
+                <link rel="canonical" href={"https://mangabook.me/manga/"+manga_name} />
+            </head>
+            <body>
+                <section>{children}</section>
+            </body>
+        </html>
     )
 }
