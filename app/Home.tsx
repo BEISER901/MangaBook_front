@@ -1,6 +1,5 @@
 'use client'
 import { toast } from "@/components/ui/use-toast"
-import { usePersistentScroll } from '@/components/hooks/usePersistentScroll'
 import { useRouter } from 'next/navigation'
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react"
 import { ChevronUpIcon } from "@radix-ui/react-icons"
