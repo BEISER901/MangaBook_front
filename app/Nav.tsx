@@ -147,7 +147,7 @@ export const Nav = ({
         !navFixed?
         <>            
             <div className="flex absolute flex-wrap  items-center justify-center  w-full h-[60px] lg:pl-20 lg:pr-20 z-20">
-                <div className="mr-auto pl-5 blur-[0.7px]">
+                <div className="mr-auto pl-5">
                     <ProfileDropdownMenu
                         profileDropdownRef={profileDropdownRef}
                         auth={auth}
