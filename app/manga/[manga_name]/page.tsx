@@ -270,7 +270,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
         <>
             <YandexMetrica>
                 <div className="flex flex-col items-center min-h-screen">
-                    <div className="text-white flex absolute flex-wrap backdrop-blur items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
+                    <div className="text-white flex absolute flex-wrap items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
                         <div className="cursor-pointer" onClick = {()=>{
                             router.back()
                         }}>{"< Назад"}</div>
