@@ -83,7 +83,7 @@ export const Favorites = ({auth, supabase}) => {
                                                     if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
                                                 }} className="flex relative m-5 h-[100px]">
                                                     <div className={`h-full grow-0 w-[70px] relative`}>
-                                                        <Image priority ref={ref=>{
+                                                        <Image className="rounded-e-md" priority ref={ref=>{
                                                             if(info.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref.src)
                                                                 fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                                   headers: {

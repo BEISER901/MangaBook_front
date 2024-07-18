@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import {
     Dialog,
     DialogContent,
@@ -43,6 +43,16 @@ export const AuthModal = ({ auth, resetPassword=false}) =>{
     const [passwordRecovery, setPasswordRecovery] = useState(false)
     const [forgotYourPassword, setForgotYourPassword] = useState(false) 
 
+    useEffect(()=>{
+        const onHashChanged = () => {
+            setRegistration(window.location.hash == "#reg"?true:window.location.hash == "#log"?false:false)
+        };
+        window.addEventListener("hashchange", onHashChanged);
+        setRegistration(window.location.hash == "#reg"?true:window.location.hash == "#log"?false:false)
+        return () => {
+            window.removeEventListener("hashchange", onHashChanged);
+        };
+    }, [])
 
     return (
         <YandexMetrica>
@@ -203,7 +213,7 @@ export const AuthModal = ({ auth, resetPassword=false}) =>{
                                     <Input id="password_confirmation" type="password" placeholder="Повторите пароль"/>
                                 </div>
                                 <Button className="mt-2" type="submit">Продолжить</Button>
-                                <p className="mt-2 select-none">Уже есть аккаунт? <span className="text-[#0a94d9] cursor-pointer" onClick={()=>setRegistration(!registration)}>Войти</span></p>
+                                <p className="mt-2 select-none">Уже есть аккаунт? <span className="text-[#0a94d9] cursor-pointer" onClick={()=>window.location.href="#log"}>Войти</span></p>
                             </div>
                         </DialogDescription>
                     </DialogHeader>
@@ -233,6 +243,7 @@ export const AuthModal = ({ auth, resetPassword=false}) =>{
                             })
                             return false
                         }
+                        window.location.hash = "authSuccess"
                         location.reload()
                     })
                 }}>
@@ -281,7 +292,7 @@ export const AuthModal = ({ auth, resetPassword=false}) =>{
                                 <Input id="email" placeholder="Email"/>
                                 <Input id="password" type="password" placeholder="Пароль"/>
                                 <Button variant="outline" className="mt-2" type="submit">Продолжить</Button>
-                                <p className="mt-2 ">Еще нет аккаунта? <span className="text-[#0a94d9] cursor-pointer" onClick={()=>setRegistration(!registration)}>Создать</span></p>
+                                <p className="mt-2 ">Еще нет аккаунта? <span className="text-[#0a94d9] cursor-pointer" onClick={()=>{window.location.href="#reg"}}>Создать</span></p>
                                 {passwordRecovery && <p className="hover:text-blue-500 ml-auto mt-2 cursor-pointer" onClick={()=>setForgotYourPassword(!registration)}>Забыли пароль?</p>}
                             </div>
                         </DialogDescription>

@@ -35,11 +35,12 @@ import { UserProfile } from "@/components/Screens/Global/Modals/UserProfile"
 import { Suspense } from "react"
 
 import { Button } from "@/components/ui/button"
-import { useSearchParams, useRouter } from 'next/navigation'
+import { useSearchParams, useRouter, usePathname } from 'next/navigation'
 
 export const ProfileDropdownMenu = ({ login, supabase, auth, profileDropdownRef, lamaToken }) =>{
     const searchParams = useSearchParams()
     const router = useRouter()
+    const pathname = usePathname()
 
     const [downloadableDocuments, setDownloadableDocuments] = useSessionState("downloadableDocuments")
 
@@ -54,12 +55,26 @@ export const ProfileDropdownMenu = ({ login, supabase, auth, profileDropdownRef,
     profileDropdownRef.current.setDocumentsOpen = setDocumentsOpen
 
     useEffect(()=>{
+        const onHashChanged = () => {
+            if(window.location.hash == "#reg" || window.location.hash == "#log")setRegorloginOpen(true)
+            if(window.location.hash == "#manga_send")setSendMangaOpen(true)
+            if(window.location.hash == "#favorites")setFavoritesOpen(true)
+            if(window.location.hash == "#profile")setUserProfileOpen(true)
+        };
+        window.addEventListener("hashchange", onHashChanged);
+        return () => {
+            window.removeEventListener("hashchange", onHashChanged);
+        };
+    }, [])
+
+    useEffect(()=>{
         setRegorloginOpen(searchParams?.get("type") == "recovery")
         setResetPassword(searchParams?.get("type") == "recovery")
         if((new URLSearchParams(window.location.hash.slice())).get("type")){
             router.push("?type="+(new URLSearchParams(window.location.hash.slice())).get("type"))
             location.reload()
         }
+        if(window.location.hash == "#reg" || window.location.hash == "#log")setRegorloginOpen(true)
     }, [])
     useEffect(()=>{
         if(auth.isLoaded){
@@ -136,10 +151,10 @@ export const ProfileDropdownMenu = ({ login, supabase, auth, profileDropdownRef,
                 </DropdownMenuContent>
             </DropdownMenu>                
             <Dialog open={regorloginOpen || userProfileOpen || sendMangaOpen || favoritesOpen } onOpenChange={isOpen=>{
-                setRegorloginOpen(isOpen)
-                setUserProfileOpen(isOpen)
-                setSendMangaOpen(isOpen)
-                setFavoritesOpen(isOpen)
+                setRegorloginOpen(false)
+                setUserProfileOpen(false)
+                setSendMangaOpen(false)
+                setFavoritesOpen(false)
                 window.location.hash=""
                 router.push("/")
             }

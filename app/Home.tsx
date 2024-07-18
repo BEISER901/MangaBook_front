@@ -1,4 +1,5 @@
 'use client'
+import { toast } from "@/components/ui/use-toast"
 import { useRouter } from 'next/navigation'
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react"
 import { ChevronUpIcon } from "@radix-ui/react-icons"
@@ -81,7 +82,7 @@ const facts = [
   "Спасибо, что пользуетесь нашим сайтом!",
   "Множество популярных манг в pdf и epub форматах для электронных книг.",
   "Манга с переводом на русский язык с различных популярных сайтов таких как mangalib.",
-  "Мы используем для получения сайты mangalib.me и com-x.life.",
+  "Мы используем для конвертации манги сайты mangalib.me и com-x.life.",
   "Регестрируйся на сайте для получения полного функционала.",
   "Замечательное время чтобы почитать мангу, нетакли?",
   "Мы стараемся над поддержкой сайта",
@@ -106,7 +107,12 @@ const Facts = () => {
 
     const updateFact = useCallback(
         () => {
-          const randomIndex = Math.floor(Math.random() * facts.length);
+          const randomIndex = (()=>{
+            while(true){
+                const index = Math.floor(Math.random() * facts.length)
+                if(facts[index] != currentFact)return index
+            }
+            })();
           setCurrentFact(facts[randomIndex]);
         }, []
     )
@@ -118,7 +124,7 @@ const Facts = () => {
         return () => clearInterval(interval);
     }, [updateFact]);
     return(         
-        <Badge className="ml-1/2 grow-0 text-center text-[10px] w-1/2 bg-[rgb(0,0,0,0)] backdrop-blur hover:bg-[rgb(0,0,0,0)] mb-auto" onClick={()=>updateFact()}>
+        <Badge className="ml-1/2 grow-0 text-center text-[12px] w-1/2 bg-[rgb(0,0,0,0)] backdrop-blur hover:bg-[rgb(0,0,0,0)] mb-auto" onClick={()=>updateFact()}>
             <p className="w-full">{currentFact}</p>
         </Badge>
     )
@@ -455,15 +461,29 @@ const Main = ({auth, supabase}) => {
     }, [auth.isLoaded])
 
     useEffect(()=>{
+        if(window.location.hash == "#authSuccess"){
+            toast({
+                title: "Добро пожаловать! 🥳",
+                description: <p>Чтобы сконвертировать мангу нажмите на иконку профиля и выберите <span><a className="text-blue-500" href="#manga_send">"Добавить мангу"</a></span>, также воспользуетесь <span><a className="text-blue-500" href="#search">поисковиком</a></span> для поиска манги на сайте.</p>,
+                duration: 3000,
+            })
+            window.location.hash=""
+        }
         setMangaSite(window.location.href.split("#")[1] == "mangalib" || window.location.href.split("#")[1] == "comx"?window.location.href.split("#")[1]:"comx")
     }, [])
     return(
         <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
+            {auth.isLoaded?
+                !(auth.userMetadata && auth.userMetadata.email) ?  
+                    <div className="bg-white p-2 w-full lg:w-4/6 select-none text-center">
+                        <p className="text-center"><span><a className="hover:text-blue-400 text-blue-500 border-b border-blue-300" href="#log">Войдите</a></span> или <span><a className="hover:text-blue-400 text-blue-500 border-b border-blue-300" href="#reg">зарегестрируйтесь</a></span> чтобы сконвертировать и скачать свою мангу.</p>
+                    </div>
+                :
+                    <div/>
+            :<div/>
+            }
             <div className="w-full h-[56px]" id="yandex_rtb_R-A-8923111-2"></div>
             <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 h-[300px] select-none">
-                <div className="flex text-lg border-b border-gray w-full h-[50px] pl-5 items-center text-center">
-                    Войдите или зарегестрируйтесь чтобы сконвертировать и скачать свою мангу.
-                </div>
                 <div className="flex text-lg border-b border-gray w-full h-[50px] pl-5 items-center">
                     <div>Популярная манга по скачиванию</div>
                     <div className="cursor-pointer ml-auto text-[13px] mr-[15px] text-gray-400 hover:text-gray-500 flex items-center" onClick={()=>{
@@ -486,7 +506,7 @@ const Main = ({auth, supabase}) => {
                                             <div className="relative z-10 text-[12px] text-white h-10px">
                                                 <Image className="h-[15px] w-auto bg-white rounded-[5px]" src={info?.url_original? info.url_original.includes("mangalib.me")? "https://mangalib.me/favicon.ico":"https://com-x.life/favicon.ico": "#"} alt="icon" width={100} height={100}/> 
                                             </div>
-                                            <Image priority ref={ref=>{
+                                            <Image className="rounded-md" priority ref={ref=>{
                                                 if(info.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref.src){                                                    
                                                     fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                       headers: {
@@ -583,7 +603,7 @@ const Main = ({auth, supabase}) => {
                                             if(info?.lat_name)router.push(`/manga/${info.lat_name}`)
                                         }} className="flex relative m-5 h-[100px]">
                                             <div className={`h-full grow-0 w-[70px] relative`}>
-                                                <Image priority ref={ref=>{
+                                                <Image className="rounded-e-md" priority ref={ref=>{
                                                     if(info.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref.src)
                                                         fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                           headers: {
@@ -624,7 +644,7 @@ const Main = ({auth, supabase}) => {
                                             if(info?.lat_name)router.push(`/manga/${info.lat_name}`)
                                         }} className="flex relative m-5 h-[100px]">
                                             <div className={`h-full grow-0 w-[70px] relative`}>
-                                                <Image priority ref={ref=>{
+                                                <Image className="rounded-e-md" priority ref={ref=>{
                                                     if(info?.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref?.src)
                                                         fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
                                                           headers: {
