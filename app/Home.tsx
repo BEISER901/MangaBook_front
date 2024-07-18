@@ -465,7 +465,7 @@ const Main = ({auth, supabase}) => {
             toast({
                 title: "Добро пожаловать! 🥳",
                 description: <p>Чтобы сконвертировать мангу нажмите на иконку профиля и выберите <span><a className="text-blue-500" href="#manga_send">"Добавить мангу"</a></span>, также воспользуетесь <span><a className="text-blue-500" href="#search">поисковиком</a></span> для поиска манги на сайте.</p>,
-                duration: 3000,
+                duration: 5000,
             })
             window.location.hash=""
         }
