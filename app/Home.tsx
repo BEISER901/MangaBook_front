@@ -1,5 +1,6 @@
 'use client'
 import { toast } from "@/components/ui/use-toast"
+import { usePersistentScroll } from '@/components/hooks/usePersistentScroll'
 import { useRouter } from 'next/navigation'
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react"
 import { ChevronUpIcon } from "@radix-ui/react-icons"
@@ -148,6 +149,7 @@ const TextCut = ({text, className}) => {
 }
 
 const Main = ({auth, supabase}) => {
+    const { setSearchParam, saveScrollPosition } = usePersistentScroll()
     const router = useRouter()
     const [mangaMangalib, setMangaMangalib] = useState<any[]>([])
     const [mangaComx, setMangaComx] = useState<any[]>([])
@@ -600,7 +602,10 @@ const Main = ({auth, supabase}) => {
                                         <div className={idx==0?"":"border-b border-gray w-full"}/>
                                         <div onClick={()=>{
                                             pointYandexGoal(info.lat_name)
-                                            if(info?.lat_name)router.push(`/manga/${info.lat_name}`)
+                                            if(info?.lat_name){
+    setSearchParam('exampleParam', '9999')
+    router.push(`/manga/${info.lat_name}`)
+}
                                         }} className="flex relative m-5 h-[100px]">
                                             <div className={`h-full grow-0 w-[70px] relative`}>
                                                 <Image className="rounded-e-md" priority ref={ref=>{
