@@ -272,7 +272,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                 <div className="flex flex-col items-center min-h-screen">
                     <div className="text-white flex absolute flex-wrap items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
                         <div className="cursor-pointer" onClick = {()=>{
-                            router.push("/", {scroll: true})
+                            router.push("/", {scroll: false})
                         }}>{"< Назад"}</div>
                     </div>
                     <div className="text-white mt-[60px] flex absolute flex-wrap items-center justify-between  w-full h-[35px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
