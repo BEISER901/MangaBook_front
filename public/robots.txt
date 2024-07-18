@@ -1,0 +1,7 @@
+User-agent: Yandex
+User-agent: *
+Disallow: https://mangabook.me/auth
+Disallow: https://mangabook.me/manga
+Allow: https://mangabook.me/manga/*
+Host: mangabook.me
+Sitemap: http://mangabook.me/sitemap.xml
