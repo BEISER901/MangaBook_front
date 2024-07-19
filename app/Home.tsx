@@ -236,7 +236,7 @@ const Main = ({auth, supabase}) => {
         mangaContinueLastChanged = false
         setMangaLastChanged([{}, {}, {}, {}])
         window.sessionStorage.removeItem("mangaLstChanged")
-        supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('popular', {ascending: false}).range(0, paginationCountLastChanged+3).then(data=>{
+        supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('popular', {ascending: false}).order('changed', {ascending: false}).range(0, paginationCountLastChanged+3).then(data=>{
             setMangaLastChanged(currents=>{
                 const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
                 if((data.count??0) <= paginationCountLastChanged){
@@ -250,7 +250,7 @@ const Main = ({auth, supabase}) => {
         const intervalIdLastChanged = setInterval(()=>{
             if(elementRightScroled(document.getElementById("lastChanged"))){
                 setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
-                supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('popular', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
+                supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('popular', {ascending: false}).order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
                     setMangaLastChanged(currents=>{
                         const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
                         if((data.count??0) <= paginationCountLastChanged){
@@ -276,7 +276,7 @@ const Main = ({auth, supabase}) => {
         mangaContinueLastChanged = false
         if(window.sessionStorage.getItem("mangaLstChanged") === null){            
             setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
-            supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('popular', {ascending: false}).range(0, paginationCountLastChanged+3).then(data=>{
+            supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('popular', {ascending: false}).order('changed', {ascending: false}).range(0, paginationCountLastChanged+3).then(data=>{
                 setMangaLastChanged(currents=>{
                     const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
                     if((data.count??0) <= paginationCountLastChanged){
@@ -290,7 +290,7 @@ const Main = ({auth, supabase}) => {
             const intervalIdLastChanged = setInterval(()=>{
                 if(elementRightScroled(document.getElementById("lastChanged"))){
                     setMangaLastChanged((currents)=>[...currents, {}, {}, {}, {}])
-                    supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('popular', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
+                    supabase.from('MangaList').select('changed, title, description, lat_name, url_original', { count: 'exact' }).order('popular', {ascending: false}).order('changed', {ascending: false}).range(paginationCountLastChanged, paginationCountLastChanged+3).then(data=>{
                         setMangaLastChanged(currents=>{
                             const arr = [...currents.filter(object=>Object.keys(object).length !== 0), ...(data.data??[])]
                             if((data.count??0) <= paginationCountLastChanged){
