@@ -498,7 +498,7 @@ const Main = ({auth, supabase}) => {
                                 <>
                                     {
                                         (Math.floor(Math.random() * 2) == 1) && idx != 0 && (idx % 4) == 0?                                        
-                                            <div className="h-full w-[70px] flex-col flex p-2">                                        
+                                            <div className="h-full flex-col flex p-2">                                        
                                                 <div ref={ref=>{
                                                     if(ref){
                                                         window.yaContextCb.push(()=>{
@@ -508,7 +508,7 @@ const Main = ({auth, supabase}) => {
                                                             })
                                                         })
                                                     }
-                                                }} className="grow-0 relative w-[70px] h-full rounded-md mt-[10px]" id={"yandex_rtb_lastchanged" + idx}></div>                                  
+                                                }} className="grow-0 relative h-full rounded-md mt-[10px]" id={"yandex_rtb_lastchanged" + idx}></div>                                  
                                             </div>
                                         :
                                             <div/>
