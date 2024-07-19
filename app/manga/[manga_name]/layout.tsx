@@ -32,6 +32,6 @@ export default function MangaInfoLayout({
     params: { manga_name: string }
 }) {
     return (
-        <section>{children}</section>
+        children
     )
 }

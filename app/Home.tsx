@@ -451,10 +451,6 @@ const Main = ({auth, supabase}) => {
 
         window.yaContextCb.push(()=>{
             window.Ya.Context.AdvManager.render({
-                "blockId": "R-A-8923111-2",
-                "renderTo": "yandex_rtb_R-A-8923111-2"
-            })
-        })
         if(auth.isLoaded==true){
             mangaFetch()
         }
@@ -469,7 +465,16 @@ const Main = ({auth, supabase}) => {
             })
             window.location.hash=""
         }
-        setMangaSite(window.location.href.split("#")[1] == "mangalib" || window.location.href.split("#")[1] == "comx"?window.location.href.split("#")[1]:"comx")
+        setMangaSite(manga=>window.location.hash.replace("#", "").split("&").find(el=>el=="mangalib" || el=="comx")??"comx")
+/*        document.addEventListener('scroll', event => {
+            window.location.hash = 
+                (()=>{
+                    var hashArr = window.location.hash.replace("#", "").split("&")
+                    hashArr = hashArr.filter(el=>!(el.includes("pageY") || el == ""))
+                    hashArr.push("pageY"+window.scrollY)
+                    return hashArr.join("&")
+                })()
+        })*/
     }, [])
     return(
         <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
@@ -482,7 +487,6 @@ const Main = ({auth, supabase}) => {
                     <div/>
             :<div/>
             }
-            <div className="w-full h-[56px]" id="yandex_rtb_R-A-8923111-2"></div>
             <div className="flex flex-col bg-white p-2 w-full lg:w-4/6 h-[300px] select-none">
                 <div className="flex text-lg border-b border-gray w-full h-[50px] pl-5 items-center">
                     <div>Популярная манга по скачиванию</div>
@@ -490,45 +494,62 @@ const Main = ({auth, supabase}) => {
                         lastChangedReload()
                     }}><RotateCw className="h-[15px]"/> Обновить</div>
                 </div>
-
-{/*                   <a href="https://getfile.dokpub.com/yandex/get/https://disk.yandex.kz/i/Y7LGY073Vkj4uQ" download>Скачать файл</a>*/}
                 <div id="lastChanged" className="flex overflow-x-auto overflow-y-hidden h-full lg:cursor-pointer">                        
                     {
                         mangaLastChanged.map((info, idx)=>{
                             return(
-                                <div className="select-none outline-none" key={idx}>
-                                    <div className={idx==0?"":"border-b border-gray w-full"}/>
-                                    <div onClick={()=>{
-                                        pointYandexGoal(info.lat_name)
-                                        if(info?.lat_name)router.push(`/manga/${info.lat_name}`)
-                                    }} className="flex flex-col relative m-5">
-                                        <div className={`grow-0 w-[100px] h-[140px] relative flex flex-col`}>
-                                            <div className="relative z-10 text-[12px] text-white h-10px">
-                                                <Image className="h-[15px] w-auto bg-white rounded-[5px]" src={info?.url_original? info.url_original.includes("mangalib.me")? "https://mangalib.me/favicon.ico":"https://com-x.life/favicon.ico": "#"} alt="icon" width={100} height={100}/> 
+                                <>
+                                    {
+                                        (Math.floor(Math.random() * 2) == 1) && idx != 0 && (idx % 4) == 0?                                        
+                                            <div className="h-full flex-col flex p-2">                                        
+                                                <div ref={ref=>{
+                                                    if(ref){
+                                                        window.yaContextCb.push(()=>{
+                                                            window.Ya.Context.AdvManager.render({
+                                                                "blockId": "R-A-8923111-2",
+                                                                "renderTo": ref.id
+                                                            })
+                                                        })
+                                                    }
+                                                }} className="grow-0 relative w-[100px] h-[140px] rounded-md mt-[10px]" id={"yandex_rtb_lastchanged" + idx}></div>                                  
                                             </div>
-                                            <Image className="rounded-md" priority ref={ref=>{
-                                                if(info.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref.src){                                                    
-                                                    fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
-                                                      headers: {
-                                                        'Accept': 'application/json',
-                                                        'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
-                                                      }
-                                                    })
-                                                    .then(data=>data.json())
-                                                    .then(data=>{
-                                                        if(data.sizes?.[0].url){
-                                                            ref.src = data.sizes?.[0].url
-                                                            window.sessionStorage.setItem(`img_${info?.lat_name}`, data.sizes?.[0].url)
-                                                        }else{
-                                                            ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
-                                                        }
-                                                    })
-                                                }
-                                            }} src={window.sessionStorage.getItem(`img_${info?.lat_name}`)??"https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"} fill alt=""/>
-                                        </div>                                      
-                                        <div className="flex w-full text-[10px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p></div>
+                                        :
+                                            <div/>
+                                    }
+                                    <div className="select-none outline-none grow-0" key={idx}>
+                                        <div className={idx==0?"":"border-b border-gray w-full"}/>
+                                        <div onClick={()=>{
+                                            pointYandexGoal(info.lat_name)
+                                            if(info?.lat_name)router.push(`/manga/${info.lat_name}`)
+                                        }} className="flex flex-col relative m-5">
+                                            <div className={`grow-0 w-[100px] h-[140px] relative flex flex-col`}>
+                                                <div className="relative z-10 text-[12px] text-white h-10px">
+                                                    <Image className="h-[15px] w-auto bg-white rounded-[5px]" src={info?.url_original? info.url_original.includes("mangalib.me")? "https://mangalib.me/favicon.ico":"https://com-x.life/favicon.ico": "#"} alt="icon" width={100} height={100}/> 
+                                                </div>
+                                                <Image className="rounded-md" priority ref={ref=>{
+                                                    if(info.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref.src){                                                    
+                                                        fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
+                                                          headers: {
+                                                            'Accept': 'application/json',
+                                                            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
+                                                          }
+                                                        })
+                                                        .then(data=>data.json())
+                                                        .then(data=>{
+                                                            if(data.sizes?.[0].url){
+                                                                ref.src = data.sizes?.[0].url
+                                                                window.sessionStorage.setItem(`img_${info?.lat_name}`, data.sizes?.[0].url)
+                                                            }else{
+                                                                ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
+                                                            }
+                                                        })
+                                                    }
+                                                }} src={window.sessionStorage.getItem(`img_${info?.lat_name}`)??"https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"} fill alt=""/>
+                                            </div>                                      
+                                            <div className="flex w-full text-[10px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p></div>
+                                        </div>
                                     </div>
-                                </div>
+                                </>
                             )
                         })
                     }
@@ -596,40 +617,59 @@ const Main = ({auth, supabase}) => {
                         {
                             mangaMangalib.map((info, idx)=>{
                                 return(
-                                    <div className="select-none" key={idx}>
-                                        <div className={idx==0?"":"border-b border-gray w-full"}/>
-                                        <div onClick={()=>{
-                                            pointYandexGoal(info.lat_name)
-                                            if(info?.lat_name){
-    router.push(`/manga/${info.lat_name}`)
-}
-                                        }} className="flex relative m-5 h-[100px]">
-                                            <div className={`h-full grow-0 w-[70px] relative`}>
-                                                <Image className="rounded-e-md" priority ref={ref=>{
-                                                    if(info.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref.src)
-                                                        fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
-                                                          headers: {
-                                                            'Accept': 'application/json',
-                                                            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
-                                                          }
-                                                        })
-                                                        .then(data=>data.json())
-                                                        .then(data=>{
-                                                            if(data.sizes?.[0].url){
-                                                                ref.src = data.sizes?.[0].url
-                                                                window.sessionStorage.setItem(`img_${info?.lat_name}`, data.sizes?.[0].url)
-                                                            }else{
-                                                                ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
-                                                            }
-                                                        })
-                                                }} src={window.sessionStorage.getItem(`img_${info?.lat_name}`)??"https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"} fill alt=""/>
-                                            </div>
-                                            <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
-                                                <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
-                                                <TextCut className="grow w-full text-[10px]" text={info?.description??""}/>
+                                    <>
+                                        {
+                                            (Math.floor(Math.random() * 2) == 1) && idx != 0 && (idx % 4) == 0?                                        
+                                                <div className="w-full flex-col flex p-2">                                        
+                                                    <div ref={ref=>{
+                                                        if(ref){
+                                                            window.yaContextCb.push(()=>{
+                                                                window.Ya.Context.AdvManager.render({
+                                                                    "blockId": "R-A-8923111-2",
+                                                                    "renderTo": ref.id
+                                                                })
+                                                            })
+                                                        }
+                                                    }} className="grow-0 relative h-[55px] rounded-md mt-[10px]" id={"yandex_rtb_mangalib" + idx}></div>                                  
+                                                </div>
+                                            :
+                                                <div/>
+                                        }                                         
+                                        <div className="select-none" key={idx}>
+                                            <div className={idx==0?"":"border-b border-gray w-full"}/>
+                                            <div onClick={()=>{
+                                                pointYandexGoal(info.lat_name)
+                                                if(info?.lat_name){
+                                                    router.push(`/manga/${info.lat_name}`)
+                                                }
+                                            }} className="flex relative m-5 h-[100px]">
+                                                <div className={`h-full grow-0 w-[70px] relative`}>
+                                                    <Image className="rounded-e-md" priority ref={ref=>{
+                                                        if(info.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref.src)
+                                                            fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
+                                                              headers: {
+                                                                'Accept': 'application/json',
+                                                                'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
+                                                              }
+                                                            })
+                                                            .then(data=>data.json())
+                                                            .then(data=>{
+                                                                if(data.sizes?.[0].url){
+                                                                    ref.src = data.sizes?.[0].url
+                                                                    window.sessionStorage.setItem(`img_${info?.lat_name}`, data.sizes?.[0].url)
+                                                                }else{
+                                                                    ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
+                                                                }
+                                                            })
+                                                    }} src={window.sessionStorage.getItem(`img_${info?.lat_name}`)??"https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"} fill alt=""/>
+                                                </div>
+                                                <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
+                                                    <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
+                                                    <TextCut className="grow w-full text-[10px]" text={info?.description??""}/>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </>
                                 )
                             })
                         }
@@ -639,38 +679,57 @@ const Main = ({auth, supabase}) => {
                         {
                             mangaComx.map((info, idx)=>{
                                 return(
-                                    <div className="select-none" key={idx}>
-                                        <div className={idx==0?"":"border-b border-gray w-full"}/>
-                                        <div onClick={()=>{
-                                            pointYandexGoal(info.lat_name)
-                                            if(info?.lat_name)router.push(`/manga/${info.lat_name}`)
-                                        }} className="flex relative m-5 h-[100px]">
-                                            <div className={`h-full grow-0 w-[70px] relative`}>
-                                                <Image className="rounded-e-md" priority ref={ref=>{
-                                                    if(info?.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref?.src)
-                                                        fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
-                                                          headers: {
-                                                            'Accept': 'application/json',
-                                                            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
-                                                          }
-                                                        })
-                                                        .then(data=>data.json())
-                                                        .then(data=>{
-                                                            if(data.sizes?.[0].url){
-                                                                ref.src = data.sizes?.[0].url
-                                                                window.sessionStorage.setItem(`img_${info?.lat_name}`, data.sizes?.[0].url)
-                                                            }else{
-                                                                ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
-                                                            }
-                                                        })
-                                                }} src={window.sessionStorage.getItem(`img_${info?.lat_name}`)??"https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"} fill alt=""/>
-                                            </div>
-                                            <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
-                                                <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
-                                                <TextCut className="grow w-full text-[10px]" text={info?.description??""}/>
+                                    <>
+                                        {
+                                            (Math.floor(Math.random() * 2) == 1) && idx != 0 && (idx % 4) == 0?                                        
+                                                <div className="w-full flex-col flex p-2">                                        
+                                                    <div ref={ref=>{
+                                                        if(ref){
+                                                            window.yaContextCb.push(()=>{
+                                                                window.Ya.Context.AdvManager.render({
+                                                                    "blockId": "R-A-8923111-2",
+                                                                    "renderTo": ref.id
+                                                                })
+                                                            })
+                                                        }
+                                                    }} className="grow-0 relative h-[55px] rounded-md mt-[10px]" id={"yandex_rtb_comx" + idx}></div>                                  
+                                                </div>
+                                            :
+                                                <div/>
+                                        }                                        
+                                        <div className="select-none" key={idx}>
+                                            <div className={idx==0?"":"border-b border-gray w-full"}/>
+                                            <div onClick={()=>{
+                                                pointYandexGoal(info.lat_name)
+                                                if(info?.lat_name)router.push(`/manga/${info.lat_name}`)
+                                            }} className="flex relative m-5 h-[100px]">
+                                                <div className={`h-full grow-0 w-[70px] relative`}>
+                                                    <Image className="rounded-e-md" priority ref={ref=>{
+                                                        if(info?.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref?.src)
+                                                            fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
+                                                              headers: {
+                                                                'Accept': 'application/json',
+                                                                'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
+                                                              }
+                                                            })
+                                                            .then(data=>data.json())
+                                                            .then(data=>{
+                                                                if(data.sizes?.[0].url){
+                                                                    ref.src = data.sizes?.[0].url
+                                                                    window.sessionStorage.setItem(`img_${info?.lat_name}`, data.sizes?.[0].url)
+                                                                }else{
+                                                                    ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
+                                                                }
+                                                            })
+                                                    }} src={window.sessionStorage.getItem(`img_${info?.lat_name}`)??"https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"} fill alt=""/>
+                                                </div>
+                                                <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
+                                                    <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
+                                                    <TextCut className="grow w-full text-[10px]" text={info?.description??""}/>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </>
                                 )
                             })
                         }
