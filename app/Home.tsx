@@ -735,7 +735,7 @@ const Main = ({auth, supabase}) => {
                         {
                             mangaComx.map((info, idx)=>{
                                 return(
-                                    <MemoMangaRowComponent info={info} idx={idx} />
+                                    <MangaRowComponent info={info} idx={idx} />
                                 )
                             })
                         }
