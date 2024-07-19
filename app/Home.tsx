@@ -1,7 +1,7 @@
 'use client'
 import { toast } from "@/components/ui/use-toast"
 import { useRouter } from 'next/navigation'
-import React, { useState, useEffect, useRef, useMemo, useCallback } from "react"
+import React, { useState, useEffect, useRef, useMemo, useCallback, memo } from "react"
 import { ChevronUpIcon } from "@radix-ui/react-icons"
 import { Button } from "@/components/ui/button"
 import { Session, UserMetadata } from '@supabase/supabase-js'
@@ -529,6 +529,8 @@ const Main = ({auth, supabase}) => {
                                     </>
         )
     }
+    
+    const MemoMangaRowComponent = memo(MangaRowComponent)
 
     return(
         <div className="mt-2 flex flex-col items-center justify-center gap-y-2.5">
@@ -733,7 +735,7 @@ const Main = ({auth, supabase}) => {
                         {
                             mangaComx.map((info, idx)=>{
                                 return(
-                                    <MangaRowComponent info={info} idx={idx} />
+                                    <MemoMangaRowComponent info={info} idx={idx} />
                                 )
                             })
                         }
