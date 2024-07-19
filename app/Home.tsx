@@ -75,7 +75,7 @@ function elementInViewport(el) {
 }
 
 const elementRightScroled = (el) => {
-    return el.scrollLeft+400 >= el.scrollWidth - el.clientWidth-1
+    return el.scrollLeft+1000 >= el.scrollWidth - el.clientWidth-1
 } 
 
 const facts = [
