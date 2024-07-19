@@ -474,7 +474,7 @@ const Main = ({auth, supabase}) => {
         })*/
     }, [])
 
-    const MangaRowComponent = () => {
+    const MangaRowComponent = ({info, idx}) => {
         return (
             <>
                                         {
