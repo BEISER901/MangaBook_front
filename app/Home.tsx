@@ -508,7 +508,7 @@ const Main = ({auth, supabase}) => {
                                                             })
                                                         })
                                                     }
-                                                }} className="grow-0 relative h-full rounded-md mt-[10px]" id={"yandex_rtb_lastchanged" + idx}></div>                                  
+                                                }} className="grow-0 w-[120px] relative h-full rounded-md mt-[10px]" id={"yandex_rtb_lastchanged" + idx}></div>                                  
                                             </div>
                                         :
                                             <div/>
