@@ -448,9 +448,6 @@ const Main = ({auth, supabase}) => {
         setMangaLastChanged(JSON.parse(window.sessionStorage.getItem("mangaLstChanged")??"[]"))
         setMangaComx(JSON.parse(window.sessionStorage.getItem("mangaComX")??"[]"))
         setMangaMangalib(JSON.parse(window.sessionStorage.getItem("mangaMangalib")??"[]"))
-
-        window.yaContextCb.push(()=>{
-            window.Ya.Context.AdvManager.render({
         if(auth.isLoaded==true){
             mangaFetch()
         }
