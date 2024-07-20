@@ -1,6 +1,7 @@
 'use client'
 import { toast } from "@/components/ui/use-toast"
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import React, { useState, useEffect, useRef, useMemo, useCallback, memo } from "react"
 import { ChevronUpIcon } from "@radix-ui/react-icons"
 import { Button } from "@/components/ui/button"
@@ -150,56 +151,55 @@ const TextCut = ({text, className}) => {
 const MangaRowComponent = ({info, idx}) => {
     return (
         <>
-                                    {
-                                        (Math.floor(Math.random() * 2) == 1) && idx != 0 && (idx % 4) == 0?                                        
-                                            <div className="w-full flex-col flex p-2">                                        
-                                                <div ref={ref=>{
-                                                    if(ref){
-                                                        window.yaContextCb.push(()=>{
-                                                            window.Ya.Context.AdvManager.render({
-                                                                "blockId": "R-A-8923111-2",
-                                                                "renderTo": ref.id
-                                                            })
-                                                        })
-                                                    }
-                                                }} className="grow-0 relative h-[55px] rounded-md mt-[10px]" id={"yandex_rtb_comx" + idx}></div>                                  
-                                            </div>
-                                        :
-                                            <div/>
-                                    }                                        
-                                    <div className="select-none" key={idx}>
-                                        <div className={idx==0?"":"border-b border-gray w-full"}/>
-                                        <div onClick={()=>{
-                                            pointYandexGoal(info.lat_name)
-                                            if(info?.lat_name)router.push(`/manga/${info.lat_name}`)
-                                        }} className="flex relative m-5 h-[100px]">
-                                            <div className={`h-full grow-0 w-[70px] relative`}>
-                                                <Image className="rounded-e-md" priority ref={ref=>{
-                                                    if(info?.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref?.src)
-                                                        fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
-                                                          headers: {
-                                                            'Accept': 'application/json',
-                                                            'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
-                                                          }
-                                                        })
-                                                        .then(data=>data.json())
-                                                        .then(data=>{
-                                                            if(data.sizes?.[0].url){
-                                                                ref.src = data.sizes?.[0].url
-                                                                window.sessionStorage.setItem(`img_${info?.lat_name}`, data.sizes?.[0].url)
-                                                            }else{
-                                                                ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
-                                                            }
-                                                        })
-                                                }} src={window.sessionStorage.getItem(`img_${info?.lat_name}`)??"https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"} fill alt=""/>
-                                            </div>
-                                            <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
-                                                <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
-                                                <TextCut className="grow w-full text-[10px]" text={info?.description??""}/>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </>
+            {
+                (Math.floor(Math.random() * 2) == 1) && idx != 0 && (idx % 4) == 0?                                        
+                    <div className="w-full flex-col flex p-2">                                        
+                        <div ref={ref=>{
+                            if(ref){
+                                window.yaContextCb.push(()=>{
+                                    window.Ya.Context.AdvManager.render({
+                                        "blockId": "R-A-8923111-2",
+                                        "renderTo": ref.id
+                                    })
+                                })
+                            }
+                        }} className="grow-0 relative h-[55px] rounded-md mt-[10px]" id={"yandex_rtb_comx" + idx}></div>                                  
+                    </div>
+                :
+                    <div/>
+            }                                        
+            <div className={`select-none`} key={idx}>
+                <div className={idx==0?"":"border-b border-gray w-full"}/>
+                <Link href={"/manga/"+info?.lat_name??""} onClick={()=>{
+                    pointYandexGoal(info.lat_name)
+                }} className={`flex relative m-5 h-[100px] ${info?.lat_name?"pointer-events-auto":"pointer-events-none"}`}>
+                    <div className={`h-full grow-0 w-[70px] relative`}>
+                        <Image className="rounded-e-md" priority ref={ref=>{
+                            if(info?.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"===ref?.src)
+                                fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${info.lat_name}%2Fbaner.jpg`, {
+                                  headers: {
+                                    'Accept': 'application/json',
+                                    'Authorization': 'OAuth y0_AgAAAAB10S6gAADLWwAAAAEGKt4IAADkjHimHKtKA4epJPe7OECC_b65mA'
+                                  }
+                                })
+                                .then(data=>data.json())
+                                .then(data=>{
+                                    if(data.sizes?.[0].url){
+                                        ref.src = data.sizes?.[0].url
+                                        window.sessionStorage.setItem(`img_${info?.lat_name}`, data.sizes?.[0].url)
+                                    }else{
+                                        ref.src = "https://cdn11.bigcommerce.com/s-ucl2nc/images/stencil/1280x1280/c/placeholder-image__65448.original.jpg"
+                                    }
+                                })
+                        }} src={window.sessionStorage.getItem(`img_${info?.lat_name}`)??"https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"} fill alt=""/>
+                    </div>
+                    <div className="w-[0px] grow flex flex-col ml-[10px] h-full">                                      
+                        <div className="flex w-full border-b border-primary text-[13px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p>{info?.in?<p className="ml-auto rounded-2xl bg-green-500 text-white pl-[5px] pr-[5px] text-sm h-[20px]">{info.in}</p>:<></>}</div>
+                        <TextCut className="grow w-full text-[10px]" text={info?.description??""}/>
+                    </div>
+                </Link>
+            </div>
+        </>
     )
 }
 
@@ -227,10 +227,9 @@ const MangaCardComponent = ({info, idx}) => {
             }
             <div className="select-none outline-none grow-0" key={idx}>
                 <div className={idx==0?"":"border-b border-gray w-full"}/>
-                <div onClick={()=>{
+                <Link href={"/manga/"+info?.lat_name??""} onClick={()=>{
                     pointYandexGoal(info.lat_name)
-                    if(info?.lat_name)router.push(`/manga/${info.lat_name}`)
-                }} className="flex flex-col relative m-5">
+                }} className={`flex ${info?.lat_name?"pointer-events-auto":"pointer-events-none"} flex-col relative m-5`}>
                     <div className={`grow-0 w-[100px] h-[140px] relative flex flex-col`}>
                         <div className="relative z-10 text-[12px] text-white h-10px">
                             <Image className="h-[15px] w-auto bg-white rounded-[5px]" src={info?.url_original? info.url_original.includes("mangalib.me")? "https://mangalib.me/favicon.ico":"https://com-x.life/favicon.ico": "#"} alt="icon" width={100} height={100}/> 
@@ -256,7 +255,7 @@ const MangaCardComponent = ({info, idx}) => {
                         }} src={window.sessionStorage.getItem(`img_${info?.lat_name}`)??"https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif"} fill alt=""/>
                     </div>                                      
                     <div className="flex w-full text-[10px]"><p className="hover:text-primary">{kitcut(info?.title??"", 83)}</p></div>
-                </div>
+                </Link>
             </div>
         </>
     )
@@ -265,7 +264,6 @@ const MangaCardComponent = ({info, idx}) => {
 const MemoMangaCardComponent = memo(MangaCardComponent)
 
 const Main = ({auth, supabase}) => {
-    const router = useRouter()
     const [mangaMangalib, setMangaMangalib] = useState<any[]>([])
     const [mangaComx, setMangaComx] = useState<any[]>([])
     const [mangaLastChanged, setMangaLastChanged] = useState<any[]>([])
