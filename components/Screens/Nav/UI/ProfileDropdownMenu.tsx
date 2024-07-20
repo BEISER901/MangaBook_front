@@ -105,7 +105,7 @@ export const ProfileDropdownMenu = ({ login, supabase, auth, profileDropdownRef,
                     {
                         auth.userMetadata?
                         <>
-                            <DropdownMenuLabel>{auth?.userMetadata?.display_name ? auth?.userMetadata?.display_name:"User_" + auth.userSession?.user.id??""}</DropdownMenuLabel>
+                            <DropdownMenuLabel>{auth?.userMetadata?.user_metadata?.display_name ? auth?.userMetadata?.user_metadata?.display_name:"User_" + auth.userSession?.user.id??""}</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuGroup>
                                 <DropdownMenuItem onClick={()=>{
