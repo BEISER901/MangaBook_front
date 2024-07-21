@@ -458,7 +458,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                             badwords_lat.filter(filteredText, badword=>{
                                                 filteredText = filteredText.replace(badword, Array.from(badword).map(simbol=>"*").join(""))
                                             })
-                                            const {data} = await supabase.from('coments').insert({"user_id": auth.userSession?.user.id, "text": filteredText, for: null, "user_name": "User_" + auth.userSession?.user.id??"", "url_original": mangaInfo.url_original}).select()
+                                            const {data} = await supabase.from('coments').insert({"user_id": auth.userSession?.user.id, "text": filteredText, for: null, "user_name": auth?.userMetadata?.user_metadata?.name??"User_" + auth.userSession?.user.id??"", "url_original": mangaInfo.url_original}).select()
                                             setMangaInfo(current=>({...current, coments: [...current.coments, data?.[0]]}))
                                             target.message.value = ""
                                         }else{
