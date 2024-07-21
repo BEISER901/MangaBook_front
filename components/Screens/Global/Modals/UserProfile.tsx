@@ -19,7 +19,7 @@ export const UserProfile = ({auth}) =>
                 <div className="shadow-lg ml-auto mr-6 rounded-full"> 
                     <img className="w-20 h-full glass" src="/avatars/1.jpg" alt=""/>     
                 </div>
-                <p className="pt-2">{"User_" + auth.userSession?.user.id??""}</p>
+                <p className="pt-2">{auth?.userMetadata?.user_metadata?.name??"User_" + auth.userSession?.user.id??""}</p>
             </DialogTitle>
         </DialogHeader>
         <div className="flex flex-col">        
