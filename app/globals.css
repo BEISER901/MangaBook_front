@@ -2,9 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'ABCDiatype', sans-serif;
-  overflow-x: hidden;
+html,body{
+    -webkit-overflow-scrolling : touch !important;
+    overflow: hidden !important;
+    position: fixed;
 }
 
 body > section {
