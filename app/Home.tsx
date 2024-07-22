@@ -103,6 +103,12 @@ let paginationCountLastChanged = 0
 let mangaContinueLastChanged = false
 let savedScroll = 0
 
+declare global {
+  interface Window {
+    pageY?: any;
+  }
+}
+
 const Facts = () => {
     const [currentFact, setCurrentFact] = useState('');
 
@@ -582,6 +588,7 @@ const Main = ({auth, supabase}) => {
         }
         setMangaSite(manga=>window.location.hash.replace("#", "").split("&").find(el=>el=="mangalib" || el=="comx")??"comx")
         const interval = setTimeout(()=>{
+            console.log(window.pageY)
             if(window.pageY <= document.body.scrollHeight){
                 window.scrollTo(0, window.pageY)
                 clearInterval(interval)

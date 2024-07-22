@@ -1,5 +1,5 @@
 import './globals.css'
-import { ClientDialogs } from './ClientDialogs.tsx'
+import { ClientDialogs } from './ClientDialogs'
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { ThemeProvider } from "@/components/theme-provider"
