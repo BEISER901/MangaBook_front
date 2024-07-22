@@ -1,9 +1,9 @@
 import './globals.css'
+import { ClientDialogs } from './ClientDialogs.tsx'
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
-
 
 const diatype = localFont({
     src: '../public/ABCDiatype-Regular.woff2',
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     title: 'MangaBook',
     description: 'Только у нас полноценая манга в pdf и epub форматах для электронных книг! Манга с переводом на русский язык с таких сайтов как mangalib и других.',
 }
+
 
 export default function RootLayout({
     children,
@@ -38,6 +39,7 @@ export default function RootLayout({
                     disableTransitionOnChange
                 >
                     {children}
+                    <ClientDialogs/>
                     <Toaster />
                 </ThemeProvider>
             </body>

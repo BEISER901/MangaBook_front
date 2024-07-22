@@ -171,6 +171,7 @@ const MangaRowComponent = ({info, idx}) => {
             <div className={`select-none`} key={idx}>
                 <div className={idx==0?"":"border-b border-gray w-full"}/>
                 <Link href={"/manga/"+info?.lat_name??""} onClick={()=>{
+                    window.pageY = window.scrollY
                     pointYandexGoal(info.lat_name)
                 }} className={`flex relative m-5 h-[100px] ${info?.lat_name?"pointer-events-auto":"pointer-events-none"}`}>
                     <div className={`h-full grow-0 w-[70px] relative`}>
@@ -228,6 +229,7 @@ const MangaCardComponent = ({info, idx}) => {
             <div className="select-none outline-none grow-0" key={idx}>
                 <div className={idx==0?"":"border-b border-gray w-full"}/>
                 <Link href={"/manga/"+info?.lat_name??""} onClick={()=>{
+                    window.pageY = window.scrollY
                     pointYandexGoal(info.lat_name)
                 }} className={`flex ${info?.lat_name?"pointer-events-auto":"pointer-events-none"} flex-col relative m-5`}>
                     <div className={`grow-0 w-[100px] h-[140px] relative flex flex-col`}>
@@ -570,23 +572,21 @@ const Main = ({auth, supabase}) => {
 
     useEffect(()=>{
         if(window.location.hash == "#authSuccess"){
+            window.location.replace(window.location.href)
+            window.location.hash=""
             toast({
                 title: "Добро пожаловать! 🥳",
                 description: <p>Чтобы сконвертировать мангу нажмите на иконку профиля и выберите <span><a className="text-blue-500" href="#manga_send">"Добавить мангу"</a></span>, также воспользуетесь <span><a className="text-blue-500" href="#search">поисковиком</a></span> для поиска манги на сайте. Чтобы закрыть уведомление, Вы можете пролистать его вправую сторону.</p>,
                 duration: 15000,
             })
-            window.location.hash=""
         }
         setMangaSite(manga=>window.location.hash.replace("#", "").split("&").find(el=>el=="mangalib" || el=="comx")??"comx")
-/*        document.addEventListener('scroll', event => {
-            window.location.hash = 
-                (()=>{
-                    var hashArr = window.location.hash.replace("#", "").split("&")
-                    hashArr = hashArr.filter(el=>!(el.includes("pageY") || el == ""))
-                    hashArr.push("pageY"+window.scrollY)
-                    return hashArr.join("&")
-                })()
-        })*/
+        const interval = setTimeout(()=>{
+            if(window.pageY <= document.body.scrollHeight){
+                window.scrollTo(0, window.pageY)
+                clearInterval(interval)
+            }
+        }, 1000)
     }, [])
 
 
@@ -688,7 +688,7 @@ const Main = ({auth, supabase}) => {
                     </TabsContent>
                     <TabsContent className="flex-col flex" value="comx">                        
                         {
-                            mangaComx.map((info, idx)=>{
+                            mangaComx.map((info, idx, arr)=>{
                                 return(
                                     <MemoMangaRowComponent info={info} idx={idx} />
                                 )

@@ -184,7 +184,7 @@ export const AuthModal = ({ auth, resetPassword=false}) =>{
                                     Facebook
                                     <Facebook/>
                                     </Button> */}
-                                <Button variant="outline" type="button" className=" w-full" onClick={async ()=>{
+                                <Button disabled variant="outline" type="button" className=" w-full" onClick={async ()=>{
                                     await auth.SignInWithTwitter()
                                 }}>
                                     {/* <Twitter className="mr-2"/> */}
@@ -268,7 +268,7 @@ export const AuthModal = ({ auth, resetPassword=false}) =>{
                                     </svg>
                                     Войти с Facebook
                                 </Button>*/}
-                                <Button variant="outline" type="button" className="w-full" onClick={async ()=>{
+                                <Button disabled variant="outline" type="button" className="w-full" onClick={async ()=>{
                                     await auth.SignInWithTwitter()
                                 }}>
                                     {/* <Twitter className="mr-2"/> */}

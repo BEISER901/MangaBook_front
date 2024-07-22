@@ -20,6 +20,8 @@ import fetch from 'node-fetch';
 
 import { Input } from "@/components/ui/input"
 
+import Link from 'next/link'
+
 import {
   Tabs,
   TabsContent,
@@ -169,6 +171,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
         }
     }, [auth.isLoaded])
     useEffect(()=>{
+        console.log(window.history)
         supabase.from('MangaList').select('title, description, lat_name, in, url_original, changed, chapter_titles, title_lower').eq("lat_name", params.manga_name).then(data=>{
             setMangaInfo({...data?.data?.[0], changed: new Date(data?.data?.[0].changed)})
             supabase
@@ -271,9 +274,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
             <YandexMetrica>
                 <div className="flex flex-col items-center min-h-screen">
                     <div className="text-white flex absolute flex-wrap items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
-                        <div className="cursor-pointer" onClick = {()=>{          
-                           window.history.back()
-                        }}>{"< Назад"}</div>
+                        <Link scroll={false} href="/" className="cursor-pointer" >{"< Назад"}</Link>
                     </div>
                     <div className="text-white mt-[60px] flex absolute flex-wrap items-center justify-between  w-full h-[35px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
                         <DropdownMenu>

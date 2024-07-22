@@ -8,8 +8,8 @@ export const useAuth = (supabase) => {
     const [isLoaded, setIsLoaded] = useState(false)
 
     const Auth = async () => {
-        const metadata = await supabase.auth.getUser()
-        const session = await supabase.auth.getSession()
+        const metadata = await supabase?.auth.getUser()
+        const session = await supabase?.auth.getSession()
         setUserSession(session.data.session)
         setUserMetadata(metadata.data.user)
         setIsLoaded(true)
