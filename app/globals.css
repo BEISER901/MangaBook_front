@@ -5,7 +5,6 @@
 html,body{
     -webkit-overflow-scrolling : touch !important;
     overflow: hidden !important;
-    position: fixed;
 }
 
 body > section {
