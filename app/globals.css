@@ -2,8 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-html,body{
+html,body {
     -webkit-overflow-scrolling : touch !important;
+}
+
+html {
+    overflow: auto !important;
+}
+
+body {
     overflow: hidden !important;
 }
 
