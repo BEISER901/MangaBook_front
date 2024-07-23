@@ -179,7 +179,7 @@ const MangaRowComponent = ({info, idx}) => {
                 <div className={idx==0?"":"border-b border-gray w-full"}/>
                 <Link href={"/manga/"+info?.lat_name??""} onClick={()=>{
                     window.pageY = window.scrollY
-                    window.from = {url: window?.location?.url}
+                    window.from = {url: window?.location?.href}
                     pointYandexGoal(info.lat_name)
                 }} className={`flex relative m-5 h-[100px] ${info?.lat_name?"pointer-events-auto":"pointer-events-none"}`}>
                     <div className={`h-full grow-0 w-[70px] relative`}>
@@ -238,7 +238,7 @@ const MangaCardComponent = ({info, idx}) => {
                 <div className={idx==0?"":"border-b border-gray w-full"}/>
                 <Link href={"/manga/"+info?.lat_name??""} onClick={()=>{
                     window.pageY = window.scrollY
-                    window.from = {url: window?.location?.url}
+                    window.from = {url: window?.location?.href}
                     pointYandexGoal(info.lat_name)
                 }} className={`flex ${info?.lat_name?"pointer-events-auto":"pointer-events-none"} flex-col relative m-5`}>
                     <div className={`grow-0 w-[100px] h-[140px] relative flex flex-col`}>
