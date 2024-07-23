@@ -94,6 +94,7 @@ declare global {
   interface Window {
     yaContextCb?: any;
     Ya?:any;
+    from?:any;
   }
 }
 
