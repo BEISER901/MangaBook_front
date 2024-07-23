@@ -285,7 +285,7 @@ export default function Manga({ params }: { params: { manga_name: string } }) {
 
     return (
         <>
-            <LoaderFull open={(Object.keys(mangaInfo)?.length??0) == 0} />
+            <LoaderFull open={(Object.keys(mangaInfo)?.length??0) == 0 || !auth.isLoaded} />
             <YandexMetrica>
                 <div className="flex flex-col items-center min-h-screen">
                     <div className="text-white flex absolute flex-wrap items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
