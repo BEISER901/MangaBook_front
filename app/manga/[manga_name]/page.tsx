@@ -353,7 +353,8 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                     })
                                     pointYandexGoal("favoriteClicked")
                                 }
-                                setFavorite(favorite=>!favorite)
+                               window.location.hash="favorites"
+setFavorite(favorite=>!favorite)
                             }}><Star {...(favorite?{fill: "white"}:{})}/></Button>
                         </div>
                     </div>
