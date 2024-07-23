@@ -128,9 +128,9 @@ function kitcut(text, limit) {
   }
 }
 
-const LoaderFull = ({ open }) => {
+const LoaderFull = ({ open, router }) => {
     return (
-          <Dialog open={open} onOpenChange={()=>{}}>
+          <Dialog open={open} onOpenChange={()=>{router?.push("/")}}>
                  <DialogContent className="flex justify-center items-center h-[50px] w-[50px] rounded-md">           
                       <div role="status">
                           <svg aria-hidden="true" className="w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -285,7 +285,7 @@ export default function Manga({ params }: { params: { manga_name: string } }) {
 
     return (
         <>
-            <LoaderFull open={(Object.keys(mangaInfo)?.length??0) == 0 || !auth.isLoaded} />
+            <LoaderFull open={(Object.keys(mangaInfo)?.length??0) == 0 || !auth.isLoaded} router={router} />
             <YandexMetrica>
                 <div className="flex flex-col items-center min-h-screen">
                     <div className="text-white flex absolute flex-wrap items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
