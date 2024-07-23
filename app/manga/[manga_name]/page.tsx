@@ -130,7 +130,7 @@ function kitcut(text, limit) {
 
 const LoaderFull = ({ open, router }) => {
     return (
-          <Dialog open={open} onOpenChange={()=>{router?.push("/")}}>
+          <Dialog open={open} onOpenChange={()=>{router?.push(window?.from?.url??"/")}}>
                  <DialogContent className="flex justify-center items-center h-[50px] w-[50px] rounded-md">           
                       <div role="status">
                           <svg aria-hidden="true" className="w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -289,7 +289,7 @@ export default function Manga({ params }: { params: { manga_name: string } }) {
             <YandexMetrica>
                 <div className="flex flex-col items-center min-h-screen">
                     <div className="text-white flex absolute flex-wrap items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
-                        <Link scroll={false} href="/" className="cursor-pointer" >{"< Назад"}</Link>
+                        <Link scroll={false} href={window?.from?.url??"/"} className="cursor-pointer" >{"< Назад"}</Link>
                     </div>
                     <div className="text-white mt-[60px] flex absolute flex-wrap items-center justify-between  w-full h-[35px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
                         <DropdownMenu>
