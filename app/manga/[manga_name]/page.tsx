@@ -138,9 +138,9 @@ function kitcut(text, limit) {
   }
 }
 
-const LoaderFull = ({ isOpen }) => {
+const LoaderFull = ({ open }) => {
     return (
-          <Dialog open={isOpen} onOpenChange={fucntion(){}} className="flex justify-center items-center">
+          <Dialog open={open} onOpenChange={fucntion(){}} className="flex justify-center items-center">
                
           </Dialog>    
     )
