@@ -4,6 +4,16 @@ import { ChevronUpIcon } from "@radix-ui/react-icons"
 import { Button } from "@/components/ui/button"
 import { Session, UserMetadata } from '@supabase/supabase-js'
 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+
 import { createClient } from '@/utils/supabase/client'
 
 import dynamic from 'next/dynamic'
@@ -128,12 +138,19 @@ function kitcut(text, limit) {
   }
 }
 
-export default function Home({ params }: { params: { manga_name: string } }) {
+const LoaderFull = ({ isOpen }) => {
+    return (
+          <Dialog open={isOpen} onOpenChange={fucntion(){}} className="flex justify-center items-center">
+               
+          </Dialog>    
+    )
+}
+
+export default function Manga({ params }: { params: { manga_name: string } }) {
     const { toast } = useToast()
     const supabase = createClient();
     const auth = useAuth(supabase)
-    const router = useRouter()
-
+    const router = useRouter() 
     const [mangaInfo, setMangaInfo] = useState<any>({})
     const [downloadUrl, setDownloadUrl] = useState<any>({})
     const [favorite, setFavorite] = useState<any>(false)
@@ -271,6 +288,7 @@ export default function Home({ params }: { params: { manga_name: string } }) {
 
     return (
         <>
+            <LoaderFull open={ !((Object.keys(mangaInfo)?.length??0) > 0 && (Object.keys(downloadUrl)?.length??0) > 0 && auth?.isLoaded) } />
             <YandexMetrica>
                 <div className="flex flex-col items-center min-h-screen">
                     <div className="text-white flex absolute flex-wrap items-center justify-between  w-full h-[60px] lg:pl-20 lg:pr-20 pl-5 hover:text-grow-200">
