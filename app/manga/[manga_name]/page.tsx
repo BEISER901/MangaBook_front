@@ -351,7 +351,8 @@ export default function Home({ params }: { params: { manga_name: string } }) {
                                         title: "Манга добавлена в закладки ✅",
                                         duration: 3000,
                                     })
-                                   window.location.hash="favorites" pointYandexGoal("favoriteClicked")
+                                   window.location.hash="favorites"
+pointYandexGoal("favoriteClicked")
                                 }
 setFavorite(favorite=>!favorite)
                             }}><Star {...(favorite?{fill: "white"}:{})}/></Button>
