@@ -6,9 +6,11 @@ export function useHash() {
             setHash(typeof(window)!="undefined"?window?.location?.hash??"":"")
         }
         window.addEventListener("hashchange", onHashChanged)
+        window.addEventListener('popstate', onHashChanged);
         onHashChanged()
         return () => {
-            window.removeEventListener("hashchange", onHashChanged);
+        window.removeEventListener('popstate', onHashChanged);        
+        window.removeEventListener("hashchange", onHashChanged);
         };
     }, [])	
     return { hash }
