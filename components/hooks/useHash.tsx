@@ -1,6 +1,8 @@
+import { useRouter } from 'next/navigation'
 import { useState, useEffect } from "react"
 export function useHash() {
-	const [hash, setHash] = useState<string>("")
+  const router = useRouter()
+  const [hash, setHash] = useState<string>("")
     useEffect(()=>{
         const onHashChanged = () => {
             setHash(typeof(window)!="undefined"?window?.location?.hash??"":"")
@@ -12,6 +14,6 @@ export function useHash() {
         window.removeEventListener('popstate', onHashChanged);        
         window.removeEventListener("hashchange", onHashChanged);
         };
-    }, [])	
+    }, [router.asPath, router.events])	
     return { hash }
 }
