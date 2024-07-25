@@ -8,6 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import Link from 'next/link'
 import {
   User
 } from "lucide-react"
@@ -25,6 +26,13 @@ function kitcut(text, limit) {
       text = text.slice(0, limit);
 
       return text.trim() + "...";
+  }
+}
+
+declare global {
+  interface Window {
+    pageY?: any;
+    from?: any;
   }
 }
 
@@ -77,10 +85,10 @@ export const Favorites = ({auth, supabase}) => {
                             {
                                 (favorites??[]).map((info, idx)=>{
                                     return(
-                                        <div className="cursor-pointer select-none" key={idx}>
+                                        <Link href={"/manga/"+info?.lat_name??""} className={`cursor-pointer select-none ${info?.lat_name?"pointer-events-auto":"pointer-events-none"}`} key={idx}>
                                             <div className={idx==0?"":"border-b border-gray w-full"}/>
                                                 <div onClick={()=>{
-                                                    if(info?.lat_name)window.location.href=`/manga/${info.lat_name}`
+                                                    window.from = {url: window?.location?.href}
                                                 }} className="flex relative m-5 h-[100px]">
                                                     <div className={`h-full grow-0 w-[70px] relative`}>
                                                         <Image className="rounded-e-md" priority ref={ref=>{
@@ -109,7 +117,7 @@ export const Favorites = ({auth, supabase}) => {
                                                         <TextCut className="grow w-full text-[10px]" text={info?.description??""}/>
                                                     </div>
                                                 </div>
-                                        </div>
+                                        </Link>
                                     )
                                 })
                             }
