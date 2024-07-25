@@ -1,4 +1,4 @@
-import { useRouter } from 'next/navigation'
+import { useRouter } from 'next/router"
 import { useState, useEffect } from "react"
 export function useHash() {
   const router = useRouter()
