@@ -9,6 +9,8 @@ html,body {
 html {
     position: fixed;
     overflow: auto !important;
+    height: 100%;
+    width: 100%;
 }
 
 body {
