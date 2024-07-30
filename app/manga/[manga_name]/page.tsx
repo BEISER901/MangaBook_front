@@ -325,7 +325,7 @@ export default function Manga({ params }: { params: { manga_name: string } }) {
                         <div className="grow flex items-center justify-center mt-auto mb-[10px] lg:mb-[0px]">
                             <Button><Share/></Button>
                         </div>              
-                        <Image className=" w-[20%] h-fi rounded-lg mt-0 min-w-[150px] max-w-[160px] mt-[50px]" width={100} height={100} ref={ref=>{
+                        <Image className=" w-[20%] h-[250px] rounded-lg mt-0 min-w-[150px] max-w-[160px] mt-[50px]" width={100} height={100} ref={ref=>{
                             if(mangaInfo.lat_name && ref && "https://cdn.dribbble.com/users/338744/screenshots/2886346/load-dribbble.gif" === ref.src)
                                 fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=%2FManga%2F${mangaInfo.lat_name}%2Fbaner.jpg`, {
                                   headers: {
