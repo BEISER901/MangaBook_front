@@ -376,7 +376,7 @@ setFavorite(favorite=>!favorite)
                             }}><Star {...(favorite?{fill: "white"}:{})}/></Button>
                         </div>
                     </div>
-                    <div className="shadow-xl bg-white w-full lg:w-3/4 lg:rounded-none rounded-t-[60px]">
+                    <div className="shadow-xl bg-white w-full lg:w-3/4 lg:rounded-none rounded-t-[20px]">
                         <Tabs defaultValue="about" className="w-full flex flex-col items-center">
                             <div className="flex-col flex items-center justify-center">
                                 <p className="text-xl mt-5 w-2/3 text-center">{mangaInfo?.title}</p>
