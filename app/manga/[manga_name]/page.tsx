@@ -131,7 +131,7 @@ function kitcut(text, limit) {
 
 const LoaderFull = ({ open, router }) => {
     return (
-          <Dialog className="flex justify-center items-center h-[50px] w-[50px] lg:w-[50px] lg:h-[50px] rounded-sm" open={open} onOpenChange={()=>{}}>
+          <Dialog className="flex justify-center items-center h-[50px] w-[50px] lg:w-[50px] lg:h-[50px] rounded-sm">
                  <DialogContent ref={ref=>{
                     ref?.getElementsByClassName("absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground")[0]?.remove()
                  }} className="flex justify-center items-center h-[50px] w-[50px] lg:w-[50px] lg:h-[50px] rounded-sm">           
